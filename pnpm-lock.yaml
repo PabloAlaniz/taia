@@ -246,8 +246,8 @@ importers:
         specifier: ^0.6.0
         version: 0.6.0
       omniwebhook:
-        specifier: ^0.2.0
-        version: 0.2.0(standardwebhooks@1.3.0)
+        specifier: ^0.5.0
+        version: 0.5.0(@opentelemetry/api@1.10.0)(standardwebhooks@1.3.0)
       pg:
         specifier: ^8.23.1
         version: 8.23.1
@@ -4303,12 +4303,16 @@ packages:
     resolution: {integrity: sha512-YirJwvxA4Uui8aQEW8FNjwnvCSJfkzmKUm/qQBUYXrifUnSxH7p1Bh7wBa/WUqQiwYcaf6cWow0igf9V6vA3dA==}
     engines: {node: '>=20'}
 
-  omniwebhook@0.2.0:
-    resolution: {integrity: sha512-rCHg8OJkIypzWdyExDWortq8CMDoak/Cgjba68qk+27O4cE1lVkfYawPhSKvjYesgCI1DbZ3IH9HADbPNlWrgQ==}
+  omniwebhook@0.5.0:
+    resolution: {integrity: sha512-uyzjy9lCWW3DoMJMnjkbif36Qm8uutkZks+MMLMo/56ONQuWUFSeno407CJDhzxVVW4zNX+g4oBIyYroy2qLPw==}
     engines: {node: '>=22'}
+    hasBin: true
     peerDependencies:
+      '@opentelemetry/api': ^1.9.0
       standardwebhooks: ^1.3.0
     peerDependenciesMeta:
+      '@opentelemetry/api':
+        optional: true
       standardwebhooks:
         optional: true
 
@@ -10202,8 +10206,9 @@ snapshots:
 
   omnilimit@0.6.0: {}
 
-  omniwebhook@0.2.0(standardwebhooks@1.3.0):
+  omniwebhook@0.5.0(@opentelemetry/api@1.10.0)(standardwebhooks@1.3.0):
     optionalDependencies:
+      '@opentelemetry/api': 1.10.0
       standardwebhooks: 1.3.0
 
   on-finished@2.4.2:
