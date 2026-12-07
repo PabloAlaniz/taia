@@ -73,7 +73,10 @@
       "hono": ">=4.13.16",
       "@hono/node-server": ">=2.1.6",
       "express-rate-limit": ">=8.2.2",
-      "minimatch@>=10 <11": ">=11.0.1"
+      "minimatch@>=10 <11": ">=11.0.1",
+      "minimatch@>=11.0.0 <11.0.7": "^11.0.7",
+      "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",
+      "ws@>=8.0.0 <8.23.0": "8.23.0"
     },
     "auditConfig": {
       "ignoreGhsas": [
