@@ -28,11 +28,11 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.11.0",
-    "@openclaw/gateway-client": "2026.11.6",
-    "@openclaw/gateway-protocol": "2026.11.6",
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@openclaw/gateway-client": "2026.12.2",
+    "@openclaw/gateway-protocol": "2026.12.2",
     "@taia/types": "workspace:*",
-    "ws": "^8.23.0"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@types/ws": "^8.18.2",
