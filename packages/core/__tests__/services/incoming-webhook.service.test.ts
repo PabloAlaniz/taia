@@ -182,6 +182,12 @@ describe('handleIncomingWebhook', () => {
       401,
       'MISSING_SIGNATURE',
     ],
+    [
+      'larger than the receiver takes',
+      () => standardRequest({ filler: 'x'.repeat(1024 * 1024) }),
+      413,
+      'WEBHOOK_TOO_LARGE',
+    ],
   ] as const)(
     'rejects a delivery %s without touching anything',
     async (_name, build, status, code) => {

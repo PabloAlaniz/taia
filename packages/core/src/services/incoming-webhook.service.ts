@@ -108,7 +108,10 @@ function verifierFor(request: IncomingRequest, secret: string, clock?: Clock): V
     : standardScheme(config)
 }
 
-const REJECTIONS: Record<Rejection, { code: string; message: string }> = {
+/** Every way the receiver turns a delivery down before the handler runs. */
+type Refusal = Rejection | 'too_large' | 'unprocessable'
+
+const REJECTIONS: Record<Refusal, { code: string; message: string }> = {
   unconfigured: {
     code: 'WEBHOOK_SECRET_NOT_CONFIGURED',
     message:
@@ -119,9 +122,11 @@ const REJECTIONS: Record<Rejection, { code: string; message: string }> = {
   malformed: { code: 'MALFORMED_SIGNATURE', message: 'Malformed webhook signature headers' },
   invalid: { code: 'INVALID_SIGNATURE', message: 'Invalid webhook signature' },
   stale: { code: 'STALE_WEBHOOK', message: 'Webhook timestamp is outside the replay window' },
+  too_large: { code: 'WEBHOOK_TOO_LARGE', message: 'Webhook body is too large' },
+  unprocessable: { code: 'UNPROCESSABLE_WEBHOOK', message: 'Webhook payload was not accepted' },
 }
 
-function rejected(outcome: Rejection): IncomingWebhookError {
+function rejected(outcome: Refusal): IncomingWebhookError {
   const { code, message } = REJECTIONS[outcome]
   // A secret that exists but cannot sign is still a configuration problem.
   const status = outcome === 'unconfigured' ? 428 : httpStatusFor(outcome)
