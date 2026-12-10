@@ -73,7 +73,7 @@ services:
       start_period: 20s
 
   postgres:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-taia}
@@ -92,7 +92,7 @@ services:
   # Postgres for the integration tests (`pnpm db:test:up`). Behind a profile so
   # `docker compose up` and the smoke test never start it.
   test-db:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     profiles: [test]
     environment:
       POSTGRES_USER: taia_test
