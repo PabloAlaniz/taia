@@ -25,7 +25,7 @@
   "engines": {
     "node": ">=26.0.0"
   },
-  "packageManager": "pnpm@9.15.4",
+  "packageManager": "pnpm@9.15.9",
   "scripts": {
     "dev": "turbo dev",
     "build": "turbo build",
@@ -61,7 +61,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.7",
-    "dependency-cruiser": "18.8.0",
+    "dependency-cruiser": "18.9.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.1",
     "pg": "^8.23.1",
@@ -75,8 +75,8 @@
       "express-rate-limit": ">=8.2.2",
       "minimatch@>=10 <11": ">=11.0.1",
       "minimatch@>=11.0.0 <11.0.7": "^11.0.7",
-      "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",
-      "ws@>=8.0.0 <8.23.0": "8.23.0"
+      "cross-spawn@>=7.0.0 <7.1.1": "7.1.2",
+      "ws@>=8.0.0 <8.23.0": "8.23.1"
     },
     "auditConfig": {
       "ignoreGhsas": [
