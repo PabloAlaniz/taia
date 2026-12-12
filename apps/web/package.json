@@ -17,8 +17,8 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.11.0",
     "@hello-pangea/dnd": "^18.0.1",
-    "@openclaw/gateway-client": "2026.11.6",
-    "@openclaw/gateway-protocol": "2026.11.6",
+    "@openclaw/gateway-client": "2026.12.6",
+    "@openclaw/gateway-protocol": "2026.12.6",
     "@taia/core": "workspace:*",
     "@taia/domain": "workspace:*",
     "@taia/runtime": "workspace:*",
@@ -40,7 +40,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
