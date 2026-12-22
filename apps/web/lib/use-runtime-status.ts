@@ -4,11 +4,7 @@ import { useState, useEffect } from 'react'
 
 /** `degraded`: some runtime instances are connected and some are not. */
 export type RuntimeConnectionState =
-  | 'connected'
-  | 'connecting'
-  | 'degraded'
-  | 'disconnected'
-  | 'unknown'
+  'connected' | 'connecting' | 'degraded' | 'disconnected' | 'unknown'
 
 export interface RuntimeInstanceStatus {
   instanceId: string

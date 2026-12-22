@@ -23,9 +23,7 @@ type AuditEvent = {
 }
 
 type LoadStatus =
-  | { kind: 'loading' }
-  | { kind: 'error'; detail: string | null }
-  | { kind: 'loaded'; total: number }
+  { kind: 'loading' } | { kind: 'error'; detail: string | null } | { kind: 'loaded'; total: number }
 
 const DEFAULT_WORKSPACE_ID = 'ws-default'
 

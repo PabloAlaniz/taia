@@ -73,9 +73,7 @@ export interface RuntimeImageAttachment {
 
 /** Why a session is being started, so the adapter can phrase the kickoff. */
 export type SpawnTrigger =
-  | { kind: 'heartbeat' }
-  | { kind: 'task'; taskId: string }
-  | { kind: 'prompt' }
+  { kind: 'heartbeat' } | { kind: 'task'; taskId: string } | { kind: 'prompt' }
 
 export interface SpawnOptions {
   label?: string
