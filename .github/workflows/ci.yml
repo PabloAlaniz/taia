@@ -127,8 +127,8 @@ jobs:
 
       - name: Security audit
         # Fails on high or critical advisories. One without a fix can be
-        # listed, with its reason, in `pnpm.auditConfig.ignoreGhsas`
-        # (package.json) and .github/SECURITY.md.
+        # listed, with its reason, in `audit.ignore`
+        # (pnpm-workspace.yaml) and .github/SECURITY.md.
         run: pnpm audit --audit-level=high
 
   # ============================================================================

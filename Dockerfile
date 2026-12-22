@@ -10,13 +10,13 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV TAIA_BIND_HOST=0.0.0.0
 
 # Install pnpm (pinned to match package.json's packageManager field) and system deps
-RUN npm install -g pnpm@9.15.4 && \
+RUN npm install -g pnpm@12.30.1 && \
     apt-get update && apt-get install -y curl postgresql-client && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
 # Copy workspace config first (cache layer)
-COPY pnpm-workspace.yaml pnpm-lock.yaml turbo.json package.json .npmrc ./
+COPY pnpm-workspace.yaml pnpm-lock.yaml turbo.json package.json ./
 COPY packages/types/package.json packages/types/
 COPY packages/core/package.json packages/core/
 COPY packages/domain/package.json packages/domain/

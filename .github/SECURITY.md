@@ -73,7 +73,7 @@ Para sumar basic auth delante, ver [Deploy](https://pabloalaniz.github.io/taia/g
 - CI falla ante un aviso de severidad alta o crítica (`pnpm audit`), ante un secreto en los commits de un PR o push (gitleaks) y, con el repo público, ante una dependencia nueva con vulnerabilidades altas (dependency review) o un hallazgo de CodeQL.
 - Las imágenes de `ghcr.io/pabloalaniz/taia` llevan SBOM y procedencia SLSA, generados por el mismo workflow que las publica.
 
-Avisos de `pnpm audit` ignorados a propósito (`pnpm.auditConfig.ignoreGhsas` en `package.json`):
+Avisos de `pnpm audit` ignorados a propósito (`audit.ignore` en `pnpm-workspace.yaml`):
 
 | Aviso | Paquete | Por qué |
 |---|---|---|
