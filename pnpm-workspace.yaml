@@ -2,3 +2,28 @@ packages:
   - "apps/*"
   - "packages/*"
   - "tools/*"
+
+shamefullyHoist: true
+autoInstallPeers: true
+
+overrides:
+  hono: ">=4.13.16"
+  "@hono/node-server": ">=2.1.6"
+  express-rate-limit: ">=8.2.2"
+  "minimatch@>=10 <11": ">=11.0.1"
+  "minimatch@>=11.0.0 <11.0.7": "^11.0.7"
+  "cross-spawn@>=7.0.0 <7.1.1": "7.1.2"
+  "ws@>=8.0.0 <8.23.0": "8.23.1"
+  "css-what@>=7.0.0 <8.1.0": "8.1.0"
+
+# Advisories ignored on purpose; the reasons are in .github/SECURITY.md.
+audit:
+  ignore:
+    - GHSA-fc5q-39xc-vjpf
+
+# Dependencies allowed to run install scripts. Any other one that has them
+# fails the install until it is listed here with true or false.
+allowBuilds:
+  "@parcel/watcher": true
+  "@swc/core": true
+  esbuild: true

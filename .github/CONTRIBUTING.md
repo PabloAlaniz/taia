@@ -12,7 +12,7 @@
 ## Configuración del entorno
 
 ```bash
-# Requisitos: Node.js 26 y pnpm 9.15 (corepack enable)
+# Requisitos: Node.js 26 y pnpm 12.30 (npm install -g pnpm@12.30.1)
 
 # 1. Clonar e instalar
 git clone https://github.com/PabloAlaniz/taia.git
