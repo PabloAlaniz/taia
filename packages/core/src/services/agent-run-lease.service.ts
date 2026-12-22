@@ -38,8 +38,7 @@ export function agentRunLockMode(
 
 /** What a trigger may do: start a run (holding `leaseId`, if any) or join `running`. */
 export type AgentRunClaim =
-  | { start: true; leaseId: string | null }
-  | { start: false; running: AgentRunLease }
+  { start: true; leaseId: string | null } | { start: false; running: AgentRunLease }
 
 /**
  * Claim the agent's next run. A database error never blocks a trigger: it is

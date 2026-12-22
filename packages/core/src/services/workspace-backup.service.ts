@@ -54,8 +54,7 @@ export interface WorkspaceBackupPreflightFailed {
 }
 
 export type WorkspaceBackupPreflightResult =
-  | WorkspaceBackupPreflightOk
-  | WorkspaceBackupPreflightFailed
+  WorkspaceBackupPreflightOk | WorkspaceBackupPreflightFailed
 
 export interface WorkspaceBackupRestoreAdapter {
   restoreWorkspaceBackup(input: {

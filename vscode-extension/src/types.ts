@@ -1,12 +1,5 @@
 export type TaskStatus =
-  | 'TODO'
-  | 'IDEA'
-  | 'INBOX'
-  | 'ASSIGNED'
-  | 'IN_PROGRESS'
-  | 'REVIEW'
-  | 'DONE'
-  | 'REJECTED'
+  'TODO' | 'IDEA' | 'INBOX' | 'ASSIGNED' | 'IN_PROGRESS' | 'REVIEW' | 'DONE' | 'REJECTED'
 export type TaskPriority = 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT'
 
 export interface TaiaTask {

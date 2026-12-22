@@ -362,13 +362,7 @@ export interface SavedFilter {
 // === Worktree ===
 
 export type WorktreeStatus =
-  | 'creating'
-  | 'active'
-  | 'reviewing'
-  | 'merging'
-  | 'merged'
-  | 'failed'
-  | 'cleanup'
+  'creating' | 'active' | 'reviewing' | 'merging' | 'merged' | 'failed' | 'cleanup'
 export type MergeStrategy = 'merge' | 'squash' | 'rebase'
 
 export interface Worktree {
