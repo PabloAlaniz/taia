@@ -59,7 +59,7 @@ class RepositoryRepository extends CrudRepository<Repository> {
   }
 
   /** Override update to handle is_primary exclusivity within a transaction */
-  async update(
+  override async update(
     id: string,
     updates: Partial<Pick<Repository, 'name' | 'url' | 'is_primary'>>,
   ): Promise<Repository | null> {

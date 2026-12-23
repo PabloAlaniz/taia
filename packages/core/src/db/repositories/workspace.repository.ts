@@ -50,7 +50,7 @@ class WorkspaceRepository extends CrudRepository<Workspace> {
     return (await this.getById(id))!
   }
 
-  async delete(id: string): Promise<boolean> {
+  override async delete(id: string): Promise<boolean> {
     // Prevent deleting the default workspace
     const ws = await this.getById(id)
     if (!ws || ws.is_default) return false
