@@ -14,7 +14,7 @@ import { GET, PUT } from '@/app/api/agents/[agentId]/memory/[filename]/route'
 beforeEach(() => vi.clearAllMocks())
 
 const makeParams = (agentId: string, filename: string) => ({
-  params: { agentId, filename },
+  params: Promise.resolve({ agentId, filename }),
 })
 
 describe('GET /api/agents/[agentId]/memory/[filename]', () => {

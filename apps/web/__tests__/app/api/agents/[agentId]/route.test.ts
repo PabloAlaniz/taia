@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
+import { NextRequest } from 'next/server'
 import { GET, PUT, DELETE } from '@/app/api/agents/[agentId]/route'
 
 vi.mock('@taia/core/services/activity.service', () => ({
@@ -28,11 +29,11 @@ vi.mock('@taia/core/services/agent.service', () => ({
   ),
 }))
 
-const mockParams = (agentId: string) => ({ params: { agentId } })
+const mockParams = (agentId: string) => ({ params: Promise.resolve({ agentId }) })
 
 describe('GET /api/agents/[agentId]', () => {
   it('returns agent when found', async () => {
-    const req = new Request('http://localhost/api/agents/agent-1')
+    const req = new NextRequest('http://localhost/api/agents/agent-1')
     const res = await GET(req, mockParams('agent-1'))
     const data = await res.json()
 
@@ -42,7 +43,7 @@ describe('GET /api/agents/[agentId]', () => {
   })
 
   it('returns 404 when agent not found', async () => {
-    const req = new Request('http://localhost/api/agents/unknown')
+    const req = new NextRequest('http://localhost/api/agents/unknown')
     const res = await GET(req, mockParams('unknown'))
 
     expect(res.status).toBe(404)
@@ -51,7 +52,7 @@ describe('GET /api/agents/[agentId]', () => {
 
 describe('PUT /api/agents/[agentId]', () => {
   it('updates agent when found', async () => {
-    const req = new Request('http://localhost/api/agents/agent-1', {
+    const req = new NextRequest('http://localhost/api/agents/agent-1', {
       method: 'PUT',
       body: JSON.stringify({ role: 'Senior Developer', enabled: false }),
     })
@@ -64,7 +65,7 @@ describe('PUT /api/agents/[agentId]', () => {
   })
 
   it('returns 404 when agent not found', async () => {
-    const req = new Request('http://localhost/api/agents/unknown', {
+    const req = new NextRequest('http://localhost/api/agents/unknown', {
       method: 'PUT',
       body: JSON.stringify({ role: 'Test' }),
     })
@@ -76,7 +77,7 @@ describe('PUT /api/agents/[agentId]', () => {
 
 describe('DELETE /api/agents/[agentId]', () => {
   it('deletes agent when found', async () => {
-    const req = new Request('http://localhost/api/agents/agent-1', {
+    const req = new NextRequest('http://localhost/api/agents/agent-1', {
       method: 'DELETE',
     })
     const res = await DELETE(req, mockParams('agent-1'))
@@ -91,7 +92,7 @@ describe('DELETE /api/agents/[agentId]', () => {
   })
 
   it('returns 404 when agent not found', async () => {
-    const req = new Request('http://localhost/api/agents/unknown', {
+    const req = new NextRequest('http://localhost/api/agents/unknown', {
       method: 'DELETE',
     })
     const res = await DELETE(req, mockParams('unknown'))

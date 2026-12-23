@@ -12,7 +12,7 @@ import { GET, POST, PATCH, DELETE } from '@/app/api/agents/[agentId]/cron/route'
 import * as cronService from '@taia/core/services/cron.service'
 import { NotFoundError } from '@taia/core/errors'
 
-const mockParams = (agentId: string) => ({ params: { agentId } })
+const mockParams = (agentId: string) => ({ params: Promise.resolve({ agentId }) })
 
 const fakeCron = {
   agentId: 'agent-1',

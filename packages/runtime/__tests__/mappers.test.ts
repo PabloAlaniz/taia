@@ -12,7 +12,7 @@ import {
 
 describe('OpenClaw mappers', () => {
   it('toRuntimeAgent preserves identity fields', () => {
-    expect(toRuntimeAgent({ id: 'a', name: 'A', configured: true })).toEqual({
+    expect(toRuntimeAgent({ id: 'a', name: 'A' })).toEqual({
       id: 'a',
       name: 'A',
       configured: true,

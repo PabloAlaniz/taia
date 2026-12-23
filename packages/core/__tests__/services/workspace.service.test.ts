@@ -397,7 +397,9 @@ describe('workspace.service', () => {
   // ---------------------------------------------------------------
   describe('createWorkspaceWithSetup', () => {
     const seededDefault = { id: 'ws-default', name: 'Default', slug: 'default', is_default: true }
-    const columns = [{ slug: 'TODO', label: 'To Do' }]
+    const columns = [
+      { slug: 'TODO', label: 'To Do', icon: '', is_initial_state: true, is_done_state: false },
+    ]
 
     beforeEach(() => {
       mockGetAllAgents.mockResolvedValue([])

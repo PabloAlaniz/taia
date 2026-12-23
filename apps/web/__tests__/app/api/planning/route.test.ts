@@ -56,7 +56,7 @@ describe('/api/planning', () => {
       mockListPlanningRuns.mockResolvedValue([{ id: 'plan-run-1', status: 'passed' }])
       const req = new NextRequest('http://localhost/api/planning?workspace_id=ws-1&task_id=task-1')
 
-      const res = await GET(req)
+      const res = await GET(req, { params: Promise.resolve({}) })
       const data = await res.json()
 
       expect(res.status).toBe(200)
@@ -99,7 +99,7 @@ describe('/api/planning', () => {
         body: JSON.stringify({ goal: 'Build auth', task_id: 'task-1' }),
       })
 
-      const res = await POST(req)
+      const res = await POST(req, { params: Promise.resolve({}) })
       const data = await res.json()
 
       expect(res.status).toBe(200)
@@ -129,7 +129,7 @@ describe('/api/planning', () => {
         body: JSON.stringify({ goal: 'Build auth', task_id: 'task-1' }),
       })
 
-      const res = await POST(req)
+      const res = await POST(req, { params: Promise.resolve({}) })
       const data = await res.json()
 
       expect(res.status).toBe(400)
@@ -152,7 +152,7 @@ describe('/api/planning', () => {
         body: JSON.stringify({}),
       })
 
-      const res = await POST(req)
+      const res = await POST(req, { params: Promise.resolve({}) })
       const data = await res.json()
 
       expect(data.ok).toBe(false)
@@ -176,7 +176,7 @@ describe('/api/planning', () => {
         }),
       })
 
-      const res = await POST(req)
+      const res = await POST(req, { params: Promise.resolve({}) })
       const data = await res.json()
 
       expect(res.status).toBe(200)

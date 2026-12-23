@@ -103,7 +103,7 @@ describe('POST /api/filters', () => {
       headers: { 'Content-Type': 'application/json' },
     })
 
-    const res = await POST(req)
+    const res = await POST(req, { params: Promise.resolve({}) })
     const data = await res.json()
 
     expect(res.status).toBe(201)
@@ -119,7 +119,7 @@ describe('POST /api/filters', () => {
       headers: { 'Content-Type': 'application/json' },
     })
 
-    const res = await POST(req)
+    const res = await POST(req, { params: Promise.resolve({}) })
     expect(res.status).toBe(400)
   })
 })

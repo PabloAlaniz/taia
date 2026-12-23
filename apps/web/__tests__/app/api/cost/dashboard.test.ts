@@ -21,7 +21,7 @@ describe('GET /api/cost/dashboard', () => {
     vi.mocked(costService.getDashboardMetrics).mockResolvedValue(mockMetrics)
 
     const req = new NextRequest('http://localhost/api/cost/dashboard')
-    const res = await GET(req)
+    const res = await GET(req, { params: Promise.resolve({}) })
     const data = await res.json()
 
     expect(data.ok).toBe(true)
@@ -38,14 +38,14 @@ describe('GET /api/cost/dashboard', () => {
     vi.mocked(costService.getDashboardMetrics).mockResolvedValue(mockMetrics)
 
     const req = new NextRequest('http://localhost/api/cost/dashboard?period=24h')
-    await GET(req)
+    await GET(req, { params: Promise.resolve({}) })
 
     expect(costService.getDashboardMetrics).toHaveBeenCalledWith('24h')
   })
 
   it('returns 400 for invalid period', async () => {
     const req = new NextRequest('http://localhost/api/cost/dashboard?period=invalid')
-    const res = await GET(req)
+    const res = await GET(req, { params: Promise.resolve({}) })
 
     expect(res.status).toBe(400)
   })

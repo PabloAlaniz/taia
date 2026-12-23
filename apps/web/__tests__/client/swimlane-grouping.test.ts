@@ -120,6 +120,7 @@ function makeTask(overrides: Partial<Task> = {}): Task {
     priority: 'MEDIUM' as TaskPriority,
     confidence: 'needs-approval' as const,
     tags: [],
+    created_by: 'person-1',
     created_at: '2026-01-01T00:00:00Z',
     updated_at: '2026-01-01T00:00:00Z',
     ...overrides,

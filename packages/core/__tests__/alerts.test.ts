@@ -8,7 +8,7 @@ const mockGetSetting = vi.fn()
 const mockSendChannelMessage = vi.fn()
 const mockAdapter = {
   id: 'openclaw',
-  capabilities: { has: (cap: string) => cap === RuntimeCapability.Messaging },
+  capabilities: { has: (cap: string): boolean => cap === RuntimeCapability.Messaging },
   sendChannelMessage: (...args: unknown[]) => mockSendChannelMessage(...args),
 }
 

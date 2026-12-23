@@ -108,6 +108,7 @@ describe('activity.repository', () => {
 
       await logActivity({
         type: 'custom',
+        agent_id: '',
         message: 'msg',
         metadata: { key: 'val' },
       })

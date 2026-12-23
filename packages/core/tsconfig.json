@@ -1,15 +1,17 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "types": ["node", "vitest/globals"],
     "paths": {
       "@taia/types": ["../../packages/types/src"],
       "@taia/types/*": ["../../packages/types/src/*"],
       "@taia/runtime": ["../../packages/runtime/src"],
       "@taia/runtime/*": ["../../packages/runtime/src/*"],
       "@taia/domain": ["../../packages/domain/src"],
-      "@taia/domain/*": ["../../packages/domain/src/*"]
+      "@taia/domain/*": ["../../packages/domain/src/*"],
+      "@taia/core": ["./src"],
+      "@taia/core/*": ["./src/*"]
     }
   },
-  "include": ["src/**/*.ts"],
-  "exclude": ["__tests__"]
+  "include": ["src/**/*.ts", "__tests__/**/*.ts"]
 }

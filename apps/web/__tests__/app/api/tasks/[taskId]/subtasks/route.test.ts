@@ -22,7 +22,7 @@ import { GET, POST } from '@/app/api/tasks/[taskId]/subtasks/route'
 beforeEach(() => vi.clearAllMocks())
 
 const makeParams = (taskId: string) => ({
-  params: { taskId },
+  params: Promise.resolve({ taskId }),
 })
 
 describe('GET /api/tasks/[taskId]/subtasks', () => {

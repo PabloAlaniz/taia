@@ -18,7 +18,7 @@ import {
 } from '@taia/core/db/repositories/saved-filter.repository'
 
 describe('saved-filter.repository', () => {
-  const filterConfig = { statuses: ['INBOX', 'IN_PROGRESS'], agents: [] }
+  const filterConfig = { status: 'INBOX', tags: ['bug'] }
 
   const rawRow = {
     id: 'filter-1',
@@ -58,12 +58,12 @@ describe('saved-filter.repository', () => {
 
     it('parses filter_config from string to object', async () => {
       mockQuery.mockResolvedValueOnce({
-        rows: [{ ...rawRow, filter_config: '{"statuses":["DONE"]}' }],
+        rows: [{ ...rawRow, filter_config: '{"status":"DONE"}' }],
       })
 
       const result = await getAllSavedFilters()
 
-      expect(result[0].filter_config).toEqual({ statuses: ['DONE'] })
+      expect(result[0].filter_config).toEqual({ status: 'DONE' })
     })
 
     it('handles filter_config already as an object (not string)', async () => {
@@ -172,7 +172,7 @@ describe('saved-filter.repository', () => {
         rows: [{ ...rawRow, name: 'Updated', is_predefined: false }],
       })
 
-      const newConfig = { statuses: ['DONE'] }
+      const newConfig = { status: 'DONE' }
       const result = await updateSavedFilter('filter-1', {
         name: 'Updated',
         icon: 'check',

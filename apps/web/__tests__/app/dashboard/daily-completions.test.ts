@@ -14,6 +14,7 @@ function makeTask(overrides: Partial<Task> = {}): Task {
     status: 'DONE',
     priority: 'MEDIUM',
     confidence: 'notify-only',
+    created_by: 'person-1',
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
     completed_at: new Date().toISOString(),

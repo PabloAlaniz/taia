@@ -18,7 +18,9 @@ const mockMoveTask = vi.fn()
 const mockAssignTask = vi.fn()
 const mockGetAgentById = vi.fn()
 const mockEventBusEmit = vi.fn()
-const mockGetWorkspaceColumns = vi.fn(async (_workspaceId: string) => [] as Array<{ slug: string }>)
+const mockGetWorkspaceColumns = vi.fn(
+  async (_workspaceId: string) => [] as Array<{ slug: string; is_initial_state?: boolean }>,
+)
 
 vi.mock('@taia/core/db', () => ({
   getAllTasks: (...args: any[]) => mockGetAllTasks(...args),
@@ -238,7 +240,7 @@ describe('workspace column validation', () => {
     mockGetWorkspaceColumns.mockResolvedValueOnce([
       { slug: 'LEAD', is_initial_state: false },
       { slug: 'NEW', is_initial_state: true },
-    ] as Array<{ slug: string }>)
+    ])
     mockCreateTask.mockImplementation(async (data: { status?: string }) => ({ id: 't9', ...data }))
 
     const task = await createTaskWithBroadcast({

@@ -37,6 +37,7 @@ describe('worktree-listener', () => {
       type: 'task:assigned',
       payload: { task, agentId: 'agent-1' },
       timestamp: Date.now(),
+      actor: 'person-1',
     })
 
     expect(mockCreateWorktree).toHaveBeenCalledWith({
@@ -53,6 +54,7 @@ describe('worktree-listener', () => {
       type: 'task:assigned',
       payload: { task, agentId: 'agent-1' },
       timestamp: Date.now(),
+      actor: 'person-1',
     })
 
     expect(mockCreateWorktree).not.toHaveBeenCalled()
@@ -65,6 +67,7 @@ describe('worktree-listener', () => {
       type: 'task:assigned',
       payload: { task, agentId: 'agent-1' },
       timestamp: Date.now(),
+      actor: 'person-1',
     })
 
     expect(mockCreateWorktree).not.toHaveBeenCalled()
@@ -81,6 +84,7 @@ describe('worktree-listener', () => {
         type: 'task:assigned',
         payload: { task, agentId: 'agent-1' },
         timestamp: Date.now(),
+        actor: 'person-1',
       }),
     ).resolves.not.toThrow()
 
@@ -99,6 +103,7 @@ describe('worktree-listener', () => {
       type: 'task:assigned',
       payload: { task, agentId: 'agent-1' },
       timestamp: Date.now(),
+      actor: 'person-1',
     })
 
     expect(mockCreateWorktree).toHaveBeenCalledWith({

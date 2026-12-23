@@ -140,11 +140,11 @@ describe('worktree.repository', () => {
     it('returns worktrees filtered by status', async () => {
       mockQuery.mockResolvedValueOnce({ rows: [rawRow] })
 
-      const result = await getWorktreesByStatus('created')
+      const result = await getWorktreesByStatus('active')
 
       expect(mockQuery).toHaveBeenCalledWith(
         'SELECT * FROM worktrees WHERE status = $1 ORDER BY created_at DESC',
-        ['created'],
+        ['active'],
       )
       expect(result).toHaveLength(1)
     })

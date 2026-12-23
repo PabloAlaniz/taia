@@ -20,6 +20,7 @@ function mockTask(overrides: Partial<Task> = {}): Task {
     status: 'INBOX',
     priority: 'MEDIUM',
     confidence: 'notify-only',
+    created_by: 'person-1',
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
     ...overrides,

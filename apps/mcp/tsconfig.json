@@ -10,6 +10,5 @@
       "@taia/domain/*": ["../../packages/domain/src/*"]
     }
   },
-  "include": ["src/**/*.ts"],
-  "exclude": ["__tests__"]
+  "include": ["src/**/*.ts", "__tests__/**/*.ts"]
 }

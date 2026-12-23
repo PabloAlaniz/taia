@@ -157,7 +157,7 @@ describe('GET /api/agents/[agentId]/stream', () => {
     const text = decoder.decode(value)
     expect(text).toContain('"type":"chat_delta"')
     expect(text).toContain('"runId":"r1"')
-    reader.cancel()
+    await reader.cancel()
     abort.abort()
   })
 
@@ -182,7 +182,7 @@ describe('GET /api/agents/[agentId]/stream', () => {
     const text = decoder.decode(value)
     expect(text).toContain('"type":"agent_event"')
     expect(text).toContain('"agentId":"agent-1"')
-    reader.cancel()
+    await reader.cancel()
     abort.abort()
   })
 })

@@ -20,7 +20,7 @@ describe('POST /api/agents/reorder', () => {
       body: JSON.stringify({ orderedIds: ['agent-1', 'bob', 'charlie'] }),
       headers: { 'Content-Type': 'application/json' },
     })
-    const res = await POST(req)
+    const res = await POST(req, { params: Promise.resolve({}) })
     const data = await res.json()
 
     expect(res.status).toBe(200)
@@ -34,7 +34,7 @@ describe('POST /api/agents/reorder', () => {
       body: JSON.stringify({ orderedIds: 'not-an-array' }),
       headers: { 'Content-Type': 'application/json' },
     })
-    const res = await POST(req)
+    const res = await POST(req, { params: Promise.resolve({}) })
 
     expect(res.status).toBe(400)
   })
@@ -47,7 +47,7 @@ describe('POST /api/agents/reorder', () => {
       body: JSON.stringify({ orderedIds: ['a'] }),
       headers: { 'Content-Type': 'application/json' },
     })
-    const res = await POST(req)
+    const res = await POST(req, { params: Promise.resolve({}) })
 
     expect(res.status).toBe(500)
   })

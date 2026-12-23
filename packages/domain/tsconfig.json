@@ -3,9 +3,10 @@
   "compilerOptions": {
     "paths": {
       "@taia/types": ["../../packages/types/src"],
-      "@taia/types/*": ["../../packages/types/src/*"]
+      "@taia/types/*": ["../../packages/types/src/*"],
+      "@taia/domain": ["./src"],
+      "@taia/domain/*": ["./src/*"]
     }
   },
-  "include": ["src/**/*.ts"],
-  "exclude": ["__tests__"]
+  "include": ["src/**/*.ts", "__tests__/**/*.ts"]
 }

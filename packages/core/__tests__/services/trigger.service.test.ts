@@ -29,7 +29,7 @@ const mockLoadBundle = vi.fn()
 vi.mock('@taia/core/services/context.service', () => ({
   loadAgentContextBundle: (...args: unknown[]) => mockLoadBundle(...args),
 }))
-const mockEnsureSynced = vi.fn(() => Promise.resolve())
+const mockEnsureSynced = vi.fn((..._args: unknown[]) => Promise.resolve())
 vi.mock('@taia/core/services/context-sync.service', () => ({
   ensureAgentContextSynced: (...args: unknown[]) => mockEnsureSynced(...args),
 }))
@@ -38,8 +38,8 @@ vi.mock('@taia/core/services/agent-context.service', () => ({
 }))
 
 const mockClaim = vi.fn()
-const mockTrack = vi.fn(() => Promise.resolve())
-const mockAbandon = vi.fn(() => Promise.resolve())
+const mockTrack = vi.fn((..._args: unknown[]) => Promise.resolve())
+const mockAbandon = vi.fn((..._args: unknown[]) => Promise.resolve())
 vi.mock('@taia/core/services/agent-run-lease.service', () => ({
   claimAgentRun: (...args: unknown[]) => mockClaim(...args),
   trackAgentRun: (...args: unknown[]) => mockTrack(...args),

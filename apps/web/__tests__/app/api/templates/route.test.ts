@@ -105,7 +105,7 @@ describe('POST /api/templates', () => {
       method: 'POST',
       body: JSON.stringify({ name: 'New Template', description: 'Test' }),
     })
-    const res = await POST(req)
+    const res = await POST(req, { params: Promise.resolve({}) })
     const data = await res.json()
 
     expect(res.status).toBe(201)
@@ -118,7 +118,7 @@ describe('POST /api/templates', () => {
       method: 'POST',
       body: JSON.stringify({ description: 'Missing name' }),
     })
-    const res = await POST(req)
+    const res = await POST(req, { params: Promise.resolve({}) })
     const data = await res.json()
 
     expect(res.status).toBe(400)

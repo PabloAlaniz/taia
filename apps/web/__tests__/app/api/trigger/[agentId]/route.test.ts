@@ -11,12 +11,15 @@ import * as triggerService from '@taia/core/services/trigger.service'
 beforeEach(() => vi.clearAllMocks())
 
 const makeParams = (agentId: string) => ({
-  params: { agentId },
+  params: Promise.resolve({ agentId }),
 })
 
 describe('POST /api/trigger/[agentId]', () => {
   it('triggers heartbeat successfully', async () => {
-    vi.mocked(triggerService.triggerAgentHeartbeat).mockResolvedValue({ ok: true })
+    vi.mocked(triggerService.triggerAgentHeartbeat).mockResolvedValue({
+      ok: true,
+      agentId: 'agent-1',
+    })
 
     const req = new NextRequest('http://localhost/api/trigger/agent-1', { method: 'POST' })
     const res = await POST(req, makeParams('agent-1'))
@@ -59,6 +62,7 @@ describe('POST /api/trigger/[agentId]', () => {
   it('returns 404 when no heartbeat configured', async () => {
     vi.mocked(triggerService.triggerAgentHeartbeat).mockResolvedValue({
       ok: false,
+      agentId: 'agent-1',
       error: 'No heartbeat configured',
     })
 
@@ -80,7 +84,10 @@ describe('GET /api/trigger/[agentId]', () => {
   })
 
   it('triggers heartbeat when run=true', async () => {
-    vi.mocked(triggerService.triggerAgentHeartbeat).mockResolvedValue({ ok: true })
+    vi.mocked(triggerService.triggerAgentHeartbeat).mockResolvedValue({
+      ok: true,
+      agentId: 'agent-1',
+    })
 
     const req = new NextRequest('http://localhost/api/trigger/agent-1?run=true')
     const res = await GET(req, makeParams('agent-1'))
@@ -91,7 +98,10 @@ describe('GET /api/trigger/[agentId]', () => {
   })
 
   it('passes force=1 through', async () => {
-    vi.mocked(triggerService.triggerAgentHeartbeat).mockResolvedValue({ ok: true })
+    vi.mocked(triggerService.triggerAgentHeartbeat).mockResolvedValue({
+      ok: true,
+      agentId: 'agent-1',
+    })
 
     const req = new NextRequest('http://localhost/api/trigger/agent-1?run=true&force=1')
     await GET(req, makeParams('agent-1'))
