@@ -56,7 +56,7 @@ export const createBoardSlice: SliceCreator<BoardSlice> = (set, get) => ({
       await api.columns.setWipLimit(columnName, wipLimit)
     } catch (error) {
       console.error('Failed to set WIP limit:', error)
-      get().fetchColumnSettings()
+      void get().fetchColumnSettings()
     }
   },
 
@@ -84,7 +84,7 @@ export const createBoardSlice: SliceCreator<BoardSlice> = (set, get) => ({
       set({ tagColors: data.colors || {} })
     } catch (error) {
       console.error('Failed to set tag color:', error)
-      get().fetchTagColors()
+      void get().fetchTagColors()
     }
   },
 })

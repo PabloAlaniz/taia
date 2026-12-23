@@ -196,8 +196,8 @@ function Home() {
   const fontScale = useFontScale()
 
   // WebSocket realtime updates
-  const handleTaskUpdate = useCallback(() => refresh(), [refresh])
-  const handleActivityUpdate = useCallback(() => refresh(), [refresh])
+  const handleTaskUpdate = useCallback(() => void refresh(), [refresh])
+  const handleActivityUpdate = useCallback(() => void refresh(), [refresh])
 
   const { isConnected } = useRealtimeUpdates({
     onTaskUpdate: handleTaskUpdate,
@@ -209,7 +209,7 @@ function Home() {
   useKeyboardShortcuts({
     onNewTask: () => setShowModal(true),
     onSearch: () => setShowSearch(true),
-    onRefresh: refresh,
+    onRefresh: () => void refresh(),
     onEscape: () => {
       setShowSearch(false)
       setShowModal(false)
@@ -254,10 +254,10 @@ function Home() {
   // Initial load + polling fallback (reduced when WS is active)
   useEffect(() => {
     if (onboardingCompleted !== true) return
-    refresh()
+    void refresh()
     // Poll less frequently when WS is connected (safety net only)
     const pollInterval = isConnected ? 120000 : 30000
-    const interval = setInterval(refresh, pollInterval)
+    const interval = setInterval(() => void refresh(), pollInterval)
     return () => clearInterval(interval)
   }, [refresh, onboardingCompleted, isConnected])
 
@@ -368,7 +368,7 @@ function Home() {
           // Mark onboarding as complete
           await fetch('/api/onboarding/complete', { method: 'POST' })
           setOnboardingCompleted(true)
-          refresh()
+          void refresh()
         }}
       />
     )
@@ -506,7 +506,7 @@ function Home() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ tasks }),
           })
-          if (res.ok) refresh()
+          if (res.ok) void refresh()
         }}
       />
 

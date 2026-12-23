@@ -87,8 +87,10 @@ export function createHttpApp(
     })
 
     res.on('close', () => {
-      transport.close()
-      server.close()
+      // An unhandled rejection here would take the whole process down.
+      Promise.all([transport.close(), server.close()]).catch((err: unknown) => {
+        console.error('MCP close failed:', err)
+      })
     })
 
     try {

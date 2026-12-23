@@ -78,8 +78,8 @@ export function useBoardSignals(tasks: Task[]): BoardSignals {
         .forTasks(idsKey.split(','))
         .then((c) => !cancelled && c.ok && setCosts(c.costs))
         .catch(() => {})
-    load()
-    const timer = setInterval(load, POLL_MS)
+    void load()
+    const timer = setInterval(() => void load(), POLL_MS)
     return () => {
       cancelled = true
       clearInterval(timer)
@@ -134,7 +134,7 @@ export function useBoardSignals(tasks: Task[]): BoardSignals {
       const send = () => {
         timers.current.delete(approvalId)
         setPending(({ [approvalId]: _sent, ...rest }) => rest)
-        decide(approvalId, decision, decidedBy).then((err) =>
+        void decide(approvalId, decision, decidedBy).then((err) =>
           setDecisionErrors((prev) => {
             const { [approvalId]: _old, ...rest } = prev
             return err ? { ...rest, [approvalId]: err } : rest

@@ -535,7 +535,7 @@ export const TaskSidebar = forwardRef<TaskSidebarHandle, TaskSidebarProps>(funct
                         borderColor: tagColors[tag] === color ? 'white' : 'transparent',
                       }}
                       onClick={() => {
-                        setTagColor(tag, color)
+                        void setTagColor(tag, color)
                         setColorPickerTag(null)
                       }}
                       title={t('tagColor', { color })}
@@ -549,7 +549,7 @@ export const TaskSidebar = forwardRef<TaskSidebarHandle, TaskSidebarProps>(funct
                     size="xs"
                     className="text-xs text-muted hover:text-foreground mt-1.5 w-full text-center"
                     onClick={() => {
-                      setTagColor(tag, null)
+                      void setTagColor(tag, null)
                       setColorPickerTag(null)
                     }}
                   >

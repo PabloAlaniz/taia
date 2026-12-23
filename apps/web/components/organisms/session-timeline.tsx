@@ -59,8 +59,8 @@ export function SessionTimeline() {
       }
     }
 
-    fetchTimeline()
-    const interval = setInterval(fetchTimeline, 10000)
+    void fetchTimeline()
+    const interval = setInterval(() => void fetchTimeline(), 10000)
     return () => clearInterval(interval)
   }, [])
 

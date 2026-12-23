@@ -253,14 +253,15 @@ export class AnthropicAdapter implements AgentRuntimeAdapter {
       let pollTimer: ReturnType<typeof setInterval> | null = null
       if (options.fallbackPollIntervalMs && matcher.sessionKey) {
         const sessionKey = matcher.sessionKey
-        pollTimer = setInterval(async () => {
+        const poll = async () => {
           try {
             const session = await this.store.getSession(sessionKey)
             if (session && session.status !== 'running') finish()
           } catch {
             // Ignore — timeout will catch it.
           }
-        }, options.fallbackPollIntervalMs)
+        }
+        pollTimer = setInterval(() => void poll(), options.fallbackPollIntervalMs)
       }
 
       const timer = setTimeout(() => {

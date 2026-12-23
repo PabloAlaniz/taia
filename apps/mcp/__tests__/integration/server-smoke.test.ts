@@ -33,5 +33,6 @@ describe('MCP tool imports resolve correctly', () => {
       expect(tool.description).toBeTruthy()
       expect(typeof tool.handler).toBe('function')
     }
-  })
+    // Cold import of every tool and all of core: slow on a busy machine.
+  }, 30_000)
 })

@@ -31,7 +31,9 @@ describe('useBoardSignals: undoable decisions', () => {
   it('sends a queued approval only after the undo window, with who decided', async () => {
     const { result } = renderHook(() => useBoardSignals([]))
 
-    act(() => result.current.queueDecision('ap-1', 'approved', 'person-1'))
+    act(() => {
+      result.current.queueDecision('ap-1', 'approved', 'person-1')
+    })
     expect(result.current.pending['ap-1']?.decision).toBe('approved')
     expect(decide).not.toHaveBeenCalled()
 
@@ -45,8 +47,12 @@ describe('useBoardSignals: undoable decisions', () => {
   it('never sends a decision that was undone', async () => {
     const { result } = renderHook(() => useBoardSignals([]))
 
-    act(() => result.current.queueDecision('ap-1', 'rejected', 'person-1'))
-    act(() => result.current.undoDecision('ap-1'))
+    act(() => {
+      result.current.queueDecision('ap-1', 'rejected', 'person-1')
+    })
+    act(() => {
+      result.current.undoDecision('ap-1')
+    })
     await act(async () => {
       vi.advanceTimersByTime(UNDO_MS * 2)
     })
@@ -58,7 +64,9 @@ describe('useBoardSignals: undoable decisions', () => {
   it('sends what was queued when the board unmounts', () => {
     const { result, unmount } = renderHook(() => useBoardSignals([]))
 
-    act(() => result.current.queueDecision('ap-1', 'approved', 'person-1'))
+    act(() => {
+      result.current.queueDecision('ap-1', 'approved', 'person-1')
+    })
     unmount()
 
     expect(decide).toHaveBeenCalledWith('ap-1', 'approved', 'person-1')
@@ -71,7 +79,9 @@ describe('useBoardSignals: closing the tab', () => {
     vi.stubGlobal('fetch', fetchMock)
     const { result } = renderHook(() => useBoardSignals([]))
 
-    act(() => result.current.queueDecision('ap-1', 'approved', 'person-1'))
+    act(() => {
+      result.current.queueDecision('ap-1', 'approved', 'person-1')
+    })
     window.dispatchEvent(new Event('pagehide'))
 
     expect(decideOnLeave).toHaveBeenCalledWith('ap-1', 'approved', 'person-1')

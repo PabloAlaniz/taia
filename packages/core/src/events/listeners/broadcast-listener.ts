@@ -9,7 +9,7 @@ export function registerBroadcastListeners(): void {
   eventBus.on(
     'task:created',
     async (e) => {
-      broadcastTaskUpdate((e.payload.task as { id: string }).id, 'created', e.payload.task)
+      void broadcastTaskUpdate((e.payload.task as { id: string }).id, 'created', e.payload.task)
     },
     { id: 'broadcast:task-created' },
   )
@@ -17,7 +17,7 @@ export function registerBroadcastListeners(): void {
   eventBus.on(
     'task:updated',
     async (e) => {
-      broadcastTaskUpdate((e.payload.task as { id: string }).id, 'updated', e.payload.task)
+      void broadcastTaskUpdate((e.payload.task as { id: string }).id, 'updated', e.payload.task)
     },
     { id: 'broadcast:task-updated' },
   )
@@ -25,7 +25,7 @@ export function registerBroadcastListeners(): void {
   eventBus.on(
     'task:moved',
     async (e) => {
-      broadcastTaskUpdate((e.payload.task as { id: string }).id, 'moved', e.payload.task)
+      void broadcastTaskUpdate((e.payload.task as { id: string }).id, 'moved', e.payload.task)
     },
     { id: 'broadcast:task-moved' },
   )
@@ -33,7 +33,7 @@ export function registerBroadcastListeners(): void {
   eventBus.on(
     'task:deleted',
     async (e) => {
-      broadcastTaskUpdate(e.payload.taskId as string, 'deleted')
+      void broadcastTaskUpdate(e.payload.taskId as string, 'deleted')
     },
     { id: 'broadcast:task-deleted' },
   )
@@ -41,7 +41,7 @@ export function registerBroadcastListeners(): void {
   eventBus.on(
     'task:assigned',
     async (e) => {
-      broadcastTaskUpdate((e.payload.task as { id: string }).id, 'updated', e.payload.task)
+      void broadcastTaskUpdate((e.payload.task as { id: string }).id, 'updated', e.payload.task)
     },
     { id: 'broadcast:task-assigned' },
   )
@@ -49,7 +49,7 @@ export function registerBroadcastListeners(): void {
   eventBus.on(
     'dependency:added',
     async (e) => {
-      broadcastDependencyUpdate(e.payload.taskId as string, 'added', e.payload)
+      void broadcastDependencyUpdate(e.payload.taskId as string, 'added', e.payload)
     },
     { id: 'broadcast:dependency-added' },
   )
@@ -57,7 +57,7 @@ export function registerBroadcastListeners(): void {
   eventBus.on(
     'dependency:removed',
     async (e) => {
-      broadcastDependencyUpdate(e.payload.taskId as string, 'removed', e.payload)
+      void broadcastDependencyUpdate(e.payload.taskId as string, 'removed', e.payload)
     },
     { id: 'broadcast:dependency-removed' },
   )

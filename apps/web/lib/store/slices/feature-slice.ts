@@ -17,7 +17,7 @@ export const createFeatureSlice: SliceCreator<FeatureSlice> = (set, get) => ({
   syncCosts: async () => {
     try {
       await api.cost.sync()
-      get().fetchCostDashboard()
+      void get().fetchCostDashboard()
     } catch (error) {
       console.error('Failed to sync costs:', error)
     }
@@ -100,7 +100,7 @@ export const createFeatureSlice: SliceCreator<FeatureSlice> = (set, get) => ({
   createSavedFilter: async (data) => {
     try {
       await api.filters.create(data)
-      get().fetchSavedFilters()
+      void get().fetchSavedFilters()
     } catch (error) {
       console.error('Failed to create filter:', error)
     }
@@ -112,7 +112,7 @@ export const createFeatureSlice: SliceCreator<FeatureSlice> = (set, get) => ({
       if (get().activeFilterId === filterId) {
         set({ activeFilterId: null })
       }
-      get().fetchSavedFilters()
+      void get().fetchSavedFilters()
     } catch (error) {
       console.error('Failed to delete filter:', error)
     }
@@ -138,7 +138,7 @@ export const createFeatureSlice: SliceCreator<FeatureSlice> = (set, get) => ({
     try {
       const data = await api.dependencies.add(taskId, dependsOnTaskId)
       if (data.ok) {
-        get().fetchDependencies(taskId)
+        void get().fetchDependencies(taskId)
         return { ok: true }
       }
       return { ok: false, error: 'Failed to add dependency' }
@@ -154,7 +154,7 @@ export const createFeatureSlice: SliceCreator<FeatureSlice> = (set, get) => ({
     try {
       const data = await api.dependencies.remove(taskId, dependsOnTaskId)
       if (data.ok) {
-        get().fetchDependencies(taskId)
+        void get().fetchDependencies(taskId)
         return { ok: true }
       }
       return { ok: false, error: 'Failed to remove dependency' }

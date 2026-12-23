@@ -69,7 +69,7 @@ export const AgentCard = memo(function AgentCard({
         setPostTriggerPolling(true)
         setTimeout(() => setPostTriggerPolling(false), 30000)
         setTimeout(() => setStarting(false), 30000)
-        fetchLiveData()
+        void fetchLiveData()
       } else {
         setTriggerResult('✗')
       }
@@ -98,9 +98,9 @@ export const AgentCard = memo(function AgentCard({
       }
     }
 
-    fetchWithAbort()
+    void fetchWithAbort()
 
-    const interval = setInterval(fetchWithAbort, postTriggerPolling ? 2000 : 10000)
+    const interval = setInterval(() => void fetchWithAbort(), postTriggerPolling ? 2000 : 10000)
     return () => {
       controller.abort()
       clearInterval(interval)
