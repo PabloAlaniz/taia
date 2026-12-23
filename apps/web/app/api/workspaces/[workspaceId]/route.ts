@@ -12,14 +12,14 @@ import {
   deleteExistingWorkspace,
 } from '@taia/core/services/workspace.service'
 
-export const GET = withErrorBoundary(async (_req, { params }) => {
+export const GET = withErrorBoundary<'workspaceId'>(async (_req, { params }) => {
   const { workspaceId } = await params
   const workspace = await getWorkspace(workspaceId)
   if (!workspace) throw new NotFoundError('Workspace', workspaceId)
   return apiOk({ workspace })
 })
 
-export const PUT = withErrorBoundary(async (req: NextRequest, { params }) => {
+export const PUT = withErrorBoundary<'workspaceId'>(async (req: NextRequest, { params }) => {
   const { workspaceId } = await params
   const body = await req.json()
   const data = validate(UpdateWorkspaceSchema, body)
@@ -28,7 +28,7 @@ export const PUT = withErrorBoundary(async (req: NextRequest, { params }) => {
   return apiOk({ workspace })
 })
 
-export const DELETE = withErrorBoundary(async (_req, { params }) => {
+export const DELETE = withErrorBoundary<'workspaceId'>(async (_req, { params }) => {
   const { workspaceId } = await params
   const deleted = await deleteExistingWorkspace(workspaceId)
   if (!deleted) throw new NotFoundError('Workspace', workspaceId)

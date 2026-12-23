@@ -5,8 +5,8 @@ import { validate } from '@taia/core/validation/validate'
 import { SessionHistoryQuerySchema } from '@taia/core/validation/schemas'
 import { getSessionDetail } from '@taia/core/services/session.service'
 
-export const GET = withErrorBoundary(
-  async (req: NextRequest, context: { params: Promise<Record<string, string>> }) => {
+export const GET = withErrorBoundary<'sessionKey'>(
+  async (req: NextRequest, context: { params: Promise<Record<'sessionKey', string>> }) => {
     const { sessionKey } = await context.params
     const decodedKey = decodeURIComponent(sessionKey)
 

@@ -9,14 +9,14 @@ import { UpdateProjectSchema } from '@taia/core/validation/schemas'
 import { apiOk, NotFoundError } from '@taia/core/errors'
 import { withErrorBoundary } from '@taia/core/api-handler'
 
-export const GET = withErrorBoundary(async (_req: NextRequest, context) => {
+export const GET = withErrorBoundary<'projectId'>(async (_req: NextRequest, context) => {
   const { projectId } = await context.params
   const project = await getProject(projectId)
   if (!project) throw new NotFoundError('Project', projectId)
   return apiOk({ project })
 })
 
-export const PUT = withErrorBoundary(async (req: NextRequest, context) => {
+export const PUT = withErrorBoundary<'projectId'>(async (req: NextRequest, context) => {
   const { projectId } = await context.params
   const body = await req.json()
   const updates = validate(UpdateProjectSchema, body)
@@ -25,7 +25,7 @@ export const PUT = withErrorBoundary(async (req: NextRequest, context) => {
   return apiOk({ project })
 })
 
-export const DELETE = withErrorBoundary(async (_req: NextRequest, context) => {
+export const DELETE = withErrorBoundary<'projectId'>(async (_req: NextRequest, context) => {
   const { projectId } = await context.params
   const project = await getProject(projectId)
   if (!project) throw new NotFoundError('Project', projectId)

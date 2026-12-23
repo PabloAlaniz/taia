@@ -10,14 +10,14 @@ import {
 } from '@taia/core/services/dependency.service'
 
 /** GET /api/tasks/:taskId/dependencies — list blockers + dependents */
-export const GET = withErrorBoundary(async (_req: NextRequest, context) => {
+export const GET = withErrorBoundary<'taskId'>(async (_req: NextRequest, context) => {
   const { taskId } = await context.params
   const { blockers, dependents } = await getDependencies(taskId)
   return apiOk({ blockers, dependents })
 })
 
 /** POST /api/tasks/:taskId/dependencies — add a dependency */
-export const POST = withErrorBoundary(async (req: NextRequest, context) => {
+export const POST = withErrorBoundary<'taskId'>(async (req: NextRequest, context) => {
   const { taskId } = await context.params
   const body = await req.json()
   const { depends_on_task_id } = validate(AddDependencySchema, body)
@@ -26,7 +26,7 @@ export const POST = withErrorBoundary(async (req: NextRequest, context) => {
 })
 
 /** DELETE /api/tasks/:taskId/dependencies — remove a dependency */
-export const DELETE = withErrorBoundary(async (req: NextRequest, context) => {
+export const DELETE = withErrorBoundary<'taskId'>(async (req: NextRequest, context) => {
   const { taskId } = await context.params
   const { depends_on_task_id } = await req.json()
   if (!depends_on_task_id) {

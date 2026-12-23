@@ -1,13 +1,18 @@
 // Route handler decorator — separates error handling from business logic (SRP)
-// Usage: export const GET = withErrorBoundary(async (req, ctx) => { ... });
+// Usage: export const GET = withErrorBoundary(async (req) => { ... });
+// In a dynamic route, name its params:
+//   export const GET = withErrorBoundary<'taskId'>(async (req, ctx) => { ... });
 
 import { NextRequest, NextResponse } from 'next/server'
 import { apiError } from './errors'
 
-/** Standard Next.js route handler signature with async params (Next.js 15) */
-type RouteHandler = (
+/**
+ * Next.js route handler with async params. `Param` lists the dynamic segments
+ * the handler reads: `next build` rejects a name the folder does not have.
+ */
+type RouteHandler<Param extends string = never> = (
   req: NextRequest,
-  context: { params: Promise<Record<string, string>> },
+  context: { params: Promise<Record<Param, string>> },
 ) => Promise<NextResponse>
 
 /**
@@ -17,7 +22,9 @@ type RouteHandler = (
  * This eliminates the repeated try/catch → apiError boilerplate
  * from 50+ route handlers across the codebase.
  */
-export function withErrorBoundary(handler: RouteHandler): RouteHandler {
+export function withErrorBoundary<Param extends string = never>(
+  handler: RouteHandler<Param>,
+): RouteHandler<Param> {
   return async (req, context) => {
     try {
       return await handler(req, context)

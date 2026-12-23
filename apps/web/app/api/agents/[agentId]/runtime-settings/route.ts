@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic'
  * The model, denied tools and workspace the agent runs with, where each one
  * comes from (`taia`, `runtime` or `default`), and what TAIA asks for.
  */
-export const GET = withErrorBoundary(async (_req: NextRequest, context) => {
+export const GET = withErrorBoundary<'agentId'>(async (_req: NextRequest, context) => {
   const { agentId } = await context.params
   if (!(await getAgentById(agentId))) throw new NotFoundError('Agent', agentId)
   return apiOk({ ...(await getEffectiveAgentRuntimeSettings(agentId)) })
@@ -31,7 +31,7 @@ export const GET = withErrorBoundary(async (_req: NextRequest, context) => {
  * The change is stored even when the runtime refuses it; `runtime` reports
  * how the runtime took it (null when it applies from the next session on).
  */
-export const PATCH = withErrorBoundary(async (req: NextRequest, context) => {
+export const PATCH = withErrorBoundary<'agentId'>(async (req: NextRequest, context) => {
   const { agentId } = await context.params
   if (!(await getAgentById(agentId))) throw new NotFoundError('Agent', agentId)
   const update = validate(UpdateAgentRuntimeSettingsSchema, await req.json())

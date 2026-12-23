@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic'
  * group with that workspace's columns. Ignores X-Workspace-Id: a project
  * cuts across workspaces.
  */
-export const GET = withErrorBoundary(async (_req: NextRequest, context) => {
+export const GET = withErrorBoundary<'projectId'>(async (_req: NextRequest, context) => {
   const { projectId } = await context.params
   const overview = await getProjectOverview(projectId)
   if (!overview) throw new NotFoundError('Project', projectId)
