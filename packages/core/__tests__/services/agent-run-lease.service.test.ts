@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const acquire = vi.fn()
-const attach = vi.fn(() => Promise.resolve())
-const release = vi.fn(() => Promise.resolve())
+const attach = vi.fn((..._args: unknown[]) => Promise.resolve())
+const release = vi.fn((..._args: unknown[]) => Promise.resolve())
 vi.mock('@taia/core/db/repositories/agent-run-lease.repository', () => ({
   acquireAgentRunLease: (...args: unknown[]) => acquire(...args),
   attachAgentRunSession: (...args: unknown[]) => attach(...args),

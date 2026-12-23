@@ -11,7 +11,7 @@ import * as costService from '@taia/core/services/cost.service'
 beforeEach(() => vi.clearAllMocks())
 
 const makeParams = (taskId: string) => ({
-  params: { taskId },
+  params: Promise.resolve({ taskId }),
 })
 
 describe('GET /api/tasks/[taskId]/cost', () => {

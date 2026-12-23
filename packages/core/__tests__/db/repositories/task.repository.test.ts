@@ -112,7 +112,7 @@ describe('task.repository', () => {
         .mockResolvedValueOnce({ rows: [createdRow] }) // getTaskById -> task
         .mockResolvedValueOnce({ rows: [] }) // getTaskById -> tags
 
-      const result = await createTask({ title: 'New Task' })
+      const result = await createTask({ title: 'New Task', created_by: 'person-1' })
 
       // Transaction: BEGIN, INSERT, COMMIT
       expect(mockClientQuery).toHaveBeenCalledTimes(3)
@@ -137,7 +137,7 @@ describe('task.repository', () => {
         .mockResolvedValueOnce({ rows: [{ id: 'test-id-123', title: 'Task', status: 'ASSIGNED' }] })
         .mockResolvedValueOnce({ rows: [] })
 
-      await createTask({ title: 'Task', assigned_to: 'agent-a' })
+      await createTask({ title: 'Task', assigned_to: 'agent-a', created_by: 'person-1' })
 
       const params = mockClientQuery.mock.calls[1][1]
       expect(params[3]).toBe('ASSIGNED')
@@ -150,7 +150,7 @@ describe('task.repository', () => {
         .mockResolvedValueOnce({ rows: [{ id: 'test-id-123', title: 'Task' }] })
         .mockResolvedValueOnce({ rows: [{ tag: 'bug' }, { tag: 'frontend' }] })
 
-      await createTask({ title: 'Task', tags: ['bug', 'frontend'] })
+      await createTask({ title: 'Task', tags: ['bug', 'frontend'], created_by: 'person-1' })
 
       // BEGIN, INSERT task, INSERT tag 1, INSERT tag 2, COMMIT = 5 calls
       expect(mockClientQuery).toHaveBeenCalledTimes(5)
@@ -165,7 +165,12 @@ describe('task.repository', () => {
         .mockResolvedValueOnce({ rows: [{ id: 'test-id-123', title: 'Task', status: 'DONE' }] })
         .mockResolvedValueOnce({ rows: [] })
 
-      await createTask({ title: 'Task', status: 'DONE', workspace_id: 'ws-1' })
+      await createTask({
+        title: 'Task',
+        status: 'DONE',
+        workspace_id: 'ws-1',
+        created_by: 'person-1',
+      })
 
       const insertSql: string = mockClientQuery.mock.calls[1][0]
       expect(insertSql).toContain('completed_at)')
@@ -183,7 +188,9 @@ describe('task.repository', () => {
         .mockResolvedValueOnce({ rows: [] }) // BEGIN
         .mockRejectedValueOnce(new Error('DB error')) // INSERT fails
 
-      await expect(createTask({ title: 'Fail' })).rejects.toThrow('DB error')
+      await expect(createTask({ title: 'Fail', created_by: 'person-1' })).rejects.toThrow(
+        'DB error',
+      )
       expect(mockClientQuery).toHaveBeenCalledWith('ROLLBACK')
       expect(mockRelease).toHaveBeenCalledOnce()
     })

@@ -9,7 +9,7 @@ describe('eventBus', () => {
   const makeEvent = (
     type: string,
     payload: Record<string, unknown> = {},
-    actor?: string,
+    actor = 'person-1',
   ): DomainEvent => ({
     type,
     payload,

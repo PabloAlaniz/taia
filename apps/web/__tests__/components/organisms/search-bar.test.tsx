@@ -3,7 +3,7 @@
 import '@testing-library/jest-dom/vitest'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import type { Agent, Project, Task } from '@taia/types'
+import type { Agent, Project, Task, TaskPriority } from '@taia/types'
 
 const push = vi.fn()
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }))
@@ -29,14 +29,24 @@ vi.mock('@/lib/use-shell-signals', () => ({ useWaiting: () => waiting }))
 
 import { SearchBar } from '@/components/organisms/search-bar'
 
+const task = (id: string, title: string, priority: TaskPriority): Task => ({
+  id,
+  title,
+  status: 'todo',
+  priority,
+  confidence: 'notify-only',
+  created_by: 'ana',
+  created_at: '',
+  updated_at: '',
+})
 const tasks = [
-  { id: 'task-aaaa1111', title: 'Website copy', status: 'todo', priority: 'high' },
-  { id: 'task-bbbb2222', title: 'Answer the agent', status: 'todo', priority: 'low' },
-] as Task[]
-const agents = [
-  { id: 'builder', name: 'Builder', type: 'api', status: 'idle', avatar: '' },
-  { id: 'ana', name: 'Ana', type: 'human', status: 'idle', avatar: '' },
-] as Agent[]
+  task('task-aaaa1111', 'Website copy', 'HIGH'),
+  task('task-bbbb2222', 'Answer the agent', 'LOW'),
+]
+const agents: Agent[] = [
+  { id: 'builder', name: 'Builder', type: 'api', status: 'IDLE', avatar: '' },
+  { id: 'ana', name: 'Ana', type: 'human', status: 'IDLE', avatar: '' },
+]
 
 function setup() {
   const onSelectTask = vi.fn()

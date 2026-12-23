@@ -46,7 +46,7 @@ describe.skipIf(skipAll)('agent.service — Smoke Tests', () => {
     const { agents } = await fetchEnrichedAgents(true)
     expect(agents.length).toBeGreaterThanOrEqual(1)
 
-    const hasDetail = agents.some((a) => a.tasks || a.cron || a.files)
+    const hasDetail = agents.some((a) => a.tasks || a.cron)
     expect(hasDetail).toBe(true)
   })
 })

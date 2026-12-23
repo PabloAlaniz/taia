@@ -35,7 +35,7 @@ describe('GET /api/worktrees', () => {
   it('returns worktrees filtered by task_id', async () => {
     mockGetWorktreesForTask.mockResolvedValue([SAMPLE_WORKTREE])
     const req = new NextRequest('http://localhost/api/worktrees?task_id=task-1')
-    const res = await GET(req)
+    const res = await GET(req, { params: Promise.resolve({}) })
     const data = await res.json()
 
     expect(res.status).toBe(200)
@@ -47,7 +47,7 @@ describe('GET /api/worktrees', () => {
   it('returns all active worktrees when no filter', async () => {
     mockGetAllActiveWorktrees.mockResolvedValue([SAMPLE_WORKTREE])
     const req = new NextRequest('http://localhost/api/worktrees')
-    const res = await GET(req)
+    const res = await GET(req, { params: Promise.resolve({}) })
     const data = await res.json()
 
     expect(res.status).toBe(200)
@@ -65,7 +65,7 @@ describe('POST /api/worktrees', () => {
       body: JSON.stringify({ task_id: 'task-1' }),
       headers: { 'Content-Type': 'application/json' },
     })
-    const res = await POST(req)
+    const res = await POST(req, { params: Promise.resolve({}) })
     const data = await res.json()
 
     expect(res.status).toBe(201)
@@ -79,7 +79,7 @@ describe('POST /api/worktrees', () => {
       body: JSON.stringify({}),
       headers: { 'Content-Type': 'application/json' },
     })
-    const res = await POST(req)
+    const res = await POST(req, { params: Promise.resolve({}) })
     const data = await res.json()
 
     expect(res.status).toBe(400)
@@ -93,7 +93,7 @@ describe('POST /api/worktrees', () => {
       body: JSON.stringify({ task_id: 'task-1', base_branch: 'develop', merge_strategy: 'rebase' }),
       headers: { 'Content-Type': 'application/json' },
     })
-    await POST(req)
+    await POST(req, { params: Promise.resolve({}) })
 
     expect(mockCreateWorktree).toHaveBeenCalledWith(
       expect.objectContaining({ base_branch: 'develop', merge_strategy: 'rebase' }),

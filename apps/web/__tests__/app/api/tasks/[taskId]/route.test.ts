@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
+import { NextRequest } from 'next/server'
 import { GET, PUT, DELETE } from '@/app/api/tasks/[taskId]/route'
 
 vi.mock('@taia/core/services/activity.service', () => ({
@@ -45,11 +46,11 @@ vi.mock('@taia/core/services/activity.service', () => ({
   computeChanges: vi.fn(() => ({})),
 }))
 
-const mockParams = (taskId: string) => ({ params: { taskId } })
+const mockParams = (taskId: string) => ({ params: Promise.resolve({ taskId }) })
 
 describe('GET /api/tasks/[taskId]', () => {
   it('returns task when found', async () => {
-    const req = new Request('http://localhost/api/tasks/task-123')
+    const req = new NextRequest('http://localhost/api/tasks/task-123')
     const res = await GET(req, mockParams('task-123'))
     const data = await res.json()
 
@@ -59,7 +60,7 @@ describe('GET /api/tasks/[taskId]', () => {
   })
 
   it('returns 404 when task not found', async () => {
-    const req = new Request('http://localhost/api/tasks/unknown')
+    const req = new NextRequest('http://localhost/api/tasks/unknown')
     const res = await GET(req, mockParams('unknown'))
 
     expect(res.status).toBe(404)
@@ -68,7 +69,7 @@ describe('GET /api/tasks/[taskId]', () => {
 
 describe('PUT /api/tasks/[taskId]', () => {
   it('updates task and broadcasts', async () => {
-    const req = new Request('http://localhost/api/tasks/task-123', {
+    const req = new NextRequest('http://localhost/api/tasks/task-123', {
       method: 'PUT',
       body: JSON.stringify({ title: 'Updated Title', status: 'IN_PROGRESS' }),
     })
@@ -81,7 +82,7 @@ describe('PUT /api/tasks/[taskId]', () => {
   })
 
   it('returns 404 when task not found', async () => {
-    const req = new Request('http://localhost/api/tasks/unknown', {
+    const req = new NextRequest('http://localhost/api/tasks/unknown', {
       method: 'PUT',
       body: JSON.stringify({ title: 'Test' }),
     })
@@ -93,7 +94,7 @@ describe('PUT /api/tasks/[taskId]', () => {
 
 describe('DELETE /api/tasks/[taskId]', () => {
   it('deletes task and broadcasts', async () => {
-    const req = new Request('http://localhost/api/tasks/task-123', { method: 'DELETE' })
+    const req = new NextRequest('http://localhost/api/tasks/task-123', { method: 'DELETE' })
     const res = await DELETE(req, mockParams('task-123'))
     const data = await res.json()
 
@@ -102,7 +103,7 @@ describe('DELETE /api/tasks/[taskId]', () => {
   })
 
   it('returns 404 when task not found', async () => {
-    const req = new Request('http://localhost/api/tasks/unknown', { method: 'DELETE' })
+    const req = new NextRequest('http://localhost/api/tasks/unknown', { method: 'DELETE' })
     const res = await DELETE(req, mockParams('unknown'))
 
     expect(res.status).toBe(404)

@@ -7,7 +7,9 @@
 import type { AgentRuntimeAdapter } from '@taia/runtime'
 import type { InstanceResult, RuntimeFanOut } from '@taia/core/runtime'
 
-type Adapter = Partial<AgentRuntimeAdapter> & Record<string, unknown>
+type Adapter = Partial<Omit<AgentRuntimeAdapter, 'capabilities'>> & {
+  capabilities?: { has: (cap: string) => boolean; list: () => string[] }
+} & Record<string, unknown>
 
 /** Instances in fan-out order (default first). */
 const adapters = new Map<string, Adapter>()
@@ -40,7 +42,7 @@ export const fakeRuntimePool = {
         try {
           fanOut.results.push({
             instanceId,
-            value: await fn(adapter as AgentRuntimeAdapter, instanceId),
+            value: await fn(adapter as unknown as AgentRuntimeAdapter, instanceId),
           })
         } catch (err) {
           fanOut.failures.push({ instanceId, error: String(err) })

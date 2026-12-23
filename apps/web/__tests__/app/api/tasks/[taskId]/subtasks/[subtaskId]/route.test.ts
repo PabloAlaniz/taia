@@ -23,7 +23,7 @@ import { PUT, DELETE } from '@/app/api/tasks/[taskId]/subtasks/[subtaskId]/route
 beforeEach(() => vi.clearAllMocks())
 
 const makeParams = (taskId: string, subtaskId: string) => ({
-  params: { taskId, subtaskId },
+  params: Promise.resolve({ taskId, subtaskId }),
 })
 
 describe('PUT /api/tasks/[taskId]/subtasks/[subtaskId]', () => {

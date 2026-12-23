@@ -357,7 +357,7 @@ describe('getSessionDetail', () => {
     const detail = await getSessionDetail('agent:dev:main')
 
     expect(detail!.messages).toHaveLength(2)
-    expect(detail!.messages.every((m) => m.role !== 'tool')).toBe(true)
+    expect(detail!.messages.map((m) => m.role)).toEqual(['user', 'assistant'])
   })
 
   it('simplifies assistant message parts correctly', async () => {

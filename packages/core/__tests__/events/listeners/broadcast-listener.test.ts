@@ -25,6 +25,7 @@ describe('broadcast-listener', () => {
       type: 'task:created',
       payload: { task: SAMPLE_TASK },
       timestamp: Date.now(),
+      actor: 'person-1',
     })
 
     expect(mockBroadcastTaskUpdate).toHaveBeenCalledWith('task-1', 'created', SAMPLE_TASK)
@@ -35,6 +36,7 @@ describe('broadcast-listener', () => {
       type: 'task:updated',
       payload: { task: SAMPLE_TASK },
       timestamp: Date.now(),
+      actor: 'person-1',
     })
 
     expect(mockBroadcastTaskUpdate).toHaveBeenCalledWith('task-1', 'updated', SAMPLE_TASK)
@@ -45,6 +47,7 @@ describe('broadcast-listener', () => {
       type: 'task:moved',
       payload: { task: SAMPLE_TASK },
       timestamp: Date.now(),
+      actor: 'person-1',
     })
 
     expect(mockBroadcastTaskUpdate).toHaveBeenCalledWith('task-1', 'moved', SAMPLE_TASK)
@@ -55,6 +58,7 @@ describe('broadcast-listener', () => {
       type: 'task:deleted',
       payload: { taskId: 'task-1', taskTitle: 'Test Task' },
       timestamp: Date.now(),
+      actor: 'person-1',
     })
 
     expect(mockBroadcastTaskUpdate).toHaveBeenCalledWith('task-1', 'deleted')
@@ -65,6 +69,7 @@ describe('broadcast-listener', () => {
       type: 'task:assigned',
       payload: { task: SAMPLE_TASK, agentId: 'agent-1' },
       timestamp: Date.now(),
+      actor: 'person-1',
     })
 
     expect(mockBroadcastTaskUpdate).toHaveBeenCalledWith('task-1', 'updated', SAMPLE_TASK)
@@ -82,6 +87,7 @@ describe('broadcast-listener', () => {
       type: 'dependency:added',
       payload,
       timestamp: Date.now(),
+      actor: 'person-1',
     })
 
     expect(mockBroadcastDependencyUpdate).toHaveBeenCalledWith('task-1', 'added', payload)
@@ -99,6 +105,7 @@ describe('broadcast-listener', () => {
       type: 'dependency:removed',
       payload,
       timestamp: Date.now(),
+      actor: 'person-1',
     })
 
     expect(mockBroadcastDependencyUpdate).toHaveBeenCalledWith('task-1', 'removed', payload)

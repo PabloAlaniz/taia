@@ -13,7 +13,7 @@ import * as projectService from '@taia/core/services/project.service'
 beforeEach(() => vi.clearAllMocks())
 
 const makeParams = (projectId: string) => ({
-  params: { projectId },
+  params: Promise.resolve({ projectId }),
 })
 
 describe('GET /api/projects/[projectId]/repositories', () => {
@@ -33,7 +33,7 @@ describe('GET /api/projects/[projectId]/repositories', () => {
   })
 
   it('returns 404 when project not found', async () => {
-    vi.mocked(projectService.getProject).mockResolvedValue(null)
+    vi.mocked(projectService.getProject).mockResolvedValue(undefined)
 
     const req = new NextRequest('http://localhost/api/projects/nope/repositories')
     const res = await GET(req, makeParams('nope'))
@@ -65,7 +65,7 @@ describe('POST /api/projects/[projectId]/repositories', () => {
   })
 
   it('returns 404 when project not found', async () => {
-    vi.mocked(projectService.getProject).mockResolvedValue(null)
+    vi.mocked(projectService.getProject).mockResolvedValue(undefined)
 
     const req = new NextRequest('http://localhost/api/projects/nope/repositories', {
       method: 'POST',

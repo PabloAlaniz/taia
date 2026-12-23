@@ -81,7 +81,7 @@ describe('addTaskDependency', () => {
       created_at: new Date().toISOString(),
     })
 
-    const dep = await addTaskDependency('task-a', 'task-b')
+    const dep = await addTaskDependency('task-a', 'task-b', 'person-1')
 
     expect(dep.task_id).toBe('task-a')
     expect(dep.depends_on_task_id).toBe('task-b')
@@ -91,13 +91,17 @@ describe('addTaskDependency', () => {
   it('throws when task does not exist', async () => {
     mockGetTaskById.mockImplementation((id: string) => (id === 'task-a' ? TASK_A : undefined))
 
-    await expect(addTaskDependency('task-a', 'nonexistent')).rejects.toThrow(/not found/)
+    await expect(addTaskDependency('task-a', 'nonexistent', 'person-1')).rejects.toThrow(
+      /not found/,
+    )
   })
 
   it('throws on self-dependency', async () => {
     mockGetTaskById.mockResolvedValue(TASK_A)
 
-    await expect(addTaskDependency('task-a', 'task-a')).rejects.toThrow(/cannot depend on itself/i)
+    await expect(addTaskDependency('task-a', 'task-a', 'person-1')).rejects.toThrow(
+      /cannot depend on itself/i,
+    )
   })
 
   it('throws when cycle would be created', async () => {
@@ -106,7 +110,7 @@ describe('addTaskDependency', () => {
     )
     mockWouldCreateCycle.mockResolvedValue(true)
 
-    await expect(addTaskDependency('task-a', 'task-b')).rejects.toThrow(/cycle/i)
+    await expect(addTaskDependency('task-a', 'task-b', 'person-1')).rejects.toThrow(/cycle/i)
   })
 })
 
@@ -117,7 +121,7 @@ describe('removeTaskDependency', () => {
     )
     mockRemoveDependency.mockResolvedValue(true)
 
-    await expect(removeTaskDependency('task-a', 'task-b')).resolves.toBeUndefined()
+    await expect(removeTaskDependency('task-a', 'task-b', 'person-1')).resolves.toBeUndefined()
     expect(mockRemoveDependency).toHaveBeenCalledWith('task-a', 'task-b')
   })
 
@@ -125,7 +129,7 @@ describe('removeTaskDependency', () => {
     mockGetTaskById.mockResolvedValue(TASK_A)
     mockRemoveDependency.mockResolvedValue(false)
 
-    await expect(removeTaskDependency('task-a', 'task-b')).rejects.toThrow(/not found/)
+    await expect(removeTaskDependency('task-a', 'task-b', 'person-1')).rejects.toThrow(/not found/)
   })
 })
 

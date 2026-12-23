@@ -25,7 +25,7 @@ describe('POST /api/agents/[agentId]/cron/run', () => {
     const req = new NextRequest('http://localhost/api/agents/agent-1/cron/run', {
       method: 'POST',
     })
-    const res = await POST(req, { params: { agentId: 'agent-1' } })
+    const res = await POST(req, { params: Promise.resolve({ agentId: 'agent-1' }) })
     const data = await res.json()
 
     expect(res.status).toBe(200)
@@ -42,7 +42,7 @@ describe('POST /api/agents/[agentId]/cron/run', () => {
     const req = new NextRequest('http://localhost/api/agents/agent-1/cron/run', {
       method: 'POST',
     })
-    const res = await POST(req, { params: { agentId: 'agent-1' } })
+    const res = await POST(req, { params: Promise.resolve({ agentId: 'agent-1' }) })
     const data = await res.json()
 
     expect(res.status).toBe(404)

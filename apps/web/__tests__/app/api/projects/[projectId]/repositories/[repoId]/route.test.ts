@@ -13,7 +13,7 @@ import * as projectService from '@taia/core/services/project.service'
 beforeEach(() => vi.clearAllMocks())
 
 const makeParams = (projectId: string, repoId: string) => ({
-  params: { projectId, repoId },
+  params: Promise.resolve({ projectId, repoId }),
 })
 
 describe('GET /api/projects/[projectId]/repositories/[repoId]', () => {
@@ -47,7 +47,7 @@ describe('GET /api/projects/[projectId]/repositories/[repoId]', () => {
   })
 
   it('returns 404 when repo not found', async () => {
-    vi.mocked(projectService.getRepo).mockResolvedValue(null)
+    vi.mocked(projectService.getRepo).mockResolvedValue(undefined)
 
     const req = new NextRequest('http://localhost/api/projects/p1/repositories/nope')
     const res = await GET(req, makeParams('p1', 'nope'))
@@ -81,7 +81,7 @@ describe('PUT /api/projects/[projectId]/repositories/[repoId]', () => {
   })
 
   it('returns 404 when repo not found for update', async () => {
-    vi.mocked(projectService.getRepo).mockResolvedValue(null)
+    vi.mocked(projectService.getRepo).mockResolvedValue(undefined)
 
     const req = new NextRequest('http://localhost/api/projects/p1/repositories/nope', {
       method: 'PUT',
@@ -113,7 +113,7 @@ describe('DELETE /api/projects/[projectId]/repositories/[repoId]', () => {
   })
 
   it('returns 404 when repo not found for deletion', async () => {
-    vi.mocked(projectService.getRepo).mockResolvedValue(null)
+    vi.mocked(projectService.getRepo).mockResolvedValue(undefined)
 
     const req = new NextRequest('http://localhost/api/projects/p1/repositories/nope', {
       method: 'DELETE',

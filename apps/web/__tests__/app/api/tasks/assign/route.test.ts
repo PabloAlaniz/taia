@@ -43,7 +43,7 @@ describe('POST /api/tasks/assign', () => {
       body: JSON.stringify({ taskId: 'task-123', agentId: 'agent-1' }),
     })
 
-    const res = await POST(req)
+    const res = await POST(req, { params: Promise.resolve({}) })
     const data = await res.json()
 
     expect(res.status).toBe(200)
@@ -58,7 +58,7 @@ describe('POST /api/tasks/assign', () => {
       body: JSON.stringify({ taskId: 'unknown', agentId: 'agent-1' }),
     })
 
-    const res = await POST(req)
+    const res = await POST(req, { params: Promise.resolve({}) })
     expect(res.status).toBe(404)
   })
 
@@ -68,7 +68,7 @@ describe('POST /api/tasks/assign', () => {
       body: JSON.stringify({ taskId: 'task-123', agentId: 'agent-5' }),
     })
 
-    const res = await POST(req)
+    const res = await POST(req, { params: Promise.resolve({}) })
     const data = await res.json()
 
     expect(data.note).toContain('spawn')

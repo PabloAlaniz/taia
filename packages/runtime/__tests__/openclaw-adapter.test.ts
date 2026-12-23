@@ -9,6 +9,7 @@ import {
   OpenClawPairingRequiredError,
 } from '@taia/runtime/adapters/openclaw'
 import type { OpenClawClient } from '@taia/runtime/adapters/openclaw/client'
+import type { OCAgentEntry } from '@taia/runtime/adapters/openclaw/types'
 import { sampleBundle } from './fixtures/context-bundle'
 
 function makeFakeClient(): OpenClawClient {
@@ -395,7 +396,7 @@ describe('OpenClawAdapter', () => {
   })
 
   describe('agent provisioning', () => {
-    const withAgents = (entries: Record<string, unknown>, hash = 'h1') => ({
+    const withAgents = (entries: Record<string, OCAgentEntry>, hash = 'h1') => ({
       config: { agents: { entries } },
       hash,
     })

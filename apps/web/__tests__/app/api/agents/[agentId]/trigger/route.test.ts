@@ -33,6 +33,7 @@ describe('POST /api/agents/[agentId]/trigger', () => {
   it('returns 404 when no heartbeat configured', async () => {
     vi.mocked(triggerService.triggerAgentHeartbeat).mockResolvedValue({
       ok: false,
+      agentId: 'agent-1',
       error: 'No heartbeat configured for agent',
     })
 
@@ -45,6 +46,7 @@ describe('POST /api/agents/[agentId]/trigger', () => {
   it('returns 500 on generic error', async () => {
     vi.mocked(triggerService.triggerAgentHeartbeat).mockResolvedValue({
       ok: false,
+      agentId: 'agent-1',
       error: 'Gateway connection failed',
     })
 
@@ -55,7 +57,10 @@ describe('POST /api/agents/[agentId]/trigger', () => {
   })
 
   it('passes correct agentId', async () => {
-    vi.mocked(triggerService.triggerAgentHeartbeat).mockResolvedValue({ ok: true })
+    vi.mocked(triggerService.triggerAgentHeartbeat).mockResolvedValue({
+      ok: true,
+      agentId: 'agent-1',
+    })
 
     const req = new NextRequest('http://localhost/api/agents/bob/trigger', { method: 'POST' })
     await POST(req, makeContext('bob'))
@@ -64,7 +69,10 @@ describe('POST /api/agents/[agentId]/trigger', () => {
   })
 
   it('passes force=true through', async () => {
-    vi.mocked(triggerService.triggerAgentHeartbeat).mockResolvedValue({ ok: true })
+    vi.mocked(triggerService.triggerAgentHeartbeat).mockResolvedValue({
+      ok: true,
+      agentId: 'agent-1',
+    })
 
     const req = new NextRequest('http://localhost/api/agents/bob/trigger?force=true', {
       method: 'POST',

@@ -82,7 +82,7 @@ describe('POST /api/projects', () => {
       body: JSON.stringify({ name: 'New Project', slug: 'new-project' }),
       headers: { 'Content-Type': 'application/json' },
     })
-    const res = await POST(req)
+    const res = await POST(req, { params: Promise.resolve({}) })
     const data = await res.json()
 
     expect(res.status).toBe(201)
@@ -96,7 +96,7 @@ describe('POST /api/projects', () => {
       body: JSON.stringify({}),
       headers: { 'Content-Type': 'application/json' },
     })
-    const res = await POST(req)
+    const res = await POST(req, { params: Promise.resolve({}) })
 
     expect(res.status).toBe(400)
   })

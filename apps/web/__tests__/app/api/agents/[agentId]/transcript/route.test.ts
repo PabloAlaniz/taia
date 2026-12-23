@@ -14,7 +14,7 @@ import { GET } from '@/app/api/agents/[agentId]/transcript/route'
 beforeEach(() => vi.clearAllMocks())
 
 const makeParams = (agentId: string) => ({
-  params: { agentId },
+  params: Promise.resolve({ agentId }),
 })
 
 describe('GET /api/agents/[agentId]/transcript', () => {
