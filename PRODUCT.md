@@ -30,7 +30,7 @@ Es agnóstico de runtime. OpenClaw, la API de Anthropic, Claude Code, Aider y Cu
 
 - Está en alpha: puede haber cambios incompatibles entre versiones.
 - Por defecto no pide credenciales. Solo escucha en `127.0.0.1`, y el acceso remoto requiere `TAIA_API_TOKEN` y TLS.
-- La UI está en español y portugués (next-intl) y tiene tema claro y oscuro (next-themes).
+- La UI está en español y portugués (next-intl) y tiene tema claro y oscuro (CSS nativo, con la elección en una cookie).
 - Stack: Next.js 16 y React 19 con Tailwind en `apps/web`, Astro en `apps/docs`, monorepo pnpm/turbo.
 - Los componentes de `apps/web/components` siguen atomic design (atoms, molecules, organisms, templates).
 - Las capacidades dependen del runtime: no todos los adapters exponen sesiones, transcripciones, cron o aprobaciones, y la UI tiene que reflejar qué hay disponible.

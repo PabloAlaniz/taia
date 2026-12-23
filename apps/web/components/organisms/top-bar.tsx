@@ -5,9 +5,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { Moon, Settings, Sun } from 'lucide-react'
-import { useTheme } from 'next-themes'
 import { MateMark } from '../atoms'
 import { useIsClient } from '../../lib/use-is-client'
+import { useTheme } from '../../lib/use-theme'
 import { cn } from '../../lib/utils'
 import { formatUsd } from '../../lib/format'
 import { useLivePoller, useLiveStore, useWaiting } from '../../lib/use-shell-signals'
@@ -183,20 +183,19 @@ function RuntimeChip({ status }: { status: RuntimeStatus }) {
 /** Light or dark in one click; "system" stays in Appearance settings. */
 function ThemeSwitch() {
   const t = useTranslations('shell.theme')
-  const { resolvedTheme, setTheme } = useTheme()
+  const { isDark, setTheme } = useTheme()
   const isClient = useIsClient()
   if (!isClient) return <span className="w-8" aria-hidden="true" />
-  const dark = resolvedTheme === 'dark'
   return (
     // oxlint-disable-next-line react/forbid-elements -- icon control on the dark rack, styled for it
     <button
       type="button"
-      onClick={() => setTheme(dark ? 'light' : 'dark')}
-      aria-label={dark ? t('toLight') : t('toDark')}
-      title={dark ? t('toLight') : t('toDark')}
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
+      aria-label={isDark ? t('toLight') : t('toDark')}
+      title={isDark ? t('toLight') : t('toDark')}
       className="p-1.5 rounded text-on-rack-muted hover:text-white hover:bg-rack-line focus-visible:outline-2 focus-visible:outline-white"
     >
-      {dark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+      {isDark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
     </button>
   )
 }

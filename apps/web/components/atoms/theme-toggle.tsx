@@ -1,9 +1,9 @@
 'use client'
 
-import { useTheme } from 'next-themes'
 import { useTranslations } from 'next-intl'
 import { Sun, Moon, Monitor } from 'lucide-react'
 import { useIsClient } from '../../lib/use-is-client'
+import { useTheme } from '../../lib/use-theme'
 import { cn } from '../../lib/utils'
 
 export function ThemeToggle() {
