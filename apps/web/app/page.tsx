@@ -4,6 +4,7 @@ import { Suspense, useState, useEffect, useCallback, useMemo } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import type { TaskStatus, SavedFilterConfig } from '@taia/types'
+import { completeOnboarding } from '@/lib/complete-onboarding'
 import { useStore } from '../lib/store'
 import { useRealtimeUpdates } from '../lib/use-websocket'
 import { useBoardSignals } from '../lib/use-board-signals'
@@ -365,8 +366,7 @@ function Home() {
         open={true}
         fullScreen
         onClose={async () => {
-          // Mark onboarding as complete
-          await fetch('/api/onboarding/complete', { method: 'POST' })
+          await completeOnboarding()
           setOnboardingCompleted(true)
           void refresh()
         }}
