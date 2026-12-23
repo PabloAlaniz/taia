@@ -53,14 +53,14 @@ export default function TaskDetailPage() {
   useEffect(() => {
     // Load data if not already loaded
     if (tasks.length === 0) {
-      refresh()
+      void refresh()
     }
   }, [tasks.length, refresh])
 
   useEffect(() => {
     // Fetch messages and subtasks for this task
     if (taskId) {
-      fetchMessages(taskId)
+      void fetchMessages(taskId)
     }
   }, [taskId, fetchMessages])
 
@@ -77,7 +77,7 @@ export default function TaskDetailPage() {
       })
       const data = await res.json()
       if (data.ok) {
-        refresh()
+        void refresh()
       }
       return data
     } catch (error) {

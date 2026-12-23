@@ -18,7 +18,7 @@ export const POST = withErrorBoundary(async (req: NextRequest) => {
   if (!agent) throw new NotFoundError('Agent', agentId)
 
   const task = await assignTaskWithBroadcast(taskId, agentId, 'web-ui')
-  broadcastAgentStatus(agentId, 'assigned', taskId)
+  void broadcastAgentStatus(agentId, 'assigned', taskId)
 
   return apiOk({
     task,

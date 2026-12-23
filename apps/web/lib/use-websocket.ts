@@ -94,7 +94,7 @@ export function useWebSocket(options?: { enabled?: boolean }) {
       }
     }
 
-    fetch('/api/config/client')
+    void fetch('/api/config/client')
       .then((res) => res.json())
       .then((data) => (data.ok && data.wsUrl ? (data.wsUrl as string) : DEFAULT_WS_URL))
       .catch(() => DEFAULT_WS_URL)

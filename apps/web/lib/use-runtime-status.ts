@@ -54,8 +54,8 @@ export function useRuntimeStatus(enabled = true): RuntimeStatus {
       }
     }
 
-    check()
-    const interval = setInterval(check, POLL_INTERVAL)
+    void check()
+    const interval = setInterval(() => void check(), POLL_INTERVAL)
     return () => clearInterval(interval)
   }, [enabled])
 

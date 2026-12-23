@@ -25,7 +25,7 @@ export const createTaskSlice: SliceCreator<TaskSlice> = (set, get) => ({
         set((state) => ({
           tasks: [...state.tasks.filter((t) => t.id !== data.task.id), data.task],
         }))
-        get().fetchActivities()
+        void get().fetchActivities()
       }
     } catch (error) {
       set({ error: error instanceof Error ? error.message : String(error) })
@@ -43,7 +43,7 @@ export const createTaskSlice: SliceCreator<TaskSlice> = (set, get) => ({
     try {
       const result = await api.tasks.move(taskId, newStatus)
       if (result && !('ok' in result && result.ok === false)) {
-        get().fetchActivities()
+        void get().fetchActivities()
       }
     } catch (error) {
       set({ tasks: prevTasks })
@@ -60,13 +60,13 @@ export const createTaskSlice: SliceCreator<TaskSlice> = (set, get) => ({
     try {
       const data = await api.tasks.delete(taskId)
       if (!data.ok) {
-        get().fetchTasks()
+        void get().fetchTasks()
         return { ok: false, error: data.error }
       }
-      get().fetchActivities()
+      void get().fetchActivities()
       return { ok: true }
     } catch (error) {
-      get().fetchTasks()
+      void get().fetchTasks()
       return { ok: false, error: error instanceof Error ? error.message : String(error) }
     }
   },
@@ -82,7 +82,7 @@ export const createTaskSlice: SliceCreator<TaskSlice> = (set, get) => ({
             a.id === agentId ? { ...a, status: 'WORKING' as const } : a,
           ),
         }))
-        get().fetchActivities()
+        void get().fetchActivities()
         return { ok: true }
       } else {
         return { ok: false, error: data.error }

@@ -50,7 +50,7 @@ async function readSseChunks(body: ReadableStream<Uint8Array>, expected = 3): Pr
     if (done) break
     chunks.push(decoder.decode(value))
   }
-  reader.cancel()
+  await reader.cancel()
   return chunks
 }
 

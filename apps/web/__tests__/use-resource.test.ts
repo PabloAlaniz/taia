@@ -74,7 +74,9 @@ describe('useResource', () => {
       }),
     )
     await waitFor(() => expect(result.current.data).toBe('A'))
-    act(() => result.current.reload())
+    act(() => {
+      result.current.reload()
+    })
     expect(result.current.loading).toBe(false)
     await waitFor(() => expect(result.current.error).toBe('down'))
     expect(result.current.data).toBe('A')

@@ -133,7 +133,7 @@ export async function createWorktree(data: {
 
     // Log + broadcast
     await logWorktreeCreated(data.task_id, branchName, data.created_by || 'system')
-    broadcastWorktreeUpdate(worktree.id, 'created', updated)
+    void broadcastWorktreeUpdate(worktree.id, 'created', updated)
 
     return updated!
   } catch (err) {
@@ -181,7 +181,7 @@ export async function startReview(worktreeId: string): Promise<Worktree> {
   }
 
   const updated = await updateWorktreeStatus(worktreeId, 'reviewing')
-  broadcastWorktreeUpdate(worktreeId, 'updated', updated)
+  void broadcastWorktreeUpdate(worktreeId, 'updated', updated)
   return updated!
 }
 
@@ -227,7 +227,7 @@ export async function mergeWorktree(
     }
 
     await logWorktreeMerged(wt.task_id, wt.branch_name, strategy)
-    broadcastWorktreeUpdate(worktreeId, 'merged', updated)
+    void broadcastWorktreeUpdate(worktreeId, 'merged', updated)
 
     return updated!
   } catch (err) {
@@ -270,7 +270,7 @@ export async function abortWorktree(worktreeId: string): Promise<Worktree> {
   const updated = await updateWorktreeStatus(worktreeId, 'failed', {
     error_message: 'Aborted by user',
   })
-  broadcastWorktreeUpdate(worktreeId, 'updated', updated)
+  void broadcastWorktreeUpdate(worktreeId, 'updated', updated)
   return updated!
 }
 

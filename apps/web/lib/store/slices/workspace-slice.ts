@@ -28,7 +28,7 @@ export const createWorkspaceSlice: SliceCreator<WorkspaceSlice> = (set, get) => 
     }
     set({ activeWorkspaceId: id })
     // Trigger full refresh to reload all data for the new workspace
-    get().refresh()
+    void get().refresh()
   },
 
   fetchBoardColumns: async () => {

@@ -17,7 +17,7 @@ export default function CalendarPage() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetchTasks()
+    void fetchTasks()
   }, [])
 
   async function fetchTasks() {

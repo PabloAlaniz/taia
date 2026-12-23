@@ -107,7 +107,7 @@ export function SubtaskList({ subtasks, onAdd, onToggle, onUpdate, onDelete }: S
                     value={editingTitle}
                     onChange={(e) => setEditingTitle(e.target.value)}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter') handleSaveEdit()
+                      if (e.key === 'Enter') void handleSaveEdit()
                       if (e.key === 'Escape') handleCancelEdit()
                     }}
                     autoFocus
@@ -158,7 +158,7 @@ export function SubtaskList({ subtasks, onAdd, onToggle, onUpdate, onDelete }: S
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter') handleAdd()
+              if (e.key === 'Enter') void handleAdd()
               if (e.key === 'Escape') {
                 setIsAdding(false)
                 setNewTitle('')

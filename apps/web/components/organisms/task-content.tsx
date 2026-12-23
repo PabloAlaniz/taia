@@ -101,7 +101,7 @@ export const TaskContent = forwardRef<TaskContentHandle, TaskContentProps>(funct
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter') handleSaveTitle()
+                if (e.key === 'Enter') void handleSaveTitle()
                 if (e.key === 'Escape') {
                   setTitle(task.title)
                   setEditingTitle(false)

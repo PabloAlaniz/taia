@@ -73,7 +73,10 @@ function CreateWorkspaceForm({ onClose, fullScreen }: Omit<CreateWorkspaceModalP
   const refresh = useStore((s) => s.refresh)
 
   useEffect(() => {
-    api.workspaces.presets.list().then((res) => setPresets(res.presets || []))
+    api.workspaces.presets
+      .list()
+      .then((res) => setPresets(res.presets || []))
+      .catch(() => setPresets([]))
     api.agents
       .list()
       .then((res) => {
@@ -233,7 +236,7 @@ function CreateWorkspaceForm({ onClose, fullScreen }: Omit<CreateWorkspaceModalP
 
       if (data.workspace) {
         setActiveWorkspace(data.workspace.id)
-        refresh()
+        void refresh()
         onClose()
       } else {
         setCreateError(t('createFailed'))
@@ -353,7 +356,7 @@ function CreateWorkspaceForm({ onClose, fullScreen }: Omit<CreateWorkspaceModalP
                         size="sm"
                         onClick={() => {
                           setAiPrompt(ex.value)
-                          handleGenerate(ex.value)
+                          void handleGenerate(ex.value)
                         }}
                         className="text-left p-2 justify-start h-auto text-xs"
                       >

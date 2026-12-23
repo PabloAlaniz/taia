@@ -1,6 +1,7 @@
 import type { AddressInfo } from 'node:net'
 import type { Server } from 'node:http'
 import http from 'node:http'
+import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const verify = vi.fn()
@@ -103,6 +104,22 @@ describe('MCP HTTP app', () => {
 
     expect(res.status).toBe(200)
     expect(res.body).toContain('"serverInfo"')
+  })
+
+  it('logs a failed close instead of leaving the rejection unhandled', async () => {
+    const error = new Error('close failed')
+    const close = vi
+      .spyOn(StreamableHTTPServerTransport.prototype, 'close')
+      .mockRejectedValue(error)
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    try {
+      expect((await postMcp(`127.0.0.1:${port}`)).status).toBe(200)
+      await vi.waitFor(() => expect(log).toHaveBeenCalledWith('MCP close failed:', error))
+    } finally {
+      close.mockRestore()
+      log.mockRestore()
+    }
   })
 
   it('refuses a request whose Host header is not allowed (DNS rebinding)', async () => {

@@ -28,7 +28,7 @@ export function useActivityText() {
   // Pages other than the board don't load columns; without them a move
   // would read as raw slugs (TODO → IN_PROGRESS).
   useEffect(() => {
-    if (columns.length === 0) fetchBoardColumns()
+    if (columns.length === 0) void fetchBoardColumns()
   }, [columns.length, fetchBoardColumns])
 
   return useCallback(

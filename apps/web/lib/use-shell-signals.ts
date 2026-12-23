@@ -58,12 +58,13 @@ export const useLiveStore = create<LiveState>((set) => ({
 export function useLivePoller() {
   const load = useLiveStore((s) => s.load)
   useEffect(() => {
-    load()
-    const timer = setInterval(load, POLL_MS)
-    window.addEventListener(WAITING_CHANGED, load)
+    const poll = () => void load()
+    poll()
+    const timer = setInterval(poll, POLL_MS)
+    window.addEventListener(WAITING_CHANGED, poll)
     return () => {
       clearInterval(timer)
-      window.removeEventListener(WAITING_CHANGED, load)
+      window.removeEventListener(WAITING_CHANGED, poll)
     }
   }, [load])
 }

@@ -39,7 +39,7 @@ export const createDataSlice: SliceCreator<DataSlice> = (set, get) => ({
   selectTask: (taskId) => {
     set({ selectedTaskId: taskId, selectedTaskMessages: [] })
     if (taskId) {
-      get().fetchMessages(taskId)
+      void get().fetchMessages(taskId)
     }
   },
 
@@ -59,7 +59,7 @@ export const createDataSlice: SliceCreator<DataSlice> = (set, get) => ({
         set((state) => ({
           selectedTaskMessages: [...state.selectedTaskMessages, data.message],
         }))
-        get().fetchActivities()
+        void get().fetchActivities()
       }
     } catch (error) {
       console.error('Failed to send message:', error)

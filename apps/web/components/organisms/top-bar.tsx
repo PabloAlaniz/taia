@@ -58,12 +58,12 @@ export function TopBar({ onCreateWorkspace }: { onCreateWorkspace?: () => void }
   const fetchAgents = useStore((s) => s.fetchAgents)
   const fetchTasks = useStore((s) => s.fetchTasks)
   useEffect(() => {
-    if (!hasWorkspaces) fetchWorkspaces()
-    if (!hasAgents) fetchAgents()
+    if (!hasWorkspaces) void fetchWorkspaces()
+    if (!hasAgents) void fetchAgents()
   }, [hasWorkspaces, hasAgents, fetchWorkspaces, fetchAgents])
   // The waiting count is computed over the workspace's tasks, like the board's.
   useEffect(() => {
-    fetchTasks()
+    void fetchTasks()
   }, [fetchTasks])
 
   return (
