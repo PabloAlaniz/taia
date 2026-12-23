@@ -75,7 +75,7 @@ class SavedFilterRepository extends CrudRepository<SavedFilter> {
   }
 
   /** Override update to enforce non-predefined + add updated_at */
-  async update(
+  override async update(
     id: string,
     data: Partial<{ name: string; icon: string; filter_config: SavedFilterConfig }>,
   ): Promise<SavedFilter | null> {
@@ -108,7 +108,7 @@ class SavedFilterRepository extends CrudRepository<SavedFilter> {
   }
 
   /** Override delete to only allow non-predefined filters */
-  async delete(id: string): Promise<boolean> {
+  override async delete(id: string): Promise<boolean> {
     const res = await pool.query(
       'DELETE FROM saved_filters WHERE id = $1 AND is_predefined = FALSE',
       [id],
