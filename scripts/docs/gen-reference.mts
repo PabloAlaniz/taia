@@ -7,7 +7,8 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import ts from 'typescript'
+import * as ts from 'typescript/ast'
+import { API } from 'typescript/sync'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const CONTENT = join(ROOT, 'apps', 'docs', 'src', 'content', 'docs')
@@ -41,7 +42,7 @@ interface Tool {
 
 function stringValue(node: ts.Expression | undefined): string | undefined {
   if (!node) return undefined
-  if (ts.isStringLiteralLike(node)) return node.text
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text
   if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
     const left = stringValue(node.left)
     const right = stringValue(node.right)
@@ -82,15 +83,12 @@ function zodParam(name: string, expr: ts.Expression): ToolParam {
 function collectTools(): Tool[] {
   const dir = join(ROOT, 'apps', 'mcp', 'src', 'tools')
   const tools: Tool[] = []
+  // Runs the compiler as a child process, so it has to be closed at the end.
+  const api = new API()
   for (const file of readdirSync(dir)
     .filter((f) => f.endsWith('-tools.ts'))
     .sort()) {
-    const source = ts.createSourceFile(
-      file,
-      readFileSync(join(dir, file), 'utf8'),
-      ts.ScriptTarget.Latest,
-      true,
-    )
+    const { sourceFile } = api.createSourceFile(file, readFileSync(join(dir, file), 'utf8'))
     const visit = (node: ts.Node) => {
       if (ts.isObjectLiteralExpression(node)) {
         const name = stringValue(property(node, 'name'))
@@ -107,10 +105,11 @@ function collectTools(): Tool[] {
           return
         }
       }
-      ts.forEachChild(node, visit)
+      node.forEachChild(visit)
     }
-    visit(source)
+    visit(sourceFile)
   }
+  api.close()
   return tools
 }
 
