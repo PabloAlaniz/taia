@@ -7,14 +7,14 @@ import { apiOk, NotFoundError } from '@taia/core/errors'
 import { logAgentUpdated } from '@taia/core/services/activity.service'
 import { withErrorBoundary } from '@taia/core/api-handler'
 
-export const GET = withErrorBoundary(async (_req: NextRequest, context) => {
+export const GET = withErrorBoundary<'agentId'>(async (_req: NextRequest, context) => {
   const { agentId } = await context.params
   const agent = await getAgentById(agentId)
   if (!agent) throw new NotFoundError('Agent', agentId)
   return apiOk({ agent })
 })
 
-export const PUT = withErrorBoundary(async (req: NextRequest, context) => {
+export const PUT = withErrorBoundary<'agentId'>(async (req: NextRequest, context) => {
   const { agentId } = await context.params
   const body = await req.json()
   const updates = validate(UpdateAgentSchema, body)
@@ -41,7 +41,7 @@ export const PUT = withErrorBoundary(async (req: NextRequest, context) => {
   return apiOk({ agent })
 })
 
-export const DELETE = withErrorBoundary(async (_req: NextRequest, context) => {
+export const DELETE = withErrorBoundary<'agentId'>(async (_req: NextRequest, context) => {
   const { agentId } = await context.params
   const removed = await removeAgent(agentId)
   if (!removed) throw new NotFoundError('Agent', agentId)

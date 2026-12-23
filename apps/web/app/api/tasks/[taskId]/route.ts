@@ -9,14 +9,14 @@ import { UpdateTaskSchema } from '@taia/core/validation/schemas'
 import { apiOk, NotFoundError } from '@taia/core/errors'
 import { withErrorBoundary } from '@taia/core/api-handler'
 
-export const GET = withErrorBoundary(async (_req: NextRequest, context) => {
+export const GET = withErrorBoundary<'taskId'>(async (_req: NextRequest, context) => {
   const { taskId } = await context.params
   const task = await getTask(taskId)
   if (!task) throw new NotFoundError('Task', taskId)
   return apiOk({ task })
 })
 
-export const PUT = withErrorBoundary(async (req: NextRequest, context) => {
+export const PUT = withErrorBoundary<'taskId'>(async (req: NextRequest, context) => {
   const { taskId } = await context.params
   const body = await req.json()
   const updates = validate(UpdateTaskSchema, body)
@@ -25,7 +25,7 @@ export const PUT = withErrorBoundary(async (req: NextRequest, context) => {
   return apiOk({ task })
 })
 
-export const DELETE = withErrorBoundary(async (_req: NextRequest, context) => {
+export const DELETE = withErrorBoundary<'taskId'>(async (_req: NextRequest, context) => {
   const { taskId } = await context.params
   const task = await getTask(taskId)
   if (!task) throw new NotFoundError('Task', taskId)

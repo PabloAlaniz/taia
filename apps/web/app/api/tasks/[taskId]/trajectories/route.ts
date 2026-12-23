@@ -15,7 +15,7 @@ function getWorkspaceId(req: NextRequest, body?: Record<string, unknown>): strin
   return workspaceId
 }
 
-export const GET = withErrorBoundary(async (req: NextRequest, context) => {
+export const GET = withErrorBoundary<'taskId'>(async (req: NextRequest, context) => {
   const { taskId } = await context.params
   const workspaceId = getWorkspaceId(req)
   const limit = Number(req.nextUrl.searchParams.get('limit') || '50')
@@ -24,7 +24,7 @@ export const GET = withErrorBoundary(async (req: NextRequest, context) => {
   return apiOk(result)
 })
 
-export const POST = withErrorBoundary(async (req: NextRequest, context) => {
+export const POST = withErrorBoundary<'taskId'>(async (req: NextRequest, context) => {
   const { taskId } = await context.params
   const body = (await req.json()) as Record<string, unknown>
   const workspaceId = getWorkspaceId(req, body)

@@ -12,14 +12,14 @@ import {
 } from '@taia/core/services/worktree.service'
 import { deleteWorktreeRecord } from '@taia/core/db'
 
-export const GET = withErrorBoundary(async (_req: NextRequest, context) => {
+export const GET = withErrorBoundary<'worktreeId'>(async (_req: NextRequest, context) => {
   const { worktreeId } = await context.params
   const worktree = await getWorktreeById(worktreeId)
   if (!worktree) throw new NotFoundError('Worktree', worktreeId)
   return apiOk({ worktree })
 })
 
-export const POST = withErrorBoundary(async (req: NextRequest, context) => {
+export const POST = withErrorBoundary<'worktreeId'>(async (req: NextRequest, context) => {
   const { worktreeId } = await context.params
   const body = await req.json()
   const { action, strategy } = validate(WorktreeActionSchema, body)
@@ -44,7 +44,7 @@ export const POST = withErrorBoundary(async (req: NextRequest, context) => {
   return apiOk({ worktree })
 })
 
-export const DELETE = withErrorBoundary(async (_req: NextRequest, context) => {
+export const DELETE = withErrorBoundary<'worktreeId'>(async (_req: NextRequest, context) => {
   const { worktreeId } = await context.params
   const deleted = await deleteWorktreeRecord(worktreeId)
   if (!deleted) throw new NotFoundError('Worktree', worktreeId)

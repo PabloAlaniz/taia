@@ -6,7 +6,7 @@ import { withErrorBoundary } from '@taia/core/api-handler'
 import { logSubtaskCreated } from '@taia/core/services/activity.service'
 import { NextRequest } from 'next/server'
 
-export const GET = withErrorBoundary(async (_req: NextRequest, context) => {
+export const GET = withErrorBoundary<'taskId'>(async (_req: NextRequest, context) => {
   const { taskId } = await context.params
   const task = await getTaskById(taskId)
   if (!task) throw new NotFoundError('Task', taskId)
@@ -15,7 +15,7 @@ export const GET = withErrorBoundary(async (_req: NextRequest, context) => {
   return apiOk({ subtasks })
 })
 
-export const POST = withErrorBoundary(async (req: NextRequest, context) => {
+export const POST = withErrorBoundary<'taskId'>(async (req: NextRequest, context) => {
   const { taskId } = await context.params
   const task = await getTaskById(taskId)
   if (!task) throw new NotFoundError('Task', taskId)
@@ -34,7 +34,7 @@ export const POST = withErrorBoundary(async (req: NextRequest, context) => {
   return apiOk({ subtask })
 })
 
-export const PUT = withErrorBoundary(async (req: NextRequest, context) => {
+export const PUT = withErrorBoundary<'taskId'>(async (req: NextRequest, context) => {
   const { taskId } = await context.params
   const task = await getTaskById(taskId)
   if (!task) throw new NotFoundError('Task', taskId)
