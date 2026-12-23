@@ -190,7 +190,7 @@ function SortHeader({
   children: React.ReactNode
 }) {
   return (
-    // eslint-disable-next-line no-restricted-syntax -- table header control on the rack
+    // oxlint-disable-next-line react/forbid-elements -- table header control on the rack
     <button
       type="button"
       onClick={onClick}

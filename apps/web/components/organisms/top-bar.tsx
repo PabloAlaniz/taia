@@ -188,7 +188,7 @@ function ThemeSwitch() {
   if (!isClient) return <span className="w-8" aria-hidden="true" />
   const dark = resolvedTheme === 'dark'
   return (
-    // eslint-disable-next-line no-restricted-syntax -- icon control on the dark rack, styled for it
+    // oxlint-disable-next-line react/forbid-elements -- icon control on the dark rack, styled for it
     <button
       type="button"
       onClick={() => setTheme(dark ? 'light' : 'dark')}

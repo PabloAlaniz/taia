@@ -89,7 +89,7 @@ export const Column = memo(function Column({
           {formatUsd(locale, total)}
         </span>
         {onEditWipLimit && (
-          // eslint-disable-next-line no-restricted-syntax -- icon control on the dark rack, styled for it
+          // oxlint-disable-next-line react/forbid-elements -- icon control on the dark rack, styled for it
           <button
             type="button"
             onClick={() => onEditWipLimit(column.slug)}

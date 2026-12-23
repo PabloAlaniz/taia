@@ -31,7 +31,7 @@
     "build": "turbo build",
     "test": "turbo test",
     "test:integration": "turbo test:integration",
-    "lint": "turbo lint",
+    "lint": "oxlint --max-warnings=0 --report-unused-disable-directives",
     "format": "biome format --write .",
     "format-check": "biome format .",
     "test:architecture": "depcruise packages apps --config .dependency-cruiser.cjs",
@@ -53,7 +53,7 @@
   "lint-staged": {
     "*.{ts,tsx,js,jsx,mjs,cjs}": [
       "biome format --write --no-errors-on-unmatched",
-      "eslint"
+      "oxlint --max-warnings=0 --no-error-on-unmatched-pattern"
     ],
     "*.{json,css}": [
       "biome format --write --no-errors-on-unmatched"
@@ -64,6 +64,7 @@
     "dependency-cruiser": "18.9.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.1",
+    "oxlint": "^1.99.0",
     "pg": "^8.23.1",
     "turbo": "^2.11.13",
     "typescript": "^6.0.3"

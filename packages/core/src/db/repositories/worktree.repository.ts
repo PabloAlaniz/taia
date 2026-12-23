@@ -113,7 +113,7 @@ class WorktreeRepository extends CrudRepository<Worktree> {
     if (extra?.error_message !== undefined) {
       sets.push(`error_message = $${idx}`)
       values.push(extra.error_message)
-      // eslint-disable-next-line no-useless-assignment -- defensive: keeps idx in sync if a new branch is added below
+      // oxlint-disable-next-line no-useless-assignment -- defensive: keeps idx in sync if a new branch is added below
       idx++
     }
 

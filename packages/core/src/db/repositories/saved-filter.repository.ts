@@ -96,7 +96,7 @@ class SavedFilterRepository extends CrudRepository<SavedFilter> {
     if (data.filter_config !== undefined) {
       sets.push(`filter_config = $${idx}`)
       values.push(JSON.stringify(data.filter_config))
-      // eslint-disable-next-line no-useless-assignment -- defensive: keeps idx in sync if a new branch is added below
+      // oxlint-disable-next-line no-useless-assignment -- defensive: keeps idx in sync if a new branch is added below
       idx++
     }
 

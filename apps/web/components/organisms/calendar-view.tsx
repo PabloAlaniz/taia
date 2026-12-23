@@ -55,7 +55,7 @@ export function CalendarView({ tasks }: CalendarViewProps) {
     if (!task.assigned_to) return 'none'
     return agentOf(task.assigned_to)?.type === 'human' ? 'person' : 'agent'
   }
-  const [currentDate, setCurrentDate] = useState(new Date())
+  const [currentDate, setCurrentDate] = useState(() => new Date())
   const [selectedDay, setSelectedDay] = useState<string | null>(null)
 
   const year = currentDate.getFullYear()
@@ -107,6 +107,7 @@ export function CalendarView({ tasks }: CalendarViewProps) {
     return weeks
   }, [year, month])
 
+  // oxlint-disable-next-line react/purity -- read on every render so the highlight follows the clock past midnight
   const today = new Date()
   const isToday = (day: number) =>
     today.getFullYear() === year && today.getMonth() === month && today.getDate() === day
@@ -230,7 +231,7 @@ export function CalendarView({ tasks }: CalendarViewProps) {
                     const hidden = dayTasks.length - shown.length
 
                     return (
-                      // eslint-disable-next-line no-restricted-syntax -- a day slot on the rack, not an action button
+                      // oxlint-disable-next-line react/forbid-elements -- a day slot on the rack, not an action button
                       <button
                         key={day}
                         type="button"

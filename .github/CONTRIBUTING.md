@@ -164,7 +164,7 @@ pnpm build
 
 El CI corre automáticamente:
 
-1. **Lint & Security** — formato (Biome), ESLint, typecheck, tests de arquitectura (dependency-cruiser), tests de los scripts de `scripts/dev/` y `pnpm audit` (informativo)
+1. **Lint & Security** — formato (Biome), Oxlint, typecheck, tests de arquitectura (dependency-cruiser), tests de los scripts de `scripts/dev/` y `pnpm audit` (informativo)
 2. **Commit messages** — commitlint
 3. **Build & Test** — tests unitarios y build
 4. **Docker Smoke** — la imagen buildea, arranca, migra y responde

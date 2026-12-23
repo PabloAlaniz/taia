@@ -81,7 +81,7 @@ export function AssignedToDropdown({
       <Dropdown open={open} align="left" className="min-w-[200px] max-h-80 overflow-y-auto">
         <div className="p-1">
           {/* All */}
-          {/* eslint-disable-next-line no-restricted-syntax -- dropdown menu item, custom interaction */}
+          {/* oxlint-disable-next-line react/forbid-elements -- dropdown menu item, custom interaction */}
           <button
             onClick={() => {
               onSelectAgent(undefined)
@@ -103,7 +103,7 @@ export function AssignedToDropdown({
             const count = getTaskCount(agent.id)
             const isSelected = selectedAgentId === agent.id
             return (
-              // eslint-disable-next-line no-restricted-syntax -- dropdown menu item, custom interaction
+              // oxlint-disable-next-line react/forbid-elements -- dropdown menu item, custom interaction
               <button
                 key={agent.id}
                 onClick={() => {
@@ -131,7 +131,7 @@ export function AssignedToDropdown({
           <div className="h-px bg-border my-1" />
 
           {/* Unassigned */}
-          {/* eslint-disable-next-line no-restricted-syntax -- dropdown menu item, custom interaction */}
+          {/* oxlint-disable-next-line react/forbid-elements -- dropdown menu item, custom interaction */}
           <button
             onClick={() => {
               onSelectAgent(undefined)

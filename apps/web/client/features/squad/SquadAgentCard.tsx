@@ -214,7 +214,7 @@ export function SquadAgentCard({
 
   return (
     <Strip kind={isPerson ? 'person' : 'agent'} quiet={!member.enabled} className="p-0">
-      {/* eslint-disable-next-line no-restricted-syntax -- the strip itself is the disclosure control */}
+      {/* oxlint-disable-next-line react/forbid-elements -- the strip itself is the disclosure control */}
       <button
         ref={rowRef}
         type="button"

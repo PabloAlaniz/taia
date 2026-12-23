@@ -90,7 +90,7 @@ export function ActiveFiltersPanel({
             />
           )}
           <span>{chip.label}</span>
-          {/* eslint-disable-next-line no-restricted-syntax -- inline chip-remove icon, not a standalone Button */}
+          {/* oxlint-disable-next-line react/forbid-elements -- inline chip-remove icon, not a standalone Button */}
           <button
             onClick={() => onRemoveFilter(chip.key, chip.tag)}
             className="ml-0.5 hover:text-foreground transition-colors"
@@ -101,7 +101,7 @@ export function ActiveFiltersPanel({
         </span>
       ))}
       {chips.length >= 2 && (
-        // eslint-disable-next-line no-restricted-syntax -- inline link-style action, not a standalone Button
+        // oxlint-disable-next-line react/forbid-elements -- inline link-style action, not a standalone Button
         <button
           onClick={onClearAll}
           className="text-2xs text-muted hover:text-foreground transition-colors ml-1"

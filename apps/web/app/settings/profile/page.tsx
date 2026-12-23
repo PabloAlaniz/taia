@@ -209,7 +209,7 @@ export default function UserProfilePage() {
       .finally(() => setLoading(false))
     // Fetches once: t is only used for the error text, and re-running on a
     // new t identity would refetch the profile.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [])
 
   useEffect(fetchProfile, [fetchProfile])

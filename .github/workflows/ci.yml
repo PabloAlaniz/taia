@@ -114,7 +114,7 @@ jobs:
         run: pnpm -w run format-check
 
       - name: Lint
-        run: pnpm turbo lint
+        run: pnpm lint
 
       - name: Typecheck
         run: pnpm turbo typecheck

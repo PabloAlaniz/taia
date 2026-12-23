@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-/* eslint-disable no-restricted-syntax -- a bare DOM harness for the key handler */
+/* oxlint-disable react/forbid-elements -- a bare DOM harness for the key handler */
 
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, fireEvent, cleanup } from '@testing-library/react'
