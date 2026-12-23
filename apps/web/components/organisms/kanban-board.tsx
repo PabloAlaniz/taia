@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { DragDropContext, DropResult } from '@hello-pangea/dnd'
 import { Column } from './column'
 import { Task, TaskStatus, Agent, Project, BoardColumn } from '@taia/types'
+import { columnOfLaneDroppable, laneDroppableId } from '../../lib/lane-droppable'
 import { cn } from '../../lib/utils'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import { Badge, Button } from '../atoms'
@@ -167,9 +168,8 @@ export function KanbanBoard({
 
   const handleDragEnd = (result: DropResult) => {
     if (!result.destination) return
-    // droppableId format: "{slug}" for no-group, "{laneId}:{slug}" for swimlanes
     const destId = result.destination.droppableId
-    const newStatus = destId.includes(':') ? destId.split(':')[1] : destId
+    const newStatus = groupBy === 'none' ? destId : columnOfLaneDroppable(destId)
     onMoveTask(result.draggableId, newStatus)
   }
 
@@ -269,7 +269,7 @@ export function KanbanBoard({
                     <Column
                       key={`${lane.id}-${col.slug}`}
                       column={col}
-                      droppableId={`${lane.id}:${col.slug}`}
+                      droppableId={laneDroppableId(lane.id, col.slug)}
                       tasks={getTasksByStatus(lane.tasks, col.slug)}
                       agents={agents}
                       selectedTaskId={selectedTaskId}
