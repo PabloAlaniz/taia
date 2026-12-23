@@ -125,6 +125,14 @@ jobs:
       - name: Dev script tests
         run: node scripts/dev/check-local-stack.test.mjs
 
+      - name: Git hooks are executable
+        # Git skips a hook without the executable bit and lets the commit through.
+        run: |
+          if git ls-files --stage .githooks | grep -v '^100755'; then
+            echo "Run: git update-index --chmod=+x <file>"
+            exit 1
+          fi
+
       - name: Security audit
         # Fails on high or critical advisories. One without a fix can be
         # listed, with its reason, in `audit.ignore`

@@ -48,7 +48,7 @@
     "migrate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/migrate.mts",
     "mcp": "pnpm -F @taia/mcp start",
     "taia": "pnpm -F @taia/cli taia",
-    "prepare": "husky"
+    "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,mjs,cjs}": [
@@ -62,7 +62,6 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.7",
     "dependency-cruiser": "18.9.1",
-    "husky": "^9.1.7",
     "lint-staged": "^17.6.1",
     "oxlint": "^1.99.0",
     "oxlint-tsgolint": "^7.1.2000",
