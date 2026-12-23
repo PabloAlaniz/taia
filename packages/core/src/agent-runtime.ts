@@ -2,6 +2,7 @@
 // for per-agent sessions, transcripts and spawning. Per-agent calls go to the
 // agent's instance; listings merge every instance.
 
+import { formatTimeLeft, nextCronRun } from './cron-schedule'
 import { forEachRuntime, getRuntimeAdapterForAgent, mergeAgentListings } from './runtime'
 import { RuntimeCapability, type RuntimeMessage, type RuntimeSession } from '@taia/runtime'
 
@@ -137,59 +138,20 @@ export async function spawnAgent(
   }
 }
 
-// Parse a cron expression like "0,15,30,45 * * * *" and extract minute values
-function parseCronMinutes(cronExpr: string): number[] | null {
-  const parts = cronExpr.trim().split(/\s+/)
-  if (parts.length < 5) return null
-  const minutePart = parts[0]
-  const minutes = minutePart
-    .split(',')
-    .map((m) => parseInt(m, 10))
-    .filter((m) => !isNaN(m))
-  return minutes.length > 0 ? minutes.sort((a, b) => a - b) : null
-}
-
-// Calculate next heartbeat for an agent given a cron expression
+/** When an agent's cron schedule fires next, or null without a schedule we understand. */
 export function getNextHeartbeat(
   _agentId: string,
   cronExpr?: string,
 ): { nextRunAtMs: number; nextRunIn: string } | null {
   if (!cronExpr) return null
 
-  const minutes = parseCronMinutes(cronExpr)
-  if (!minutes) return null
-
   const now = new Date()
-  const currentMinute = now.getMinutes()
-
-  let nextMinute = minutes.find((m) => m > currentMinute)
-  let hoursToAdd = 0
-
-  if (nextMinute === undefined) {
-    nextMinute = minutes[0]
-    hoursToAdd = 1
-  }
-
-  const nextRun = new Date(now)
-  nextRun.setHours(now.getHours() + hoursToAdd)
-  nextRun.setMinutes(nextMinute)
-  nextRun.setSeconds(0)
-  nextRun.setMilliseconds(0)
-
-  const diffMs = nextRun.getTime() - now.getTime()
-  const diffMinutes = Math.floor(diffMs / 60000)
-  const diffSeconds = Math.floor((diffMs % 60000) / 1000)
-
-  let nextRunIn: string
-  if (diffMinutes > 0) {
-    nextRunIn = `${diffMinutes}m ${diffSeconds}s`
-  } else {
-    nextRunIn = `${diffSeconds}s`
-  }
+  const nextRun = nextCronRun(cronExpr, now)
+  if (!nextRun) return null
 
   return {
     nextRunAtMs: nextRun.getTime(),
-    nextRunIn,
+    nextRunIn: formatTimeLeft(nextRun.getTime() - now.getTime()),
   }
 }
 

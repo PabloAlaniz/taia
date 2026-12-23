@@ -106,8 +106,8 @@ export function UserSwitcher() {
   )
 }
 
-function initials(name?: string | null): string {
-  if (!name) return '?'
-  const parts = name.trim().split(/\s+/)
-  return (parts[0][0] + (parts[1]?.[0] ?? parts[0][1] ?? '')).toUpperCase()
+export function initials(name?: string | null): string {
+  const [first, second] = name?.trim().split(/\s+/) ?? []
+  if (!first) return '?'
+  return (second ? first.charAt(0) + second.charAt(0) : first.slice(0, 2)).toUpperCase()
 }
