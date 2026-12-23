@@ -81,7 +81,7 @@ export function TagFilterDropdown({
             const isSelected = selectedTags.includes(tag)
             const color = tagColors[tag]
             return (
-              // eslint-disable-next-line no-restricted-syntax -- dropdown menu item, custom interaction
+              // oxlint-disable-next-line react/forbid-elements -- dropdown menu item, custom interaction
               <button
                 key={tag}
                 onClick={() => toggleTag(tag)}
@@ -103,7 +103,7 @@ export function TagFilterDropdown({
           {hasFilter && (
             <>
               <div className="h-px bg-border my-1" />
-              {/* eslint-disable-next-line no-restricted-syntax -- dropdown menu item, custom interaction */}
+              {/* oxlint-disable-next-line react/forbid-elements -- dropdown menu item, custom interaction */}
               <button
                 onClick={() => onChange([])}
                 className="w-full text-left px-2.5 py-1.5 text-xs rounded-sm text-muted hover:text-foreground hover:bg-card-hover transition-colors"

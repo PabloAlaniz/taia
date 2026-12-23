@@ -67,7 +67,7 @@ export function DueFilterDropdown({ value, onChange }: DueFilterDropdownProps) {
       <Dropdown open={open} align="left" className="min-w-[160px]">
         <div className="p-1">
           {/* All */}
-          {/* eslint-disable-next-line no-restricted-syntax -- dropdown menu item, custom interaction */}
+          {/* oxlint-disable-next-line react/forbid-elements -- dropdown menu item, custom interaction */}
           <button
             onClick={() => {
               onChange(undefined)
@@ -84,7 +84,7 @@ export function DueFilterDropdown({ value, onChange }: DueFilterDropdownProps) {
           <div className="h-px bg-border my-1" />
 
           {OPTIONS.map((opt) => (
-            // eslint-disable-next-line no-restricted-syntax -- dropdown menu item, custom interaction
+            // oxlint-disable-next-line react/forbid-elements -- dropdown menu item, custom interaction
             <button
               key={opt.value}
               onClick={() => {

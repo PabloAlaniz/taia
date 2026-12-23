@@ -39,7 +39,7 @@ export function WorkspaceSwitcher({ onCreateWorkspace }: WorkspaceSwitcherProps)
   return (
     <div className="relative" ref={ref}>
       {/* Sits on the graphite bar, so it draws its own chrome. */}
-      {/* eslint-disable-next-line no-restricted-syntax -- control on the dark rack, not a page button */}
+      {/* oxlint-disable-next-line react/forbid-elements -- control on the dark rack, not a page button */}
       <button
         type="button"
         onClick={() => setOpen(!open)}

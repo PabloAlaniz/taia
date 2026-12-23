@@ -55,7 +55,7 @@ export function UserSwitcher() {
 
   return (
     <div className="relative" ref={ref}>
-      {/* eslint-disable-next-line no-restricted-syntax -- control on the dark rack, not a page button */}
+      {/* oxlint-disable-next-line react/forbid-elements -- control on the dark rack, not a page button */}
       <button
         type="button"
         onClick={() => setOpen(!open)}

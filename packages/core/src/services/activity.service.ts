@@ -283,7 +283,7 @@ export async function logWorktreeFailed(taskId: string, branchName: string, erro
 // Utility: Compute changes between two objects
 // ─────────────────────────────────────────────────────────────────────────────
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- generic constraint must allow indexed access by string for any model row
+// oxlint-disable-next-line typescript/no-explicit-any -- generic constraint must allow indexed access by string for any model row
 export function computeChanges<T extends Record<string, any>>(
   before: T,
   after: Partial<T>,

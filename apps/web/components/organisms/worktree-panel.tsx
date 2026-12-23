@@ -86,7 +86,7 @@ export function WorktreePanel({ taskId }: { taskId: string }) {
     if (new URLSearchParams(window.location.search).get('review') === 'merge') open()
     window.addEventListener(REVIEW_MERGE, open)
     return () => window.removeEventListener(REVIEW_MERGE, open)
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- re-bind only when the worktree changes
+    // oxlint-disable-next-line react/exhaustive-deps -- re-bind only when the worktree changes
   }, [worktree?.id, worktree?.status])
 
   const create = async () => {

@@ -14,7 +14,7 @@ export interface ToolDefinition {
   description: string
   params: ZodRawShape
   /** Return raw data — the registry wraps it in JSON + content format */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- args type is derived from each tool's zod schema; using `any` keeps the per-tool inference at call sites
+  // oxlint-disable-next-line typescript/no-explicit-any -- args type is derived from each tool's zod schema; using `any` keeps the per-tool inference at call sites
   handler: (args: any) => Promise<unknown>
 }
 

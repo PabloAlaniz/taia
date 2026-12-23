@@ -32,7 +32,7 @@ export default function SessionsPage() {
           className="flex rounded border border-border bg-card p-0.5"
         >
           {tabs.map((tab) => (
-            // eslint-disable-next-line no-restricted-syntax -- segmented tab, not an action button
+            // oxlint-disable-next-line react/forbid-elements -- segmented tab, not an action button
             <button
               key={tab.key}
               type="button"

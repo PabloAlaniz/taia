@@ -33,8 +33,7 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "test:integration": "vitest run --config vitest.integration.config.ts",
-    "lint": "eslint . --max-warnings=0"
+    "test:integration": "vitest run --config vitest.integration.config.ts"
   },
   "dependencies": {
     "@taia/domain": "workspace:*",
@@ -44,7 +43,6 @@
     "omnilimit": "^0.6.0",
     "omniwebhook": "^0.6.0",
     "pg": "^8.23.1",
-    "standardwebhooks": "^1.3.0",
     "ws": "^8.23.0",
     "zod": "^4.6.7"
   },
@@ -52,6 +50,7 @@
     "@types/pg": "^8.23.1",
     "@types/ws": "^8.18.2",
     "@vitest/coverage-v8": "^5.1.1",
+    "standardwebhooks": "^1.4.2",
     "vitest": "^5.1.1"
   }
 }

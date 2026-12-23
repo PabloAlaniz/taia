@@ -81,7 +81,7 @@ export function ProjectContextEditor({ projectId }: { projectId: string }) {
       cancelled = true
     }
     // t is stable per locale; the effect only re-runs for another project.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [projectId])
 
   const addGlossaryEntry = () => {
