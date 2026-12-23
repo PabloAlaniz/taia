@@ -12,6 +12,7 @@ export interface SquadMember {
     enabled: boolean
     schedule: string
     scheduleRaw?: string
+    tz?: string
     nextRun?: string
     lastRun?: string
     lastStatus?: string

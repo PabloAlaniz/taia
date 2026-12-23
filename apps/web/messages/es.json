@@ -605,6 +605,8 @@
     "scheduleLabel": "Horario (cron)",
     "createSchedule": "Crear un horario (cron)",
     "cronHelp": "Formato cron de 5 campos. «0 */6 * * *» corre cada 6 horas.",
+    "newCronZone": "Usa la zona horaria de Configuración › General.",
+    "runtimeZone": "la hora del runtime",
     "save": "Guardar",
     "create": "Crear",
     "runHistory": "Corridas",

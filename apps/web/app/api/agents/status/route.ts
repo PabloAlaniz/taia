@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getAllAgents } from '@taia/core/db'
-import { getAgentSessions, getNextHeartbeat } from '@taia/core/agent-runtime'
+import { getAgentSessions } from '@taia/core/agent-runtime'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,8 +16,6 @@ interface AgentStatus {
   lastActivityAgo?: string
   model?: string
   totalTokens?: number
-  nextRunAtMs?: number
-  nextRunIn?: string
 }
 
 function formatTimeAgo(ms: number): string {
@@ -62,16 +60,6 @@ export async function GET() {
         }
       }
 
-      // Get next heartbeat info from agent config
-      let cronSchedule: string | undefined
-      if (agent.config) {
-        try {
-          const config = JSON.parse(agent.config as string)
-          cronSchedule = config.cron_schedule
-        } catch {}
-      }
-      const nextHeartbeat = getNextHeartbeat(agent.id, cronSchedule)
-
       agentStatuses.push({
         id: agent.id,
         name: agent.name,
@@ -84,8 +72,6 @@ export async function GET() {
         lastActivityAgo: latestSession ? formatTimeAgo(now - latestSession.updatedAt) : undefined,
         model: latestSession?.model,
         totalTokens: latestSession?.totalTokens,
-        nextRunAtMs: nextHeartbeat?.nextRunAtMs,
-        nextRunIn: nextHeartbeat?.nextRunIn,
       })
     }
 

@@ -200,7 +200,6 @@ export interface NewAgentInput {
   role: string
   avatar?: string
   type?: AgentType
-  cron_schedule?: string
 }
 
 export interface CreateWorkspaceWithSetupInput {
@@ -294,7 +293,6 @@ export async function createWorkspaceWithSetup(
         role: agent.role,
         avatar: agent.avatar || '🤖',
         type: agent.type || 'cron',
-        config: agent.cron_schedule ? { cron_schedule: agent.cron_schedule } : undefined,
       })
       agentsCreated++
     }

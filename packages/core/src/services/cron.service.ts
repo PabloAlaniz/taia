@@ -20,12 +20,20 @@ async function getCronOps(agentId: string) {
   return { listCrons, cronAction }
 }
 
+/**
+ * The job TAIA shows and edits for an agent. Jobs the runtime declares itself
+ * (its own heartbeat, plugin jobs) are not TAIA's to edit.
+ */
+export function findEditableCron(
+  jobs: RuntimeCronJob[],
+  agentId: string,
+): RuntimeCronJob | undefined {
+  return jobs.find((j) => j.agentId === agentId && !j.managedByRuntime)
+}
+
 async function findCronForAgent(agentId: string): Promise<RuntimeCronJob> {
   const { listCrons } = await getCronOps(agentId)
-  const jobs = await listCrons()
-  // Jobs the runtime declares itself (its own heartbeat, plugin jobs) are not
-  // TAIA's to edit; manage only the ones TAIA created.
-  const job = jobs.find((j) => j.agentId === agentId && !j.managedByRuntime)
+  const job = findEditableCron(await listCrons(), agentId)
   if (!job) {
     throw new NotFoundError('Cron job', agentId)
   }
@@ -41,7 +49,8 @@ export async function getCronForAgent(agentId: string) {
     cronId: job.id,
     enabled: job.enabled ?? true,
     schedule: job.schedule?.expr || '',
-    tz: job.schedule?.tz || (await getDefaultTz()),
+    // Null: the runtime runs it in its own host's zone.
+    tz: job.schedule?.tz ?? null,
     nextRun: job.state?.nextRunAtMs ? new Date(job.state.nextRunAtMs).toISOString() : null,
     lastRun: job.state?.lastRunAtMs ? new Date(job.state.lastRunAtMs).toISOString() : null,
     lastStatus: job.state?.lastStatus || null,
@@ -94,11 +103,9 @@ export async function updateCron(
   }
 
   if (input.schedule) {
-    params.schedule = {
-      kind: 'cron',
-      expr: input.schedule,
-      tz: await getDefaultTz(),
-    }
+    // A new time keeps the job's zone, also when that is the runtime's own.
+    const tz = job.schedule?.kind === 'cron' ? job.schedule.tz : await getDefaultTz()
+    params.schedule = { kind: 'cron', expr: input.schedule, ...(tz ? { tz } : {}) }
   }
 
   if (input.timeoutSeconds) {

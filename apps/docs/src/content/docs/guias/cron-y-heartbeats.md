@@ -14,7 +14,9 @@ En **Agents**, el panel de cada agente permite:
 - activar o desactivar el heartbeat;
 - cambiar el horario, en formato cron (por ejemplo, `*/30 * * * *` para cada 30 minutos).
 
-La zona horaria por defecto se configura en **Ajustes › General** (formato IANA, por ejemplo `America/Argentina/Buenos_Aires`). Si no está definida, se usa `CRON_DEFAULT_TZ` o, en su defecto, `UTC`.
+La zona horaria por defecto se configura en **Ajustes › General** (formato IANA, por ejemplo `America/Argentina/Buenos_Aires`). Si no está definida, se usa `CRON_DEFAULT_TZ` o, en su defecto, `UTC`. Se aplica a los horarios nuevos: al editar uno, se conserva la zona que ya tenía.
+
+La próxima corrida que muestran el tablero y el MCP es la que informa el runtime. Sin un horario activo no se muestra nada.
 
 ## Por API
 

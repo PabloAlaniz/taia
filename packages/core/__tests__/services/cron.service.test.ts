@@ -70,7 +70,7 @@ describe('getCronForAgent', () => {
     })
   })
 
-  it('uses default timezone when job has no tz', async () => {
+  it('does not guess the timezone of a job without one', async () => {
     const jobNoTz = {
       ...mockJob,
       schedule: { kind: 'cron', expr: '0 9 * * 1' },
@@ -79,7 +79,7 @@ describe('getCronForAgent', () => {
 
     const result = await getCronForAgent('agent-1')
 
-    expect(result.tz).toBe('UTC')
+    expect(result.tz).toBeNull()
   })
 
   it('handles null state fields gracefully', async () => {
@@ -219,6 +219,26 @@ describe('updateCron', () => {
       cronId: 'cron-123',
       enabled: true,
       schedule: '0 9 * * 1',
+    })
+  })
+
+  it.each([
+    [
+      'keeps the zone of the job',
+      { kind: 'cron', expr: '0 8 * * *', tz: 'Europe/Madrid' },
+      'Europe/Madrid',
+    ],
+    ['leaves the runtime zone alone', { kind: 'cron', expr: '0 8 * * *' }, undefined],
+    ['uses the default zone for an interval', { kind: 'every', everyMs: 60000 }, 'UTC'],
+  ])('%s when the time changes', async (_case, schedule, tz) => {
+    mockListCrons.mockResolvedValue([{ ...mockJob, schedule }])
+    mockCronAction.mockResolvedValue(undefined)
+
+    await updateCron('agent-1', { schedule: '0 9 * * *' })
+
+    expect(mockCronAction).toHaveBeenCalledWith('update', {
+      id: 'cron-123',
+      schedule: { kind: 'cron', expr: '0 9 * * *', ...(tz ? { tz } : {}) },
     })
   })
 
