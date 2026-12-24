@@ -2,7 +2,6 @@
 // for per-agent sessions, transcripts and spawning. Per-agent calls go to the
 // agent's instance; listings merge every instance.
 
-import { formatTimeLeft, nextCronRun } from './cron-schedule'
 import { forEachRuntime, getRuntimeAdapterForAgent, mergeAgentListings } from './runtime'
 import { RuntimeCapability, type RuntimeMessage, type RuntimeSession } from '@taia/runtime'
 
@@ -135,23 +134,6 @@ export async function spawnAgent(
       ok: false,
       error: err instanceof Error ? err.message : String(err),
     }
-  }
-}
-
-/** When an agent's cron schedule fires next, or null without a schedule we understand. */
-export function getNextHeartbeat(
-  _agentId: string,
-  cronExpr?: string,
-): { nextRunAtMs: number; nextRunIn: string } | null {
-  if (!cronExpr) return null
-
-  const now = new Date()
-  const nextRun = nextCronRun(cronExpr, now)
-  if (!nextRun) return null
-
-  return {
-    nextRunAtMs: nextRun.getTime(),
-    nextRunIn: formatTimeLeft(nextRun.getTime() - now.getTime()),
   }
 }
 

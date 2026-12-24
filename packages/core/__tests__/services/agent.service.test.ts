@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { fetchEnrichedAgents, createAgent, removeAgent } from '@taia/core/services/agent.service'
 import { fakeRuntimePool } from '../helpers/fake-runtime-pool'
 
@@ -63,13 +63,6 @@ function runtimeAdapter(listAgents = mockListAgentsClient, listCrons = mockListC
     listCrons,
   }
 }
-
-vi.mock('@taia/core/agent-runtime', () => ({
-  getNextHeartbeat: vi.fn((agentId: string, _cronExpr?: string) => {
-    if (agentId === 'agent-1') return { nextRunAtMs: Date.now() + 300000, nextRunIn: '5m' }
-    return null
-  }),
-}))
 
 const RUNTIME_AGENTS = [
   { id: 'agent-1', name: 'Agent 1', configured: true },
@@ -141,10 +134,63 @@ describe('fetchEnrichedAgents', () => {
     expect(agent5!.status).toBe('IDLE')
   })
 
-  it('includes nextRunIn from heartbeat', async () => {
-    const result = await fetchEnrichedAgents(false)
-    const agent1 = result.agents.find((a) => a.id === 'agent-1')
-    expect(agent1!.nextRunIn).toBe('5m')
+  describe('next run', () => {
+    const job = (id: string, inMs: number, extra: Record<string, unknown> = {}) => ({
+      id,
+      agentId: 'agent-1',
+      enabled: true,
+      schedule: { kind: 'cron', expr: '0 9 * * *', tz: 'America/Argentina/Buenos_Aires' },
+      state: { nextRunAtMs: Date.now() + inMs },
+      ...extra,
+    })
+    const agent1 = async (fullDetail = false) =>
+      (await fetchEnrichedAgents(fullDetail)).agents.find((a) => a.id === 'agent-1')!
+
+    beforeEach(() => {
+      vi.useFakeTimers()
+    })
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it.each([
+      [12_000, '12s'],
+      [270_000, '4m 30s'],
+      [18_600_000, '5h 10m'],
+      [183_600_000, '2d 3h'],
+    ])('is what the runtime reports: %i ms is %s', async (inMs, text) => {
+      mockListCrons.mockResolvedValue([job('a', inMs)])
+      expect(await agent1()).toMatchObject({ nextRunIn: text, nextRunAtMs: Date.now() + inMs })
+    })
+
+    it('is the earliest of the enabled jobs of that agent', async () => {
+      mockListCrons.mockResolvedValue([
+        job('late', 600_000),
+        job('paused', 60_000, { enabled: false }),
+        job('past', -60_000),
+        job('other', 60_000, { agentId: 'agent-5' }),
+        job('internal', 300_000, { managedByRuntime: true }),
+      ])
+      expect((await agent1()).nextRunIn).toBe('5m 0s')
+    })
+
+    it('is empty without a job, whatever the TAIA record says', async () => {
+      mockGetAllAgents.mockResolvedValue([
+        { id: 'agent-1', enabled: 1, config: '{"cron_schedule":"0 9 * * *"}' },
+      ])
+      expect((await agent1()).nextRunIn).toBeUndefined()
+    })
+
+    it('shows the job that can be edited, with its zone', async () => {
+      mockListCrons.mockResolvedValue([
+        job('internal', 60_000, { managedByRuntime: true }),
+        job('mine', 600_000),
+      ])
+      expect((await agent1(true)).cron).toMatchObject({
+        id: 'mine',
+        tz: 'America/Argentina/Buenos_Aires',
+      })
+    })
   })
 
   it('uses DB metadata for role and avatar', async () => {

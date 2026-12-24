@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 // Mock the OpenClaw client
 const mockListAgents = vi.fn()
@@ -37,7 +37,6 @@ vi.mock('@taia/core/runtime', () => {
 })
 
 import {
-  getNextHeartbeat,
   spawnAgent,
   listAgents,
   getAgentSessions,
@@ -49,62 +48,6 @@ import {
 
 beforeEach(() => {
   vi.clearAllMocks()
-})
-
-// --- getNextHeartbeat ---
-
-describe('getNextHeartbeat', () => {
-  beforeEach(() => {
-    vi.useFakeTimers()
-  })
-
-  afterEach(() => {
-    vi.useRealTimers()
-  })
-
-  it('returns null when no cron expression provided', () => {
-    const result = getNextHeartbeat('any-agent')
-    expect(result).toBeNull()
-  })
-
-  it('calculates next heartbeat from cron expression', () => {
-    vi.setSystemTime(new Date('2026-02-04T10:05:00Z'))
-    const result = getNextHeartbeat('agent-1', '0,15,30,45 * * * *')
-
-    expect(result).not.toBeNull()
-    expect(result!.nextRunIn).toContain('m')
-  })
-
-  it('works with any cron expression', () => {
-    vi.setSystemTime(new Date('2026-02-04T10:10:00Z'))
-    const result = getNextHeartbeat('custom', '2,17,32,47 * * * *')
-
-    expect(result).not.toBeNull()
-    expect(result!.nextRunAtMs).toBeGreaterThan(Date.now())
-  })
-
-  it('wraps to next hour when past all scheduled minutes', () => {
-    vi.setSystemTime(new Date('2026-02-04T10:50:00Z'))
-    const result = getNextHeartbeat('agent', '0,15,30,45 * * * *')
-
-    expect(result).not.toBeNull()
-    const nextRun = new Date(result!.nextRunAtMs)
-    expect(nextRun.getUTCHours()).toBe(11)
-    expect(nextRun.getUTCMinutes()).toBe(0)
-  })
-
-  it('returns time in seconds when less than a minute away', () => {
-    vi.setSystemTime(new Date('2026-02-04T10:14:45Z'))
-    const result = getNextHeartbeat('agent', '0,15,30,45 * * * *')
-
-    expect(result).not.toBeNull()
-    expect(result!.nextRunIn).toContain('s')
-  })
-
-  it('returns null for invalid cron expression', () => {
-    const result = getNextHeartbeat('agent', 'invalid')
-    expect(result).toBeNull()
-  })
 })
 
 // --- spawnAgent ---

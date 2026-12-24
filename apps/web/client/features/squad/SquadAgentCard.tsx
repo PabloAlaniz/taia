@@ -393,6 +393,7 @@ export function SquadAgentCard({
                   member.cron ? (
                     <>
                       <code className="font-mono text-xs">{member.cron.schedule}</code>
+                      {member.cron.scheduleRaw && <> · {member.cron.tz ?? t('runtimeZone')}</>}
                       {!member.cron.enabled && <> · {t('pausedShort')}</>}
                     </>
                   ) : (
@@ -442,7 +443,7 @@ export function SquadAgentCard({
                     )}
                   </div>
                   <p id={`cron-${member.id}-help`} className="text-xs text-muted">
-                    {t('cronHelp')}
+                    {t('cronHelp')} {!member.cron && t('newCronZone')}
                   </p>
                 </div>
 

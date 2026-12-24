@@ -26,8 +26,7 @@ Return this exact JSON structure:
       "name": "Agent Name",
       "role": "Brief role description (1 line)",
       "avatar": "emoji",
-      "type": "cron",
-      "cron_schedule": "0 */6 * * *"
+      "type": "cron"
     }
   ]
 }
@@ -37,7 +36,6 @@ Rules:
 - Column slugs: UPPERCASE_WITH_UNDERSCORES.
 - 2-4 agents relevant to the workflow.
 - Agent types: "cron" (periodic), "api" (on-demand), "orchestrator" (coordination).
-- cron_schedule: valid cron expression ("*/30 * * * *", "0 */6 * * *", "0 9 * * *").
 - Use Spanish-friendly names if the user writes in Spanish.
 - Return ONLY the JSON object. No markdown, no code fences, no extra text.`
 
@@ -62,7 +60,6 @@ const SetupSchema = z.object({
       role: z.string(),
       avatar: z.string().optional(),
       type: z.enum(['cron', 'api', 'human', 'orchestrator']).optional(),
-      cron_schedule: z.string().optional(),
     }),
   ),
 })
@@ -220,7 +217,6 @@ export async function applySetup(
         role: agent.role,
         avatar: agent.avatar || '🤖',
         type: agent.type || 'cron',
-        config: agent.cron_schedule ? { cron_schedule: agent.cron_schedule } : undefined,
       })
       agentsCreated++
     }

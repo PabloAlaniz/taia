@@ -50,10 +50,6 @@ vi.mock('@taia/core/agent-runtime', () => ({
     }
     return []
   }),
-  getNextHeartbeat: vi.fn((_agentId: string, _cronExpr?: string) => ({
-    nextRunAtMs: Date.now() + 300000,
-    nextRunIn: '5m',
-  })),
 }))
 
 describe('GET /api/agents/status', () => {
@@ -92,14 +88,6 @@ describe('GET /api/agents/status', () => {
 
     const agent5 = data.agents.find((a: any) => a.id === 'agent-5')
     expect(agent5.status).toBe('idle')
-  })
-
-  it('includes next heartbeat info', async () => {
-    const res = await GET()
-    const data = await res.json()
-
-    const agent1 = data.agents.find((a: any) => a.id === 'agent-1')
-    expect(agent1.nextRunIn).toBe('5m')
   })
 
   it('includes timestamp in response', async () => {

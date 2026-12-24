@@ -371,7 +371,6 @@ const NewAgentInputSchema = z.object({
   role: z.string().min(1).max(500),
   avatar: z.string().max(10).optional(),
   type: z.enum(['cron', 'api', 'human', 'orchestrator']).optional(),
-  cron_schedule: z.string().max(100).optional(),
 })
 
 export const CreateWorkspaceSchema = z.object({

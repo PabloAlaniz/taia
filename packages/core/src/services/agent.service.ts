@@ -19,7 +19,7 @@ import {
   type RuntimeDeprovisioningReport,
   type RuntimeProvisioningReport,
 } from './agent-runtime-settings.service'
-import { getNextHeartbeat } from '../agent-runtime'
+import { findEditableCron } from './cron.service'
 import { forEachRuntime, mergeAgentListings, type InstanceResult } from '../runtime'
 import { getDefaultInstanceId, loadAgentInstanceResolver } from '../runtime-instances'
 import {
@@ -48,6 +48,8 @@ export interface EnrichedAgent {
     enabled: boolean
     schedule: string
     scheduleRaw?: string
+    /** IANA zone of a cron schedule; undefined is the runtime host's own. */
+    tz?: string
     nextRun?: string
     lastRun?: string
     lastStatus?: string
@@ -71,15 +73,6 @@ export interface EnrichedAgentsResult {
 
 // --- Private helpers ---
 
-function parseCronSchedule(config: string): string | undefined {
-  try {
-    const parsed = JSON.parse(config)
-    return parsed.cron_schedule || undefined
-  } catch {
-    return undefined
-  }
-}
-
 function formatSchedule(schedule: RuntimeCronJob['schedule']): string {
   if (schedule.kind === 'cron' && schedule.expr) {
     const match = schedule.expr.match(/^0 \*\/(\d+) \* \* \*$/)
@@ -91,6 +84,30 @@ function formatSchedule(schedule: RuntimeCronJob['schedule']): string {
     return hours >= 1 ? `every ${hours}h` : `every ${schedule.everyMs / 60000}m`
   }
   return 'unknown'
+}
+
+/** Time left in its two largest units: "2d 3h", "5h 10m", "4m 30s", "12s". */
+function formatTimeLeft(ms: number): string {
+  const seconds = Math.floor(ms / 1000)
+  const minutes = Math.floor(seconds / 60)
+  const hours = Math.floor(minutes / 60)
+  const days = Math.floor(hours / 24)
+  if (days > 0) return `${days}d ${hours % 24}h`
+  if (hours > 0) return `${hours}h ${minutes % 60}m`
+  if (minutes > 0) return `${minutes}m ${seconds % 60}s`
+  return `${seconds}s`
+}
+
+/** The agent's next run as its runtime reports it, over all its enabled jobs. */
+function nextRunOf(crons: RuntimeCronJob[]): Pick<EnrichedAgent, 'nextRunIn' | 'nextRunAtMs'> {
+  const now = Date.now()
+  const upcoming = crons
+    .filter((c) => c.enabled)
+    .map((c) => c.state?.nextRunAtMs ?? 0)
+    .filter((at) => at > now)
+  if (upcoming.length === 0) return {}
+  const nextRunAtMs = Math.min(...upcoming)
+  return { nextRunAtMs, nextRunIn: formatTimeLeft(nextRunAtMs - now) }
 }
 
 async function fetchCrons(adapter: AgentRuntimeAdapter): Promise<RuntimeCronJob[]> {
@@ -146,6 +163,7 @@ async function addFullDetail(
       enabled: cron.enabled,
       schedule: formatSchedule(cron.schedule),
       scheduleRaw: cron.schedule.kind === 'cron' ? cron.schedule.expr : undefined,
+      tz: cron.schedule.tz,
       nextRun: cron.state?.nextRunAtMs ? new Date(cron.state.nextRunAtMs).toISOString() : undefined,
       lastRun: cron.state?.lastRunAtMs ? new Date(cron.state.lastRunAtMs).toISOString() : undefined,
       lastStatus: cron.state?.lastStatus,
@@ -193,12 +211,9 @@ async function toEnrichedAgent(
   name: string | undefined,
   dbData: AgentRecord | undefined,
   ctx: EnrichContext,
-  cron?: RuntimeCronJob,
+  crons: RuntimeCronJob[] = [],
 ): Promise<EnrichedAgent> {
   const type: AgentType = dbData?.type || 'cron'
-  // Humans have no heartbeat.
-  const cronSchedule = dbData?.config ? parseCronSchedule(dbData.config) : undefined
-  const nextHeartbeat = type === 'human' ? null : getNextHeartbeat(id, cronSchedule)
 
   let status: EnrichedAgent['status'] = 'IDLE'
   if (ctx.working.has(id)) status = 'WORKING'
@@ -213,11 +228,12 @@ async function toEnrichedAgent(
     status,
     type,
     enabled: dbData?.enabled !== 0 && dbData?.enabled !== false,
-    nextRunIn: nextHeartbeat?.nextRunIn,
-    nextRunAtMs: nextHeartbeat?.nextRunAtMs,
+    ...nextRunOf(crons),
   }
 
-  if (ctx.fullDetail) await addFullDetail(agent, ctx.tasks, ctx.stages, cron)
+  if (ctx.fullDetail) {
+    await addFullDetail(agent, ctx.tasks, ctx.stages, findEditableCron(crons, id))
+  }
   return agent
 }
 
@@ -251,7 +267,7 @@ async function syncMissingAgents(
 
 interface RuntimeListing {
   agents: InstanceResult<RuntimeAgent>[]
-  /** Cron jobs per instance (fullDetail only). */
+  /** Cron jobs per instance. */
   crons: Map<string, RuntimeCronJob[]>
   /** Instances that did not answer. */
   unreachable: Set<string>
@@ -269,9 +285,9 @@ async function enrichFromRuntime(
 
   const agents: EnrichedAgent[] = []
   for (const { instanceId, value: rtAgent } of listing.agents) {
-    const cron = listing.crons.get(instanceId)?.find((c) => c.agentId === rtAgent.id)
+    const crons = listing.crons.get(instanceId)?.filter((c) => c.agentId === rtAgent.id)
     agents.push(
-      await toEnrichedAgent(rtAgent.id, rtAgent.name, dbMetadata.get(rtAgent.id), ctx, cron),
+      await toEnrichedAgent(rtAgent.id, rtAgent.name, dbMetadata.get(rtAgent.id), ctx, crons),
     )
   }
 
@@ -307,10 +323,7 @@ async function enrichFromDatabase(fullDetail: boolean): Promise<EnrichedAgent[]>
 
 export async function fetchEnrichedAgents(fullDetail: boolean): Promise<EnrichedAgentsResult> {
   const { results, failures } = await forEachRuntime(async (adapter) => {
-    const [agents, crons] = await Promise.all([
-      adapter.listAgents(),
-      fullDetail ? fetchCrons(adapter) : [],
-    ])
+    const [agents, crons] = await Promise.all([adapter.listAgents(), fetchCrons(adapter)])
     return { agents, crons }
   })
   const agents = await mergeAgentListings(

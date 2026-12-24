@@ -42,7 +42,6 @@ const validSetupJson = {
       role: 'Writes content',
       avatar: '✍️',
       type: 'cron',
-      cron_schedule: '0 */6 * * *',
     },
   ],
 }
