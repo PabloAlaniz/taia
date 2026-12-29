@@ -9,8 +9,6 @@ export type ProviderField =
   | 'command'
   | 'cwd'
   | 'promptMode'
-  /** Base URL the Anthropic adapter's tools use to call back into TAIA. */
-  | 'taia_base_url'
   /** How file-based runtimes get the agent context: `pull` or `push` (ADR-005). */
   | 'context_sync'
 
@@ -49,7 +47,7 @@ export const RUNTIME_PROVIDERS: readonly RuntimeProviderInfo[] = [
   {
     id: 'anthropic',
     requirement: 'token',
-    fields: ['token', 'model', 'taia_base_url'],
+    fields: ['token', 'model'],
     hostsAgents: false,
     usesEnabledFlag: false,
     defaults: {},

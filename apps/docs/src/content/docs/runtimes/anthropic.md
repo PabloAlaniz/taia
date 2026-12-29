@@ -19,7 +19,6 @@ En **Ajustes › Runtime**, elegí **Claude (API de Anthropic)**, pegá la API k
 |---|---|
 | API key | Secreto, enmascarado por la API |
 | Modelo | Modelo por defecto. Cada agente puede tener el suyo |
-| URL de TAIA | Con la que las herramientas del agente llaman a TAIA. Por defecto, `TAIA_URL` |
 
 ## Qué habilita
 

@@ -305,10 +305,8 @@
       "cwd": "Directorio de trabajo",
       "cwdHelp": "Opcional. Carpeta donde corre el comando.",
       "promptMode": "Cómo se envía la tarea",
-      "taia_base_url": "URL de TAIA (opcional)",
       "context_sync": "Contexto del agente",
-      "context_syncHelp": "Con push, TAIA escribe SOUL.md, IDENTITY.md, AGENTS.md y USER.md en el workspace de cada agente y no pisa los archivos que el agente haya editado.",
-      "taia_base_urlHelp": "URL desde la que los tools del agente llaman a la API de TAIA. Por defecto usa TAIA_URL."
+      "context_syncHelp": "Con push, TAIA escribe SOUL.md, IDENTITY.md, AGENTS.md y USER.md en el workspace de cada agente y no pisa los archivos que el agente haya editado."
     },
     "providers": {
       "none": {

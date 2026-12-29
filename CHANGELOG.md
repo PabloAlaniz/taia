@@ -35,6 +35,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 - Disparar a mano un agente que ya está corriendo no lanza otra corrida: devuelve la que está en curso (`coalesced: true`), y `?force=1` lanza otra igual. Arranca en modo sombra (`TAIA_AGENT_RUN_LOCK=shadow`, sólo loguea); `enforce` lo activa.
 - Las operaciones que gastan en el modelo tienen límites: 20 corridas por hora por agente, 30 planes y 10 setups de onboarding por hora (`TAIA_AGENT_RUN_LIMIT`, `TAIA_PLANNING_LIMIT`, `TAIA_ONBOARDING_SETUP_LIMIT`). Frenan a un script o a un agente en bucle, no a una persona. Arrancan en modo sombra (`TAIA_SPEND_LIMITS=shadow`, sólo loguean lo que rechazarían); `enforce` responde `429`.
+- La configuración de Claude por API ya no pide la URL de TAIA, que sale de `TAIA_URL`. Si una instancia tenía un valor guardado, se sigue usando.
 
 ### Seguridad
 
