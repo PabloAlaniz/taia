@@ -39,7 +39,7 @@ Claude por API y los CLI no sincronizan archivos: reciben el contexto del agente
 
 ## URL de TAIA para los agentes
 
-Los agentes que no tienen herramientas nativas de TAIA llegan al tablero por HTTP. La URL sale de `TAIA_URL` (por defecto `http://localhost:13333`) y en Claude por API se puede cambiar por instancia. Si los agentes corren en otra máquina, poné la URL pública.
+Los agentes que no tienen herramientas nativas de TAIA llegan al tablero por HTTP. La URL sale de `TAIA_URL` (por defecto `http://localhost:13333`), una variable del servidor. Si los agentes corren en otra máquina, poné la URL pública.
 
 ## Dónde viven los secretos
 

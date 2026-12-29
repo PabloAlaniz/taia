@@ -106,6 +106,28 @@ describe('RuntimeProviderForm', () => {
     expect(screen.getByRole('status')).toHaveTextContent('connected')
   })
 
+  it('asks only for the key and model of Claude API and leaves other stored values alone', async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ ok: true }))
+    const onSaved = vi.fn()
+    render(
+      <RuntimeProviderForm
+        onSaved={onSaved}
+        initialSettings={{ 'runtime.providers.anthropic.taia_base_url': 'http://taia.internal' }}
+      />,
+    )
+    selectProvider('anthropic')
+    fireEvent.change(screen.getByLabelText('fields.token *'), { target: { value: 'sk-ant-x' } })
+
+    fireEvent.click(screen.getByText('saveAndActivate'))
+
+    await waitFor(() => expect(onSaved).toHaveBeenCalled())
+    expect(Object.keys(lastBody(0).settings).sort()).toEqual([
+      'runtime.default_provider',
+      'runtime.providers.anthropic.model',
+      'runtime.providers.anthropic.token',
+    ])
+  })
+
   it('shows the hint and does not report success when the test fails', async () => {
     fetchMock
       .mockResolvedValueOnce(jsonResponse({ ok: true }))

@@ -305,10 +305,8 @@
       "cwd": "Diretório de trabalho",
       "cwdHelp": "Opcional. Pasta onde o comando é executado.",
       "promptMode": "Como a tarefa é enviada",
-      "taia_base_url": "URL do TAIA (opcional)",
       "context_sync": "Contexto do agente",
-      "context_syncHelp": "Com push, o TAIA grava SOUL.md, IDENTITY.md, AGENTS.md e USER.md no workspace de cada agente e não sobrescreve arquivos que o agente tenha editado.",
-      "taia_base_urlHelp": "URL que as ferramentas do agente usam para chamar a API do TAIA. Por padrão usa TAIA_URL."
+      "context_syncHelp": "Com push, o TAIA grava SOUL.md, IDENTITY.md, AGENTS.md e USER.md no workspace de cada agente e não sobrescreve arquivos que o agente tenha editado."
     },
     "providers": {
       "none": {
