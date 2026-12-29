@@ -18,6 +18,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - La capa de proyecto del contexto de un agente sale del proyecto de la tarea en curso. Si la tarea no tiene proyecto, se usa la versión fijada o el proyecto del agente, como antes.
 - Sección **Proyectos** con la vista de cada proyecto, sus tareas agrupadas por workspace (`GET /api/projects/[id]/overview`). `GET /api/projects` lista todos los proyectos sin importar `x-workspace-id`.
 - El asistente inicial pide el primer proyecto (opcional) antes del primer workspace.
+- Crear un workspace con un nombre que ya existe responde `409 WORKSPACE_NAME_TAKEN` y el formulario lo explica. El nombre se completa con el del preset, numerado si ya está en uso.
 
 ### Webhooks
 

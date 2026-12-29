@@ -37,7 +37,7 @@ El `status` tiene que ser una columna del workspace de la tarea; si no, la API r
 
 ## Workspaces y columnas
 
-`/api/workspaces` (`GET`, `POST`), `/api/workspaces/[id]` (`GET`, `PUT`, `DELETE`), `/api/workspaces/[id]/columns` (`GET`, `POST`), `/api/workspaces/[id]/columns/[columnId]` (`PUT`, `DELETE`), `/api/workspaces/[id]/columns/reorder` (`POST`) y `/api/workspaces/presets` (`GET`).
+`/api/workspaces` (`GET`, `POST`), `/api/workspaces/[id]` (`GET`, `PUT`, `DELETE`), `/api/workspaces/[id]/columns` (`GET`, `POST`), `/api/workspaces/[id]/columns/[columnId]` (`PUT`, `DELETE`), `/api/workspaces/[id]/columns/reorder` (`POST`) y `/api/workspaces/presets` (`GET`). Crear un workspace con un nombre que ya existe, sin distinguir mayúsculas, responde `409 WORKSPACE_NAME_TAKEN`.
 
 ## Agentes
 

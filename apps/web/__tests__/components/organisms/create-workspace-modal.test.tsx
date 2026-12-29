@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl'
+import type { Workspace } from '@taia/types'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const listPresets = vi.hoisted(() => vi.fn())
@@ -12,8 +13,13 @@ vi.mock('@/lib/api', () => ({
 }))
 
 import { CreateWorkspaceModal } from '@/components/organisms/create-workspace-modal'
+import { useStore } from '@/lib/store'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+  useStore.setState({ workspaces: [] })
+})
 
 describe('CreateWorkspaceModal', () => {
   it('stays usable when the presets cannot be loaded', async () => {
@@ -84,6 +90,27 @@ describe('CreateWorkspaceModal', () => {
       type('Mi equipo')
       pick(/Ventas/)
       expect(nameInput()).toHaveProperty('value', 'Mi equipo')
+    })
+
+    it('numbers the name when another workspace has it', async () => {
+      useStore.setState({ workspaces: [{ id: 'ws-1', name: 'Ventas' } as Workspace] })
+      await renderWithPresets()
+      pick(/Ventas/)
+      expect(nameInput()).toHaveProperty('value', 'Ventas 2')
+    })
+
+    it('says so when the name is taken, until it is edited', async () => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn().mockResolvedValue({ json: async () => ({ code: 'WORKSPACE_NAME_TAKEN' }) }),
+      )
+      await renderWithPresets()
+      pick(/Ventas/)
+      fireEvent.click(createButton())
+
+      expect((await screen.findByRole('alert')).textContent).toBe('workspaceForm.nameTaken')
+      type('Ventas LATAM')
+      expect(screen.queryByRole('alert')).toBeNull()
     })
   })
 })

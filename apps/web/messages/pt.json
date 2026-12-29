@@ -849,6 +849,7 @@
     "addAgent": "Adicionar agente",
     "create": "Criar workspace",
     "creating": "Criando…",
+    "nameTaken": "Já existe um workspace com esse nome. Escolha outro.",
     "createFailed": "Não foi possível criar o workspace. Tente de novo."
   },
   "settingsCommon": {

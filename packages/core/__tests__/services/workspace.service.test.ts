@@ -38,6 +38,7 @@ vi.mock('@taia/core/db/pool', () => ({
 
 beforeEach(() => {
   vi.clearAllMocks()
+  mockGetAllWorkspaces.mockResolvedValue([])
 })
 
 import {
@@ -260,6 +261,27 @@ describe('workspace.service', () => {
         color: '#000',
       })
     })
+
+    it('rejects a name that is already in use', async () => {
+      // The default workspace keeps its slug when it takes the first name.
+      mockGetAllWorkspaces.mockResolvedValue([{ id: 'ws-1', name: 'Ventas', slug: 'default' }])
+
+      await expect(createCustomWorkspace('ventas')).rejects.toMatchObject({
+        statusCode: 409,
+        code: 'WORKSPACE_NAME_TAKEN',
+      })
+      expect(mockCreateWorkspace).not.toHaveBeenCalled()
+    })
+
+    it('numbers the slug when a different name already uses it', async () => {
+      mockGetAllWorkspaces.mockResolvedValue([{ id: 'ws-1', name: 'C', slug: 'c' }])
+
+      await createCustomWorkspace('C++')
+
+      expect(mockCreateWorkspace).toHaveBeenCalledWith(
+        expect.objectContaining({ name: 'C++', slug: 'c-2' }),
+      )
+    })
   })
 
   // ---------------------------------------------------------------
@@ -469,7 +491,10 @@ describe('workspace.service', () => {
     })
 
     it('creates a new workspace when there is more than one already', async () => {
-      mockGetAllWorkspaces.mockResolvedValue([seededDefault, { id: 'ws-2', is_default: false }])
+      mockGetAllWorkspaces.mockResolvedValue([
+        seededDefault,
+        { id: 'ws-2', name: 'Dev', slug: 'dev', is_default: false },
+      ])
 
       const result = await createWorkspaceWithSetup({ name: 'Marketing', columns })
 
