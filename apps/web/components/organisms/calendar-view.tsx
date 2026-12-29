@@ -249,7 +249,7 @@ export function CalendarView({ tasks }: CalendarViewProps) {
                         className={cn(
                           'min-h-12 md:min-h-24 min-w-0 p-1 rounded-[3px] text-left flex flex-col gap-1 cursor-pointer',
                           'bg-rack-deep text-on-rack transition-colors hover:bg-rack-line',
-                          'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white',
+                          'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent',
                           todayCell && 'shadow-[inset_0_0_0_1px_var(--on-rack-muted)]',
                           isSelected && 'bg-rack-line shadow-[inset_0_0_0_2px_var(--rack-heading)]',
                         )}

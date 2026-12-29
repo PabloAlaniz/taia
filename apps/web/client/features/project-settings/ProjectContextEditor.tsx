@@ -228,7 +228,7 @@ export function ProjectContextEditor({ projectId }: { projectId: string }) {
             {glossary.map(([k, v], i) => (
               <li
                 key={`${i}-${k}`}
-                className="flex items-center gap-2 text-mid bg-strip rounded-[2px] p-2"
+                className="flex items-center gap-2 text-mid bg-wash rounded-[2px] p-2"
               >
                 <span className="font-medium">{k}</span>
                 <span className="text-muted">→</span>
@@ -283,7 +283,7 @@ export function ProjectContextEditor({ projectId }: { projectId: string }) {
             {refs.map((r, i) => (
               <li
                 key={`${i}-${r.uri}`}
-                className="flex items-center gap-2 text-mid bg-strip rounded-[2px] p-2"
+                className="flex items-center gap-2 text-mid bg-wash rounded-[2px] p-2"
               >
                 <span className="text-muted text-xxs font-semibold">{t(`kinds.${r.kind}`)}</span>
                 <span className="font-medium truncate max-w-[200px]">{r.uri}</span>

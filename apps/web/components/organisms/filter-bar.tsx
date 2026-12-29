@@ -54,7 +54,7 @@ export function FilterBar({
             className={cn(
               'rounded-full border transition-colors flex items-center gap-1',
               activeFilterId === filter.id
-                ? 'bg-accent text-white border-accent hover:bg-accent'
+                ? 'bg-accent text-background border-accent hover:bg-accent'
                 : 'bg-transparent text-muted border-border hover:text-foreground hover:border-foreground/30 hover:bg-transparent',
             )}
           >
@@ -68,7 +68,7 @@ export function FilterBar({
               e.stopPropagation()
               onDeleteFilter(filter.id)
             }}
-            className="absolute -top-1 -right-1 w-4 h-4 bg-alert text-white rounded-full text-xxs leading-none flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 transition-opacity p-0 border-none"
+            className="absolute -top-1 -right-1 w-4 h-4 bg-alert text-background rounded-full text-xxs leading-none flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 transition-opacity p-0 border-none"
             title={t('deleteFilter')}
           >
             ×

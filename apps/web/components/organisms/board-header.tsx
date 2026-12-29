@@ -110,7 +110,7 @@ export function BoardHeader({
           href="/calendar"
           aria-label={t('calendar')}
           title={t('calendar')}
-          className="p-1.5 rounded text-muted hover:text-foreground hover:bg-strip focus-visible:outline-2 focus-visible:outline-accent"
+          className="p-1.5 rounded text-muted hover:text-foreground hover:bg-wash focus-visible:outline-2 focus-visible:outline-accent"
         >
           <CalendarDays size={16} aria-hidden="true" />
         </Link>

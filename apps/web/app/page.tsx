@@ -430,7 +430,7 @@ function Home() {
                   href="https://pabloalaniz.github.io/taia/guias/cliente-mcp/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded border border-border bg-background px-3 py-1.5 text-sm font-semibold no-underline text-foreground hover:bg-strip"
+                  className="rounded border border-border bg-background px-3 py-1.5 text-sm font-semibold no-underline text-foreground hover:bg-wash"
                 >
                   {te('mcp')}
                 </a>

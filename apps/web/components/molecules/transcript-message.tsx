@@ -21,7 +21,7 @@ export function TranscriptMessage({ entry, truncate = false }: TranscriptMessage
     <div
       className={cn(
         // A strip per message: person tab for the user, agent tab for the model.
-        'relative mb-2 pl-4 pr-3 py-2 rounded-[2px] text-xs bg-strip',
+        'relative mb-2 pl-4 pr-3 py-2 rounded-[2px] text-xs bg-wash',
         'before:absolute before:inset-y-0 before:left-0 before:w-[5px] before:rounded-l-[2px] before:content-[""]',
         isUser ? 'before:bg-person' : 'before:bg-agent',
       )}

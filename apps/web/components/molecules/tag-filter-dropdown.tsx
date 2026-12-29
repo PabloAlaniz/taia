@@ -66,7 +66,7 @@ export function TagFilterDropdown({
       >
         {t('tags')}
         {hasFilter && (
-          <span className="ml-1 bg-accent text-white text-2xs rounded-full w-4 h-4 inline-flex items-center justify-center">
+          <span className="ml-1 bg-accent text-background text-2xs rounded-full w-4 h-4 inline-flex items-center justify-center">
             {selectedTags.length}
           </span>
         )}

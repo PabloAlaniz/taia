@@ -532,7 +532,7 @@ export const TaskSidebar = forwardRef<TaskSidebarHandle, TaskSidebarProps>(funct
                       className="w-6 h-6 p-0 rounded-full border-2 transition-transform hover:scale-110"
                       style={{
                         backgroundColor: color,
-                        borderColor: tagColors[tag] === color ? 'white' : 'transparent',
+                        borderColor: tagColors[tag] === color ? 'var(--foreground)' : 'transparent',
                       }}
                       onClick={() => {
                         void setTagColor(tag, color)

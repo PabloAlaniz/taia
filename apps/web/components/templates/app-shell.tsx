@@ -68,7 +68,7 @@ function MobileNav({ pathname }: { pathname: string }) {
   return (
     <nav
       aria-label={t('mobileNav')}
-      className="md:hidden fixed bottom-0 inset-x-0 h-14 bg-rack border-t border-rack-deep flex items-stretch justify-around z-40"
+      className="md:hidden fixed bottom-0 inset-x-0 h-14 bg-bar border-t border-bar-deep flex items-stretch justify-around z-40"
     >
       {MOBILE.map(({ href, key, Icon }) => {
         const active = href === '/' ? pathname === '/' : pathname.startsWith(href)
@@ -79,7 +79,7 @@ function MobileNav({ pathname }: { pathname: string }) {
             aria-current={active ? 'page' : undefined}
             className={cn(
               'flex flex-col items-center justify-center gap-0.5 min-w-11 px-1 text-xxs font-medium no-underline',
-              active ? 'text-white' : 'text-on-rack-muted',
+              active ? 'text-white' : 'text-on-bar-muted',
             )}
           >
             <Icon size={18} aria-hidden="true" />

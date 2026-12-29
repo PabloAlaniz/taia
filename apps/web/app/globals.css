@@ -27,14 +27,24 @@
   --color-card: var(--card);
   --color-strip: var(--strip);
   --color-strip-done: var(--strip-done);
+  --color-wash: var(--wash);
   --color-border: var(--border);
   --color-field: var(--field);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
 
-  /* Flight-strip world: the graphite rack, participant kinds, and the
-     one colour that means "a person has to act". */
+  /* Flight-strip world: the graphite bar (top bar, mobile nav, onboarding
+     rail), the racks, participant kinds, and the one colour that means
+     "a person has to act". */
+  --color-bar: var(--bar);
+  --color-bar-deep: var(--bar-deep);
+  --color-bar-line: var(--bar-line);
+  --color-bar-heading: var(--bar-heading);
+  --color-on-bar: var(--on-bar);
+  --color-on-bar-muted: var(--on-bar-muted);
+  --color-bar-ok: var(--bar-ok);
+  --color-bar-alert: var(--bar-alert);
   --color-rack: var(--rack);
   --color-rack-deep: var(--rack-deep);
   --color-rack-line: var(--rack-line);
@@ -81,15 +91,17 @@
 
 :root {
   /* light-dark(light, dark) follows `color-scheme`, set below by theme.
-     Light: a cool page under graphite racks; strips are pale blue-grey with
-     ink type. Dark: the same rack, the page drops to near-graphite and the
-     strips stay a step lighter than the bay, like paper in a rack; participant
-     colours stay, inks lighten. */
+     Light: a cool page, racks a step darker than it and near-white strips.
+     Dark: the page drops to near-graphite and the strips stay a step lighter
+     than the bay. The bar is graphite in both; participant colours stay,
+     inks lighten. */
   color-scheme: light;
   --background: light-dark(#e7ebee, #111519);
-  --card: light-dark(#f4f6f8, #1a1f24);
-  --strip: light-dark(#dde3e8, #343d46);
-  --strip-done: light-dark(#cdd3d8, #2a323a);
+  --card: light-dark(#fbfcfd, #1a1f24);
+  --strip: light-dark(#eff2f5, #343d46);
+  --strip-done: light-dark(#e1e6ea, #2a323a);
+  /* Hover, disabled and inset fills on the page or a card. */
+  --wash: light-dark(#dde3e8, #343d46);
   --border: light-dark(#c3cbd2, #46515c);
   /* Form field edges: 3:1 against the surfaces they sit on. */
   --field: light-dark(#7f8a95, #67737f);
@@ -97,12 +109,21 @@
   --muted: light-dark(#4f5a63, #b4bfc8);
   /* Neutral: focus, links, selection. Cyan stays the agents' colour. */
   --accent: light-dark(#2b3138, #c5cdd4);
-  --rack: light-dark(#2b3138, #1d2329);
-  --rack-deep: light-dark(#232930, #161b20);
-  --rack-line: light-dark(#3a424b, #2e363e);
-  --on-rack: #c5cdd4;
-  --rack-heading: #eef1f3;
-  --on-rack-muted: light-dark(#9aa5af, #a3aeb8);
+  --rack: light-dark(#d3dae0, #1d2329);
+  --rack-deep: light-dark(#c8d0d7, #161b20);
+  --rack-line: light-dark(#bcc6ce, #2e363e);
+  --on-rack: light-dark(#2b3138, #c5cdd4);
+  --rack-heading: light-dark(#15191d, #eef1f3);
+  --on-rack-muted: light-dark(#46515a, #a3aeb8);
+  /* Always graphite, so its inks are the light ones in both themes. */
+  --bar: light-dark(#2b3138, #1d2329);
+  --bar-deep: light-dark(#232930, #161b20);
+  --bar-line: light-dark(#3a424b, #2e363e);
+  --on-bar: #c5cdd4;
+  --bar-heading: #eef1f3;
+  --on-bar-muted: light-dark(#9aa5af, #a3aeb8);
+  --bar-ok: #4cc38a;
+  --bar-alert: #ff8a89;
   --agent: #2f9bd0;
   --agent-ink: light-dark(#176087, #6cc0ea);
   --person: #e07b2e;

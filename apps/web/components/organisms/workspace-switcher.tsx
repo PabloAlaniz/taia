@@ -39,19 +39,19 @@ export function WorkspaceSwitcher({ onCreateWorkspace }: WorkspaceSwitcherProps)
   return (
     <div className="relative" ref={ref}>
       {/* Sits on the graphite bar, so it draws its own chrome. */}
-      {/* oxlint-disable-next-line react/forbid-elements -- control on the dark rack, not a page button */}
+      {/* oxlint-disable-next-line react/forbid-elements -- control on the graphite bar, not a page button */}
       <button
         type="button"
         onClick={() => setOpen(!open)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex items-center gap-2 rounded border border-rack-line px-2.5 py-1 text-sm font-medium text-[#e6eaed] hover:border-on-rack-muted focus-visible:outline-2 focus-visible:outline-white"
+        className="flex items-center gap-2 rounded border border-bar-line px-2.5 py-1 text-sm font-medium text-bar-heading hover:border-on-bar-muted focus-visible:outline-2 focus-visible:outline-white"
       >
         <span aria-hidden="true" className="w-2 h-2 rounded-[2px] bg-agent" />
         <span className="max-w-[96px] sm:max-w-[140px] truncate">
           {activeWorkspace?.name || 'Default'}
         </span>
-        <ChevronDown size={14} className="text-on-rack-muted" aria-hidden="true" />
+        <ChevronDown size={14} className="text-on-bar-muted" aria-hidden="true" />
       </button>
 
       <Dropdown open={open} className="w-56 py-1">
@@ -62,8 +62,8 @@ export function WorkspaceSwitcher({ onCreateWorkspace }: WorkspaceSwitcherProps)
             size="sm"
             onClick={() => handleSelect(ws)}
             className={cn(
-              'w-full px-3 py-2 text-left text-sm flex items-center gap-2 hover:bg-strip transition-colors rounded-none justify-start',
-              ws.id === activeWorkspace?.id && 'font-semibold bg-strip',
+              'w-full px-3 py-2 text-left text-sm flex items-center gap-2 hover:bg-wash transition-colors rounded-none justify-start',
+              ws.id === activeWorkspace?.id && 'font-semibold bg-wash',
             )}
           >
             <span className="flex-1 truncate">{ws.name}</span>
@@ -82,7 +82,7 @@ export function WorkspaceSwitcher({ onCreateWorkspace }: WorkspaceSwitcherProps)
               setOpen(false)
               onCreateWorkspace?.()
             }}
-            className="w-full px-3 py-2 text-left text-sm text-accent hover:bg-strip transition-colors flex items-center gap-2 rounded-none justify-start"
+            className="w-full px-3 py-2 text-left text-sm text-accent hover:bg-wash transition-colors flex items-center gap-2 rounded-none justify-start"
           >
             <Plus size={14} aria-hidden="true" />
             <span>{t('newWorkspace')}</span>

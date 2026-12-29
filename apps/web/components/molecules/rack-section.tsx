@@ -12,7 +12,7 @@ export interface RackSectionProps {
 }
 
 /**
- * A graphite rack holding strips: the board's bay, laid flat for lists. The
+ * A rack holding strips: the board's bay, laid flat for lists. The
  * header is the rack's label; rows sit inside with the same rhythm as cards.
  */
 export function RackSection({ title, count, aside, children, className, id }: RackSectionProps) {

@@ -7,7 +7,7 @@ export interface EmptyStateProps {
   description?: React.ReactNode
   action?: React.ReactNode
   className?: string
-  /** On a graphite rack instead of the page. */
+  /** On a rack instead of the page. */
   onRack?: boolean
 }
 

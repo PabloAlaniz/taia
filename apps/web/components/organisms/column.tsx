@@ -28,7 +28,7 @@ interface ColumnProps {
   approvals?: ApprovalControls
 }
 
-/** A column as a graphite bay: strips sit in the rack, waiting ones stick out. */
+/** A column as a rack bay: strips sit in the rack, waiting ones stick out. */
 export const Column = memo(function Column({
   column,
   droppableId,
@@ -79,7 +79,7 @@ export const Column = memo(function Column({
         <span
           className={cn(
             'text-sm font-medium tabular-nums',
-            isExceeded ? 'text-alert' : isWarning ? 'text-person' : 'text-on-rack-muted',
+            isExceeded ? 'text-alert' : isWarning ? 'text-person-ink' : 'text-on-rack-muted',
           )}
         >
           {count}
@@ -89,13 +89,13 @@ export const Column = memo(function Column({
           {formatUsd(locale, total)}
         </span>
         {onEditWipLimit && (
-          // oxlint-disable-next-line react/forbid-elements -- icon control on the dark rack, styled for it
+          // oxlint-disable-next-line react/forbid-elements -- icon control on the rack, styled for it
           <button
             type="button"
             onClick={() => onEditWipLimit(column.slug)}
             aria-label={t('editWipLimit', { name: column.label })}
             title={t('editWipLimit', { name: column.label })}
-            className="self-center p-1 max-md:p-2.5 max-md:-m-1.5 rounded text-on-rack-muted hover:text-white hover:bg-rack-line focus-visible:outline-2 focus-visible:outline-white"
+            className="self-center p-1 max-md:p-2.5 max-md:-m-1.5 rounded text-on-rack-muted hover:text-rack-heading hover:bg-rack-line focus-visible:outline-2 focus-visible:outline-accent"
           >
             <SlidersHorizontal size={13} aria-hidden="true" />
           </button>
