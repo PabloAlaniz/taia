@@ -47,6 +47,8 @@ function CreateWorkspaceForm({ onClose, fullScreen }: Omit<CreateWorkspaceModalP
   const [generateError, setGenerateError] = useState<string | null>(null)
   const [createError, setCreateError] = useState<string | null>(null)
   const [name, setName] = useState('')
+  // Last name filled in by the form: replaceable until the user edits it.
+  const [suggestedName, setSuggestedName] = useState('')
   const [description, setDescription] = useState('')
   const [presets, setPresets] = useState<WorkspacePreset[]>([])
   const [existingAgents, setExistingAgents] = useState<Agent[]>([])
@@ -91,6 +93,17 @@ function CreateWorkspaceForm({ onClose, fullScreen }: Omit<CreateWorkspaceModalP
   const allNewAgents = [...aiAgents, ...newAgents]
   const canCreate = name.trim() && hasColumns
 
+  function suggestName(suggestion: string) {
+    if (name.trim() && name !== suggestedName) return
+    setName(suggestion)
+    setSuggestedName(suggestion)
+  }
+
+  function selectPreset(preset: WorkspacePreset) {
+    setSelectedPresetId(preset.id)
+    suggestName(preset.name)
+  }
+
   async function handleGenerate(need: string) {
     const input = need || aiPrompt
     if (!input || input.length < 3) return
@@ -121,9 +134,7 @@ function CreateWorkspaceForm({ onClose, fullScreen }: Omit<CreateWorkspaceModalP
             type: a.type || 'cron',
           })),
         )
-        if (!name.trim() && setup.workspace.name) {
-          setName(setup.workspace.name)
-        }
+        if (setup.workspace.name) suggestName(setup.workspace.name)
       } else {
         setGenerateError(t('generateFailed'))
       }
@@ -316,7 +327,7 @@ function CreateWorkspaceForm({ onClose, fullScreen }: Omit<CreateWorkspaceModalP
                   key={preset.id}
                   variant="ghost"
                   size="md"
-                  onClick={() => setSelectedPresetId(preset.id)}
+                  onClick={() => selectPreset(preset)}
                   className={`p-3 border rounded-lg text-left text-sm transition-colors h-auto flex-col items-start ${
                     selectedPresetId === preset.id
                       ? 'border-accent bg-accent/10'

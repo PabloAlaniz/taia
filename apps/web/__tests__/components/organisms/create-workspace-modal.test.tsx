@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, render } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -36,5 +36,54 @@ describe('CreateWorkspaceModal', () => {
     } finally {
       process.off('unhandledRejection', unhandled)
     }
+  })
+
+  describe('name suggested by the preset', () => {
+    const preset = (id: string, name: string) => ({ id, name, icon: '📌', columns: [] })
+
+    async function renderWithPresets() {
+      listPresets.mockResolvedValue({
+        presets: [preset('sales', 'Ventas'), preset('marketing', 'Marketing')],
+      })
+      render(
+        <NextIntlClientProvider locale="es" onError={() => {}}>
+          <CreateWorkspaceModal open onClose={() => {}} />
+        </NextIntlClientProvider>,
+      )
+      await screen.findByRole('button', { name: /Ventas/ })
+    }
+
+    const nameInput = () => screen.getByLabelText('workspaceForm.name')
+    const pick = (name: RegExp) => fireEvent.click(screen.getByRole('button', { name }))
+    const type = (value: string) => fireEvent.change(nameInput(), { target: { value } })
+    const createButton = () => screen.getByRole('button', { name: 'workspaceForm.create' })
+
+    it('fills the name, so the workspace can be created right away', async () => {
+      await renderWithPresets()
+      expect(createButton()).toHaveProperty('disabled', true)
+
+      pick(/Ventas/)
+
+      expect(nameInput()).toHaveProperty('value', 'Ventas')
+      expect(createButton()).toHaveProperty('disabled', false)
+    })
+
+    it('follows the selected preset until the name is edited', async () => {
+      await renderWithPresets()
+      pick(/Ventas/)
+      pick(/Marketing/)
+      expect(nameInput()).toHaveProperty('value', 'Marketing')
+
+      type('Mi equipo')
+      pick(/Ventas/)
+      expect(nameInput()).toHaveProperty('value', 'Mi equipo')
+    })
+
+    it('keeps a name typed before choosing the preset', async () => {
+      await renderWithPresets()
+      type('Mi equipo')
+      pick(/Ventas/)
+      expect(nameInput()).toHaveProperty('value', 'Mi equipo')
+    })
   })
 })
