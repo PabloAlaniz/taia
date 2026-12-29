@@ -28,8 +28,8 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.11.0",
-    "@openclaw/gateway-client": "2026.12.20",
-    "@openclaw/gateway-protocol": "2026.12.20",
+    "@openclaw/gateway-client": "2026.12.21",
+    "@openclaw/gateway-protocol": "2026.12.21",
     "@taia/types": "workspace:*",
     "ws": "^8.23.0"
   },

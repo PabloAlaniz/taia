@@ -16,8 +16,8 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.11.0",
     "@hello-pangea/dnd": "^18.0.1",
-    "@openclaw/gateway-client": "2026.12.20",
-    "@openclaw/gateway-protocol": "2026.12.20",
+    "@openclaw/gateway-client": "2026.12.21",
+    "@openclaw/gateway-protocol": "2026.12.21",
     "@taia/core": "workspace:*",
     "@taia/domain": "workspace:*",
     "@taia/runtime": "workspace:*",

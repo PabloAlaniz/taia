@@ -286,11 +286,11 @@ importers:
         specifier: ^18.0.1
         version: 18.0.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@openclaw/gateway-client':
-        specifier: 2026.12.20
-        version: 2026.12.20
+        specifier: 2026.12.21
+        version: 2026.12.21
       '@openclaw/gateway-protocol':
-        specifier: 2026.12.20
-        version: 2026.12.20
+        specifier: 2026.12.21
+        version: 2026.12.21
       '@taia/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -308,7 +308,7 @@ importers:
         version: 2.1.1
       diff2html:
         specifier: ^3.4.56
-        version: 3.8.24
+        version: 3.8.30
       lucide-react:
         specifier: ^1.75.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
@@ -451,11 +451,11 @@ importers:
         specifier: ^1.11.0
         version: 1.25.0(zod@4.6.7)
       '@openclaw/gateway-client':
-        specifier: 2026.12.20
-        version: 2026.12.20
+        specifier: 2026.12.21
+        version: 2026.12.21
       '@openclaw/gateway-protocol':
-        specifier: 2026.12.20
-        version: 2026.12.20
+        specifier: 2026.12.21
+        version: 2026.12.21
       '@taia/types':
         specifier: workspace:*
         version: link:../types
@@ -1425,12 +1425,12 @@ packages:
     resolution: {integrity: sha512-X5XaVWZIBCT7HHZGm5I7ZQXDwLG+bGXuSrMQAW+7Zvl87h1kmc1ZB1VSRJcpUfoUrGQp4Fkoxm5kZ+Ms+aW+eA==}
     engines: {node: '>= 20.19.0'}
 
-  '@openclaw/gateway-client@2026.12.20':
-    resolution: {integrity: sha512-J/8I2/dzEvGX+my+60+YWDRrdiP2HeAcwClxGIHkRDNQUp9PdboAg2rQSISdcs9goEeCsgv6wHfYB1uQY3kegQ==}
+  '@openclaw/gateway-client@2026.12.21':
+    resolution: {integrity: sha512-faTc5QEG1RgcBHFSVIN7awOjRiaY8DeJYPhTvX+3mgUZls5rHbjz5bDq7Gp+eY2rHv0EnP5C2zzTR8Dw4AIriw==}
     engines: {node: '>=22.19.0'}
 
-  '@openclaw/gateway-protocol@2026.12.20':
-    resolution: {integrity: sha512-LvvV3hknhLFSOgt1amQ8cEtopAaIHAYpuhlnjY4Hh9wWJ3CiC2piiD/OB8yTd/uXFFdSVSEQ9R9qegY8Ax1SUQ==}
+  '@openclaw/gateway-protocol@2026.12.21':
+    resolution: {integrity: sha512-4IBlVgYlYctW9Q1yqSQo8RDA6qnRzqOH2mpAm1stXc5poDd9gDZLvLH3CvvAKnv3dQ15AwfzVs/JvEZZYTqsAw==}
     engines: {node: '>=22.19.0'}
 
   '@opentelemetry/api@1.10.0':
@@ -2712,8 +2712,8 @@ packages:
   devlop@1.1.0:
     resolution: {integrity: sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==}
 
-  diff2html@3.8.24:
-    resolution: {integrity: sha512-A4T7ncU2YqSY7jZAK74E5sU7H+naHutK6oFQ2+lVOljI2kOYGW9c1omSWIeX7RGSZZS+wVLVd2Ut6iBFdbk3Uw==}
+  diff2html@3.8.30:
+    resolution: {integrity: sha512-7RE2Ci3HvMScGvXgg1UUsMWSctzO2YJGPJlaQxzuzh0Mi4B++NiGRfZqmYTAjIi2lv+M9i/IiNrdbkNZSh2wZw==}
     engines: {node: '>=12'}
 
   diff@9.0.0:
@@ -5500,17 +5500,17 @@ snapshots:
 
   '@noble/hashes@2.4.0': {}
 
-  '@openclaw/gateway-client@2026.12.20':
+  '@openclaw/gateway-client@2026.12.21':
     dependencies:
       '@noble/hashes': 2.4.0
-      '@openclaw/gateway-protocol': 2026.12.20
+      '@openclaw/gateway-protocol': 2026.12.21
       ipaddr.js: 2.5.0
       ws: 8.23.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@openclaw/gateway-protocol@2026.12.20':
+  '@openclaw/gateway-protocol@2026.12.21':
     dependencies:
       typebox: 1.4.5
 
@@ -6564,7 +6564,7 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  diff2html@3.8.24:
+  diff2html@3.8.30:
     dependencies:
       '@profoundlogic/hogan': 3.0.4
       diff: 9.0.0
