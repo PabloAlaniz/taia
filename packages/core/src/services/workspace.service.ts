@@ -16,6 +16,8 @@ import {
   createAgent,
 } from '../db/index'
 import { pool } from '../db/pool'
+import { AppError } from '../errors'
+import { isWorkspaceNameTaken } from '@taia/domain/domain/workspace/workspace-name'
 import type { RuntimeProvisioningReport } from './agent-runtime-settings.service'
 import type {
   Workspace,
@@ -49,6 +51,36 @@ export async function getOrCreateDefault(): Promise<Workspace> {
   return createWorkspace({ name: 'Default', slug: 'default' })
 }
 
+interface NewWorkspace {
+  name: string
+  description?: string
+  icon?: string
+  color?: string
+}
+
+/**
+ * Creates a workspace whose name nobody else has. The slug is internal and
+ * can clash between different names ("C" and "C++", or a renamed workspace
+ * that keeps its old slug), so it gets a number instead of failing.
+ */
+async function createNamedWorkspace(data: NewWorkspace): Promise<Workspace> {
+  const existing = await getAllWorkspaces()
+  const names = existing.map((w) => w.name)
+  if (isWorkspaceNameTaken(data.name, names)) {
+    throw new AppError(
+      `A workspace named '${data.name}' already exists`,
+      409,
+      'WORKSPACE_NAME_TAKEN',
+    )
+  }
+
+  const slugs = new Set(existing.map((w) => w.slug))
+  const base = slugify(data.name) || 'workspace'
+  let slug = base
+  for (let n = 2; slugs.has(slug); n++) slug = `${base}-${n}`
+  return createWorkspace({ ...data, slug })
+}
+
 /**
  * The seeded default workspace while nobody has set it up: the only
  * workspace, with no columns and no tasks.
@@ -70,13 +102,7 @@ async function unusedDefaultWorkspace(): Promise<Workspace | undefined> {
  * the MCP tools and the CLI fall back to the default workspace, and so does a
  * browser that hasn't picked one, so that is where the first board has to be.
  */
-async function createFirstOrNewWorkspace(data: {
-  name: string
-  slug: string
-  description?: string
-  icon?: string
-  color?: string
-}): Promise<Workspace> {
+async function createFirstOrNewWorkspace(data: NewWorkspace): Promise<Workspace> {
   const unused = await unusedDefaultWorkspace()
   const claimed = unused
     ? await updateWorkspace(unused.id, {
@@ -86,7 +112,7 @@ async function createFirstOrNewWorkspace(data: {
         ...(data.color ? { color: data.color } : {}),
       })
     : null
-  return claimed ?? createWorkspace(data)
+  return claimed ?? createNamedWorkspace(data)
 }
 
 export async function createWorkspaceFromPreset(
@@ -104,10 +130,8 @@ export async function createWorkspaceFromPreset(
   const columns: WorkspacePresetColumn[] =
     typeof preset.columns === 'string' ? JSON.parse(preset.columns) : preset.columns
 
-  const slug = slugify(name)
   const workspace = await createFirstOrNewWorkspace({
     name,
-    slug,
     description: options?.description,
     icon: options?.icon || preset.icon,
     color: options?.color,
@@ -137,10 +161,8 @@ export async function createCustomWorkspace(
   name: string,
   options?: { description?: string; icon?: string; color?: string },
 ): Promise<Workspace> {
-  const slug = slugify(name)
-  return createWorkspace({
+  return createNamedWorkspace({
     name,
-    slug,
     description: options?.description,
     icon: options?.icon,
     color: options?.color,
@@ -225,14 +247,12 @@ export interface WorkspaceSetupResult {
 export async function createWorkspaceWithSetup(
   input: CreateWorkspaceWithSetupInput,
 ): Promise<WorkspaceSetupResult> {
-  const slug = slugify(input.name)
-
   // 1. Create workspace (or set up the empty default one)
   const willHaveColumns = !!input.preset_id || (input.columns?.length ?? 0) > 0
-  const data = { name: input.name, slug, description: input.description, icon: input.icon }
+  const data = { name: input.name, description: input.description, icon: input.icon }
   const workspace = willHaveColumns
     ? await createFirstOrNewWorkspace(data)
-    : await createWorkspace(data)
+    : await createNamedWorkspace(data)
 
   // 2. Create columns (from preset OR custom)
   let columnsCreated = 0

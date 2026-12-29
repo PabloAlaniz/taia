@@ -7,6 +7,7 @@ import { Button, Input, ParticipantMark } from '../atoms'
 import { Modal, ModalHeader, ModalBody, ModalFooter } from '../molecules/modal'
 import { useStore } from '@/lib/store'
 import { api } from '@/lib/api'
+import { freeWorkspaceName } from '@taia/domain/domain/workspace/workspace-name'
 import type { WorkspacePreset, Agent } from '@taia/types'
 
 interface ColumnInput {
@@ -73,6 +74,7 @@ function CreateWorkspaceForm({ onClose, fullScreen }: Omit<CreateWorkspaceModalP
 
   const setActiveWorkspace = useStore((s) => s.setActiveWorkspace)
   const refresh = useStore((s) => s.refresh)
+  const workspaces = useStore((s) => s.workspaces)
 
   useEffect(() => {
     api.workspaces.presets
@@ -95,8 +97,12 @@ function CreateWorkspaceForm({ onClose, fullScreen }: Omit<CreateWorkspaceModalP
 
   function suggestName(suggestion: string) {
     if (name.trim() && name !== suggestedName) return
-    setName(suggestion)
-    setSuggestedName(suggestion)
+    const free = freeWorkspaceName(
+      suggestion,
+      workspaces.map((w) => w.name),
+    )
+    setName(free)
+    setSuggestedName(free)
   }
 
   function selectPreset(preset: WorkspacePreset) {
@@ -250,7 +256,7 @@ function CreateWorkspaceForm({ onClose, fullScreen }: Omit<CreateWorkspaceModalP
         void refresh()
         onClose()
       } else {
-        setCreateError(t('createFailed'))
+        setCreateError(t(data.code === 'WORKSPACE_NAME_TAKEN' ? 'nameTaken' : 'createFailed'))
       }
     } catch (error) {
       console.error('Failed to create workspace:', error)
@@ -277,7 +283,10 @@ function CreateWorkspaceForm({ onClose, fullScreen }: Omit<CreateWorkspaceModalP
             <Input
               id="workspace-name"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                setName(e.target.value)
+                setCreateError(null)
+              }}
               placeholder={t('namePlaceholder')}
               autoFocus
             />
