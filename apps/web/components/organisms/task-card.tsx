@@ -195,7 +195,7 @@ export const TaskCard = memo(function TaskCard({
             b: (chunk) => <b className="font-semibold">{chunk}</b>,
           })}
           {approvalSubject(waiting.approval.tool_input) && (
-            <code className="block mt-1 font-mono text-xs bg-strip px-1.5 py-1 rounded-[2px] whitespace-pre-wrap break-all max-h-32 overflow-y-auto">
+            <code className="block mt-1 font-mono text-xs bg-wash px-1.5 py-1 rounded-[2px] whitespace-pre-wrap break-all max-h-32 overflow-y-auto">
               {approvalSubject(waiting.approval.tool_input)}
             </code>
           )}

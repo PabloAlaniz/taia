@@ -50,7 +50,7 @@ export function SessionList() {
   })
 
   const selectClass =
-    'text-mid bg-rack-deep border border-rack-line rounded px-2 py-1 text-on-rack w-auto focus:outline-hidden focus:border-on-rack-muted'
+    'text-mid bg-rack-deep border border-field rounded px-2 py-1 text-on-rack w-auto focus:outline-hidden focus:border-on-rack-muted'
 
   return (
     <RackSection
@@ -197,7 +197,7 @@ function SortHeader({
       aria-pressed={active}
       className={cn(
         'flex items-center justify-end gap-1 uppercase tracking-[0.06em] font-semibold',
-        active ? 'text-white' : 'hover:text-white',
+        active ? 'text-rack-heading' : 'hover:text-rack-heading',
       )}
     >
       {children}

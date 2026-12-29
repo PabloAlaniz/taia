@@ -22,7 +22,7 @@ export function ApprovalPayloadView({ input }: { input: Record<string, unknown> 
           <pre
             // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be keyboard reachable
             tabIndex={0}
-            className="font-mono text-xs bg-strip px-2 py-1.5 rounded-[2px] whitespace-pre-wrap break-all max-h-72 overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+            className="font-mono text-xs bg-wash px-2 py-1.5 rounded-[2px] whitespace-pre-wrap break-all max-h-72 overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
           >
             {payload.text}
           </pre>
@@ -40,7 +40,7 @@ export function ApprovalPayloadView({ input }: { input: Record<string, unknown> 
               <p className="text-xxs font-semibold uppercase tracking-[0.08em] text-alert mb-0.5">
                 {t('before')}
               </p>
-              <pre className="font-mono text-xs bg-strip px-2 py-1.5 rounded-[2px] whitespace-pre-wrap break-all max-h-48 overflow-auto border-l-2 border-alert">
+              <pre className="font-mono text-xs bg-wash px-2 py-1.5 rounded-[2px] whitespace-pre-wrap break-all max-h-48 overflow-auto border-l-2 border-alert">
                 {edit.before || '—'}
               </pre>
             </div>
@@ -48,7 +48,7 @@ export function ApprovalPayloadView({ input }: { input: Record<string, unknown> 
               <p className="text-xxs font-semibold uppercase tracking-[0.08em] text-ok mb-0.5">
                 {t('after')}
               </p>
-              <pre className="font-mono text-xs bg-strip px-2 py-1.5 rounded-[2px] whitespace-pre-wrap break-all max-h-48 overflow-auto border-l-2 border-ok">
+              <pre className="font-mono text-xs bg-wash px-2 py-1.5 rounded-[2px] whitespace-pre-wrap break-all max-h-48 overflow-auto border-l-2 border-ok">
                 {edit.after || '—'}
               </pre>
             </div>
@@ -59,7 +59,7 @@ export function ApprovalPayloadView({ input }: { input: Record<string, unknown> 
           <summary className="cursor-pointer text-muted hover:text-foreground">
             {t('allParams')}
           </summary>
-          <pre className="mt-1 font-mono bg-strip px-2 py-1.5 rounded-[2px] whitespace-pre-wrap break-all max-h-48 overflow-auto">
+          <pre className="mt-1 font-mono bg-wash px-2 py-1.5 rounded-[2px] whitespace-pre-wrap break-all max-h-48 overflow-auto">
             {JSON.stringify(extras, null, 2)}
           </pre>
         </details>

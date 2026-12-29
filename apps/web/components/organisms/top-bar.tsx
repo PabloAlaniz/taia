@@ -67,7 +67,7 @@ export function TopBar({ onCreateWorkspace }: { onCreateWorkspace?: () => void }
   }, [fetchTasks])
 
   return (
-    <header className="h-[52px] shrink-0 bg-rack border-b border-rack-deep text-on-rack flex items-center gap-2 sm:gap-3 md:gap-5 px-3 md:px-6 min-w-0">
+    <header className="h-[52px] shrink-0 bg-bar border-b border-bar-deep text-on-bar flex items-center gap-2 sm:gap-3 md:gap-5 px-3 md:px-6 min-w-0">
       <Link
         href="/"
         aria-label="TAIA"
@@ -91,7 +91,7 @@ export function TopBar({ onCreateWorkspace }: { onCreateWorkspace?: () => void }
                 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white',
                 active
                   ? 'text-white border-white'
-                  : 'text-on-rack-muted border-transparent hover:text-white',
+                  : 'text-on-bar-muted border-transparent hover:text-white',
               )}
             >
               {tn(item.key)}
@@ -116,9 +116,9 @@ export function TopBar({ onCreateWorkspace }: { onCreateWorkspace?: () => void }
       )}
 
       {costToday !== null && (
-        <span className="hidden lg:inline text-mid text-on-rack-muted">
+        <span className="hidden lg:inline text-mid text-on-bar-muted">
           {t('last24h')}{' '}
-          <b className="font-semibold text-on-rack tabular-nums">{formatUsd(locale, costToday)}</b>
+          <b className="font-semibold text-on-bar tabular-nums">{formatUsd(locale, costToday)}</b>
         </span>
       )}
 
@@ -131,8 +131,8 @@ export function TopBar({ onCreateWorkspace }: { onCreateWorkspace?: () => void }
         title={tn('settings')}
         aria-current={pathname.startsWith('/settings') ? 'page' : undefined}
         className={cn(
-          'hidden md:block p-1.5 rounded hover:bg-rack-line hover:text-white focus-visible:outline-2 focus-visible:outline-white',
-          pathname.startsWith('/settings') ? 'text-white bg-rack-line' : 'text-on-rack-muted',
+          'hidden md:block p-1.5 rounded hover:bg-bar-line hover:text-white focus-visible:outline-2 focus-visible:outline-white',
+          pathname.startsWith('/settings') ? 'text-white bg-bar-line' : 'text-on-bar-muted',
         )}
       >
         <Settings size={17} aria-hidden="true" />
@@ -150,7 +150,7 @@ function RuntimeChip({ status }: { status: RuntimeStatus }) {
   let dot: string
   if (!status.configured) {
     label = t('standalone')
-    dot = 'bg-on-rack-muted'
+    dot = 'bg-on-bar-muted'
   } else {
     const raw = status.provider ?? status.instances[0]?.provider
     const provider = raw ? (PROVIDER_NAMES[raw] ?? raw) : t('runtime')
@@ -158,12 +158,12 @@ function RuntimeChip({ status }: { status: RuntimeStatus }) {
     label = `${provider}${extra}`
     dot =
       status.state === 'connected'
-        ? 'bg-ok'
+        ? 'bg-bar-ok'
         : status.state === 'connecting' || status.state === 'degraded'
           ? 'bg-person'
           : status.state === 'unknown'
-            ? 'bg-on-rack-muted'
-            : 'bg-alert'
+            ? 'bg-on-bar-muted'
+            : 'bg-bar-alert'
   }
   const stateText = status.configured ? t(`state.${status.state}`) : t('standaloneHint')
 
@@ -171,7 +171,7 @@ function RuntimeChip({ status }: { status: RuntimeStatus }) {
     <Link
       href="/settings/runtime"
       title={stateText}
-      className="hidden sm:flex items-center gap-2 rounded border border-rack-line px-2.5 py-1 text-mid font-medium text-on-rack no-underline hover:border-on-rack-muted focus-visible:outline-2 focus-visible:outline-white"
+      className="hidden sm:flex items-center gap-2 rounded border border-bar-line px-2.5 py-1 text-mid font-medium text-on-bar no-underline hover:border-on-bar-muted focus-visible:outline-2 focus-visible:outline-white"
     >
       <span aria-hidden="true" className={cn('w-[7px] h-[7px] rounded-full', dot)} />
       <span className="max-w-36 truncate">{label}</span>
@@ -187,13 +187,13 @@ function ThemeSwitch() {
   const isClient = useIsClient()
   if (!isClient) return <span className="w-8" aria-hidden="true" />
   return (
-    // oxlint-disable-next-line react/forbid-elements -- icon control on the dark rack, styled for it
+    // oxlint-disable-next-line react/forbid-elements -- icon control on the graphite bar, styled for it
     <button
       type="button"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label={isDark ? t('toLight') : t('toDark')}
       title={isDark ? t('toLight') : t('toDark')}
-      className="p-1.5 rounded text-on-rack-muted hover:text-white hover:bg-rack-line focus-visible:outline-2 focus-visible:outline-white"
+      className="p-1.5 rounded text-on-bar-muted hover:text-white hover:bg-bar-line focus-visible:outline-2 focus-visible:outline-white"
     >
       {isDark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
     </button>

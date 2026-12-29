@@ -230,7 +230,7 @@ export function WorktreePanel({ taskId }: { taskId: string }) {
               </div>
             )}
             {diffError && blindOpen && (
-              <div className="rounded-[2px] bg-strip p-3 space-y-2">
+              <div className="rounded-[2px] bg-wash p-3 space-y-2">
                 <label
                   htmlFor="blind-merge-confirm"
                   className="block text-sm !normal-case !tracking-normal !font-normal"

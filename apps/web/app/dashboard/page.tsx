@@ -441,7 +441,7 @@ export default function DashboardPage() {
                     href={`/api/usage-analytics?${getUsageAnalyticsParams(period, activeWorkspaceId, 'csv')}`}
                     download="usage-analytics.csv"
                     aria-label={tu('exportCsvLabel')}
-                    className="rounded border border-rack-line px-2.5 py-1 text-xs font-semibold text-on-rack no-underline hover:text-white hover:border-on-rack-muted focus-visible:outline-2 focus-visible:outline-white"
+                    className="rounded border border-rack-line px-2.5 py-1 text-xs font-semibold text-on-rack no-underline hover:text-rack-heading hover:border-on-rack-muted focus-visible:outline-2 focus-visible:outline-accent"
                   >
                     {tu('exportCsv')}
                   </a>

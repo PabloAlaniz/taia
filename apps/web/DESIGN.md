@@ -4,12 +4,14 @@ description: A multi-agent task board laid out as flight-strip bays, where agent
 colors:
   background: "#e7ebee"
   background-dark: "#111519"
-  card: "#f4f6f8"
+  card: "#fbfcfd"
   card-dark: "#1a1f24"
-  strip: "#dde3e8"
+  strip: "#eff2f5"
   strip-dark: "#343d46"
-  strip-done: "#cdd3d8"
+  strip-done: "#e1e6ea"
   strip-done-dark: "#2a323a"
+  wash: "#dde3e8"
+  wash-dark: "#343d46"
   border: "#c3cbd2"
   border-dark: "#46515c"
   foreground: "#15191d"
@@ -18,16 +20,30 @@ colors:
   muted-dark: "#b4bfc8"
   accent: "#2b3138"
   accent-dark: "#c5cdd4"
-  rack: "#2b3138"
+  rack: "#d3dae0"
   rack-dark: "#1d2329"
-  rack-deep: "#232930"
+  rack-deep: "#c8d0d7"
   rack-deep-dark: "#161b20"
-  rack-line: "#3a424b"
+  rack-line: "#bcc6ce"
   rack-line-dark: "#2e363e"
-  on-rack: "#c5cdd4"
-  on-rack-muted: "#9aa5af"
+  on-rack: "#2b3138"
+  on-rack-dark: "#c5cdd4"
+  on-rack-muted: "#46515a"
   on-rack-muted-dark: "#a3aeb8"
-  rack-heading: "#eef1f3"
+  rack-heading: "#15191d"
+  rack-heading-dark: "#eef1f3"
+  bar: "#2b3138"
+  bar-dark: "#1d2329"
+  bar-deep: "#232930"
+  bar-deep-dark: "#161b20"
+  bar-line: "#3a424b"
+  bar-line-dark: "#2e363e"
+  on-bar: "#c5cdd4"
+  on-bar-muted: "#9aa5af"
+  on-bar-muted-dark: "#a3aeb8"
+  bar-heading: "#eef1f3"
+  bar-ok: "#4cc38a"
+  bar-alert: "#ff8a89"
   agent: "#2f9bd0"
   agent-ink: "#176087"
   agent-ink-dark: "#6cc0ea"
@@ -112,7 +128,7 @@ components:
     rounded: "{rounded.sm}"
     padding: "4px 10px"
   button-secondary-hover:
-    backgroundColor: "{colors.strip}"
+    backgroundColor: "{colors.wash}"
   button-danger:
     backgroundColor: "{colors.card}"
     textColor: "{colors.alert}"
@@ -136,8 +152,8 @@ components:
     textColor: "{colors.on-rack}"
     rounded: "{rounded.md}"
   top-bar:
-    backgroundColor: "{colors.rack}"
-    textColor: "{colors.on-rack}"
+    backgroundColor: "{colors.bar}"
+    textColor: "{colors.on-bar}"
     height: "52px"
   waiting-counter:
     backgroundColor: "{colors.person}"
@@ -177,14 +193,14 @@ components:
 
 **Creative North Star: "Bahía de fajas" (the flight-strip bay)**
 
-TAIA reads like an air-traffic control position. Every task is a flight strip: a slim, pale row with a coloured edge tab that says who holds it. Strips sit in graphite racks (the board's columns, the roster, the sessions and projects lists), and handing work to an agent or to a person is passing the strip. The rack is the shell; the strips are the work. Nothing else on the screen competes with them.
+TAIA reads like an air-traffic control position. Every task is a flight strip: a slim, pale row with a coloured edge tab that says who holds it. Strips sit in racks (the board's columns, the roster, the sessions and projects lists), and handing work to an agent or to a person is passing the strip. The rack is the shell; the strips are the work. Nothing else on the screen competes with them.
 
 The density is operational: two or three lines per strip, tabular figures everywhere, cost always visible but quiet. Colour is reserved for meaning. Cyan and orange mark the two participant kinds at equal weight, orange alone also carries the single signal that a person has to act, red is spent only on real failures, and everything else is ink on grey. The world explicitly refuses the category default of soft rounded cards with avatar chips on a zinc ground.
 
-Light is the default theme: a cool page under graphite racks. Dark keeps the same racks and drops the page to near-graphite, with strips a step lighter than the bay, like paper in a rack.
+Light is the default theme: a cool page, racks one step darker than it and near-white strips. Dark drops the page to near-graphite and keeps the strips a step lighter than the bay, like paper in a rack. The bar (top bar, mobile nav, onboarding rail) is graphite in both themes; it is the only dark surface in light.
 
 **Key Characteristics:**
-- Graphite rack shell (top bar, bays, onboarding rail) over a cool grey page.
+- Graphite bar (top bar, mobile nav, onboarding rail) over a cool grey page; bays and rack sections follow the theme.
 - Flight strips with a 5px participant edge tab; small radii (1-6px), hairline rack lines.
 - Agent cyan and person orange at equal weight; orange as the one "waiting on you" signal.
 - Strips that wait on a person are pulled 16px forward out of the rack line.
@@ -211,13 +227,16 @@ A graphite-and-paper neutral system with two equal participant hues and one fail
 ### Neutral
 - **Cool Page** (`background` / `background-dark`): the page under the racks.
 - **Card Paper** (`card` / `card-dark`): raised surfaces off the rack (cards, modals, menus) and the ground of a pulled-out strip.
-- **Strip Paper** (`strip` / `strip-dark`): a resting strip; also the hover fill for secondary and ghost buttons.
+- **Strip Paper** (`strip` / `strip-dark`): a resting strip.
+- **Wash** (`wash` / `wash-dark`): hover, disabled and inset fills on the page or a card (buttons, menus, code blocks). Never a strip.
 - **Filed Strip** (`strip-done` / `strip-done-dark`): finished, offline or disabled strips.
 - **Ink** (`foreground` / `foreground-dark`): body type and the fill of primary buttons.
 - **Slate Muted** (`muted` / `muted-dark`): secondary text, ids, empty-state copy.
 - **Hairline** (`border` / `border-dark`): borders on the page side.
-- **Graphite Rack** (`rack`, `rack-deep`, `rack-line` and their `-dark` pairs): top bar, bays, rack sections, onboarding rail; `rack-deep` is the drop-target and unreached-step fill, `rack-line` the rack's hairline and hover fill.
-- **On Rack** (`on-rack`, `on-rack-muted`): type on graphite. Rack headings use `rack-heading`; white is reserved for the wordmark, active nav and focus outlines on the rack.
+- **Rack** (`rack`, `rack-deep`, `rack-line` and their `-dark` pairs): bays and rack sections; `rack-deep` is the drop-target and calendar-day fill, `rack-line` the hairline and hover fill.
+- **On Rack** (`on-rack`, `on-rack-muted`, `rack-heading`, with `-dark` pairs): type on a rack, ink in light and pale in dark. Never white. State text on a rack uses `alert` and `person-ink`.
+- **Graphite Bar** (`bar`, `bar-deep`, `bar-line`): top bar, mobile nav and onboarding rail, dark in both themes.
+- **On Bar** (`on-bar`, `on-bar-muted`, `bar-heading`, `bar-ok`, `bar-alert`): type and state marks on the bar. White is reserved for the wordmark, active nav and focus outlines on the bar.
 
 ### Named Rules
 **The Equal Weight Rule.** Agent and person are peers: same tab width (5px), same mark size (4x12px), same text weight. Neither kind is ever drawn as secondary to the other.
@@ -262,7 +281,7 @@ Responsive: nav tabs, theme switch and settings collapse below md; the runtime c
 
 ## Elevation & Depth
 
-Depth is physical, not atmospheric: racks are darker than the page, strips are lighter than the rack, and a strip only lifts when it is pulled out or picked up.
+Depth is physical, not atmospheric: racks are darker than the page in light and lighter than it in dark, strips are always lighter than the rack, and a strip only lifts when it is pulled out or picked up.
 
 ### Shadow Vocabulary
 - **Strip seat** (`box-shadow: 0 1px 0 rgba(0,0,0,0.25)`, 0.3 on board strips): a 1px hairline under a resting strip, as if seated in a rack slot.
@@ -278,7 +297,7 @@ Modals sit on a 50% black backdrop with a border and no shadow.
 
 ## Shapes
 
-Small, machined corners. Strips and their edge tabs are 2px; participant marks 1px; count pills 3px; buttons, inputs, selects and chips 4px; bays, rack sections and cards 6px. The edge tab is a 5px full-height bar on the strip's left edge, rounded only on its outer corners. Status dots are the one round shape (7-10px). The app icon is the graphite rack square (7/32 radius) with the mate mark in white, its rim in person orange.
+Small, machined corners. Strips and their edge tabs are 2px; participant marks 1px; count pills 3px; buttons, inputs, selects and chips 4px; bays, rack sections and cards 6px. The edge tab is a 5px full-height bar on the strip's left edge, rounded only on its outer corners. Status dots are the one round shape (7-10px). The app icon is the graphite square (7/32 radius) with the mate mark in white, its rim in person orange.
 
 ## Components
 
@@ -286,10 +305,10 @@ Small, machined corners. Strips and their edge tabs are 2px; participant marks 1
 Ink-solid and squared off; no brand colour on actions.
 - **Shape:** gently squared (4px).
 - **Primary:** ink fill and ink border, page-colour text, semibold; sizes xs (11px type, 4x8 padding) through lg (14px, 8x16). Hover drops opacity to 90%.
-- **Secondary:** card fill with hairline border; hover fills with strip paper. The default variant.
-- **Ghost:** transparent until hover (strip fill). Icon-only ghosts use muted ink.
+- **Secondary:** card fill with hairline border; hover fills with wash. The default variant.
+- **Ghost:** transparent until hover (wash fill). Icon-only ghosts use muted ink.
 - **Danger:** card fill, 50% red border, red text; hover tints 10% red. Used for Rechazar and destructive confirms.
-- **Focus:** 2px accent ring offset 1px from the page. On the rack, controls use a 2px white outline instead.
+- **Focus:** 2px accent ring offset 1px from the page. On the bar, controls use a 2px white outline instead; on a rack, the accent outline.
 - **Disabled:** 50% opacity, not-allowed cursor.
 
 ### Chips
@@ -308,7 +327,7 @@ Ink-solid and squared off; no brand colour on actions.
 - **Error:** red border.
 
 ### Navigation
-The graphite top bar (52px): mate mark and TAIA wordmark, workspace picker, nav tabs (14px medium, muted on-rack; active is white with a 2px white underline flush to the bar's bottom), then the waiting counter, today's cost (meta, figure in on-rack semibold), the runtime chip (hairline-bordered, a 7px state dot plus the provider name in words), theme switch, settings, user. Below md, the nav collapses into the app shell's mobile menu.
+The graphite top bar (52px): mate mark and TAIA wordmark, workspace picker, nav tabs (14px medium, muted on-bar; active is white with a 2px white underline flush to the bar's bottom), then the waiting counter, today's cost (meta, figure in on-bar semibold), the runtime chip (hairline-bordered, a 7px state dot plus the provider name in words), theme switch, settings, user. Below md, the nav collapses into the app shell's mobile menu.
 
 ### The Flight Strip (signature)
 One component grammar for board cards, roster rows, sessions, projects and onboarding steps.
@@ -318,7 +337,7 @@ One component grammar for board cards, roster rows, sessions, projects and onboa
 - **Ordering:** waiting strips sort to the top of their bay.
 
 ### Rack Bay and Rack Section
-Graphite (6px radius) with a header of rack label, count (with WIP limit as "n/limit") and the meta-sized cost total right-aligned, over a `rack-line` hairline. WIP at 80% outlines the bay orange and turns the count orange; at 100% both turn red. Empty bays say so in meta on-rack-muted. `RackSection` is the same rack laid flat for list pages, with an `aside` slot for totals or actions.
+Rack fill (6px radius) with a header of rack label, count (with WIP limit as "n/limit") and the meta-sized cost total right-aligned, over a `rack-line` hairline. WIP at 80% outlines the bay orange and turns the count person ink; at 100% both turn red. Empty bays say so in meta on-rack-muted. `RackSection` is the same rack laid flat for list pages, with an `aside` slot for totals or actions.
 
 ### Waiting Counter
 The top bar's only coloured fill: an orange pill linking to the waiting view, an inset on-person number tile and "te espera / te esperan". Hidden at zero; never shown as a decorative badge.
@@ -336,7 +355,7 @@ Left-aligned, a lucide icon in muted ink, a semibold title, a sentence that says
 Short and functional: backdrop fade 150ms ease-out, toast slide-up 200ms (8px), drawer slide-in 200ms, colour transitions on hover, a 2s opacity pulse on live dots (`motion-safe` on strips). `prefers-reduced-motion` collapses all animation and transition durations to 0.01ms.
 
 ### Iconography and Brand
-Lucide icons at 13-17px (stroke inherited, `aria-hidden` with a label on the control), plus two in-house glyphs (GitHub, blocker). No emoji anywhere; legacy `icon` props that accept emoji are ignored. The mate mark (gourd, metal rim, yerba, bombilla; 1.8 stroke, `currentColor`) is the brand: white on the rack with its rim in person orange, 22px in the top bar and 40px in onboarding. It must stay.
+Lucide icons at 13-17px (stroke inherited, `aria-hidden` with a label on the control), plus two in-house glyphs (GitHub, blocker). No emoji anywhere; legacy `icon` props that accept emoji are ignored. The mate mark (gourd, metal rim, yerba, bombilla; 1.8 stroke, `currentColor`) is the brand: white on the bar with its rim in person orange, 22px in the top bar and 40px in onboarding. It must stay.
 
 ### Copy Voice
 Spanish is Rioplatense with voseo ("Presioná", "te esperan", "Vos"); Portuguese is pt-BR ("espera você", "Quadro"). States are short lowercase phrases joined with a middle dot ("aprobación · hace 13 min", "corriendo · desde …"). Actions are verbs (Aprobar, Rechazar, Responder, Revisar y mergear, Asignar). Engineering loanwords stay where developers use them (workspace, runtime, merge, WIP).
@@ -370,6 +389,7 @@ Every text in every page, in both themes, clears WCAG AA 4.5:1 (3:1 for large ty
 - **State text is ink-strength, never a pastel.** Alerts: state ink (`alert`, `ok`, `person-ink`, `agent-ink`) on an 8-10% tint of the same state, with a 5px edge tab. Toasts: foreground ink on card, the state carried only by the edge tab.
 - **State badges are rings, not fills.** Text in state ink with a 1px inset ring, so they read on page, card or strip.
 - **Disabled is a flat strip with muted ink,** not a 50% opacity ghost.
+- **Text on a solid accent or alert fill is `background`,** never white: both fills turn pale in dark.
 - **No opacity on text.** Quieter text uses `muted`, never `/alpha` or `opacity-*`.
 - **Done strips** keep red off: alert ink on `strip-done` would fall below 4.5:1.
 

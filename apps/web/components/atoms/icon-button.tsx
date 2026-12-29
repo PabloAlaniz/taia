@@ -9,8 +9,8 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEl
 
 const variants = {
   primary: 'bg-foreground border border-foreground text-background hover:opacity-90',
-  secondary: 'bg-card border border-border text-foreground hover:bg-strip',
-  ghost: 'bg-transparent border border-transparent text-muted hover:text-foreground hover:bg-strip',
+  secondary: 'bg-card border border-border text-foreground hover:bg-wash',
+  ghost: 'bg-transparent border border-transparent text-muted hover:text-foreground hover:bg-wash',
   danger: 'bg-card border border-alert/50 text-alert hover:bg-alert/10',
 }
 
@@ -33,7 +33,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
           'before:absolute before:inset-0 before:-m-1.5 before:content-[""] md:before:hidden',
           'focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-background focus-visible:outline-hidden',
           // Disabled reads as a flat strip with muted ink, not a 50% ghost.
-          'disabled:cursor-not-allowed disabled:bg-strip disabled:text-muted disabled:border-border disabled:opacity-100',
+          'disabled:cursor-not-allowed disabled:bg-wash disabled:text-muted disabled:border-border disabled:opacity-100',
           variants[variant],
           sizes[size],
           className,

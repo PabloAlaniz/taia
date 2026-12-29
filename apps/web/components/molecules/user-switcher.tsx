@@ -44,7 +44,7 @@ export function UserSwitcher() {
     return (
       <Link
         href="/squad"
-        className="p-1.5 rounded text-on-rack-muted hover:text-white hover:bg-rack-line focus-visible:outline-2 focus-visible:outline-white"
+        className="p-1.5 rounded text-on-bar-muted hover:text-white hover:bg-bar-line focus-visible:outline-2 focus-visible:outline-white"
         aria-label={t('addTeam')}
         title={t('addTeam')}
       >
@@ -55,7 +55,7 @@ export function UserSwitcher() {
 
   return (
     <div className="relative" ref={ref}>
-      {/* oxlint-disable-next-line react/forbid-elements -- control on the dark rack, not a page button */}
+      {/* oxlint-disable-next-line react/forbid-elements -- control on the graphite bar, not a page button */}
       <button
         type="button"
         onClick={() => setOpen(!open)}
@@ -67,7 +67,7 @@ export function UserSwitcher() {
         <span className="w-7 h-7 rounded-full bg-person text-on-person grid place-items-center text-xs font-bold">
           {initials(currentUser?.name)}
         </span>
-        <ChevronDown size={13} className="text-on-rack-muted" aria-hidden="true" />
+        <ChevronDown size={13} className="text-on-bar-muted" aria-hidden="true" />
       </button>
 
       <Dropdown open={open} align="right" className="w-52 py-1">
@@ -81,8 +81,8 @@ export function UserSwitcher() {
               setOpen(false)
             }}
             className={cn(
-              'w-full px-3 py-2 text-left text-sm flex items-center gap-2 hover:bg-strip transition-colors rounded-none justify-start',
-              agent.id === currentUserId && 'font-semibold bg-strip',
+              'w-full px-3 py-2 text-left text-sm flex items-center gap-2 hover:bg-wash transition-colors rounded-none justify-start',
+              agent.id === currentUserId && 'font-semibold bg-wash',
             )}
           >
             <span className="w-5 h-5 rounded-full bg-person text-on-person grid place-items-center text-3xs font-bold">
@@ -95,7 +95,7 @@ export function UserSwitcher() {
           <Link
             href="/squad"
             onClick={() => setOpen(false)}
-            className="w-full px-3 py-2 text-left text-sm text-accent hover:bg-strip transition-colors flex items-center gap-2 no-underline"
+            className="w-full px-3 py-2 text-left text-sm text-accent hover:bg-wash transition-colors flex items-center gap-2 no-underline"
           >
             <Plus size={14} aria-hidden="true" />
             <span>{t('manageTeam')}</span>

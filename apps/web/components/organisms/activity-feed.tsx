@@ -75,7 +75,7 @@ export function ActivityFeed({ activities, agents }: ActivityFeedProps) {
                   <Link
                     href={`/task/${activity.task_id}`}
                     aria-label={t('openTaskAria', { message: describe(activity) })}
-                    className="block rounded px-2 py-2 no-underline text-foreground hover:bg-strip focus-visible:outline-2 focus-visible:outline-accent"
+                    className="block rounded px-2 py-2 no-underline text-foreground hover:bg-wash focus-visible:outline-2 focus-visible:outline-accent"
                   >
                     {body}
                   </Link>

@@ -89,7 +89,7 @@ export function SessionTimeline() {
       ) : allEntries.length === 0 ? (
         <EmptyState onRack title={t('noActivity')} description={t('noneRunningHint')} />
       ) : (
-        <div className="rounded-[2px] bg-strip px-4 py-3">
+        <div className="rounded-[2px] bg-wash px-4 py-3">
           {allEntries.map((entry, i) => (
             <TimelineItem
               key={entry.id || i}

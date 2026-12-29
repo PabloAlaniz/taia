@@ -23,7 +23,7 @@ export function RuntimeNotice({ feature }: { feature: 'sessions' | 'cron' }) {
       </div>
       <Link
         href="/settings/runtime"
-        className="rounded border border-border bg-background px-3 py-1.5 text-sm font-semibold no-underline text-foreground hover:bg-strip"
+        className="rounded border border-border bg-background px-3 py-1.5 text-sm font-semibold no-underline text-foreground hover:bg-wash"
       >
         {t('choose')}
       </Link>

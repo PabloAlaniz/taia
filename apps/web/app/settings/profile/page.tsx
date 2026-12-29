@@ -368,7 +368,7 @@ export default function UserProfilePage() {
                     {prefs.map(([k, v], i) => (
                       <li
                         key={`${i}-${k}`}
-                        className="flex items-center gap-2 text-sm bg-strip rounded-[2px] p-2"
+                        className="flex items-center gap-2 text-sm bg-wash rounded-[2px] p-2"
                       >
                         <span className="font-medium">{k}</span>
                         <span className="text-muted">→</span>
@@ -497,7 +497,7 @@ function ListField({
             {items.map((item, i) => (
               <li
                 key={`${i}-${item}`}
-                className="flex items-center gap-2 text-sm bg-strip rounded-[2px] p-2"
+                className="flex items-center gap-2 text-sm bg-wash rounded-[2px] p-2"
               >
                 <span className="flex-1">{item}</span>
                 <Button

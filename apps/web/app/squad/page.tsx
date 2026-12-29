@@ -202,14 +202,14 @@ function Squad() {
   )
 }
 
-/** The add action in a rack's header: outlined on graphite, white focus ring. */
+/** The add action in a rack's header: outlined on the rack. */
 function RackAction({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
   return (
     <Button
       variant="ghost"
       size="sm"
       onClick={onClick}
-      className="inline-flex items-center gap-1.5 border-rack-line text-on-rack hover:bg-rack-line hover:text-rack-heading focus-visible:ring-white focus-visible:ring-offset-rack"
+      className="inline-flex items-center gap-1.5 border-rack-line text-on-rack hover:bg-rack-line hover:text-rack-heading focus-visible:ring-accent focus-visible:ring-offset-rack"
     >
       <Plus size={14} aria-hidden="true" />
       {children}

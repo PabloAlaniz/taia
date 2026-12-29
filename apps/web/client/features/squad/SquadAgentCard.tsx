@@ -351,7 +351,7 @@ export function SquadAgentCard({
             </Button>
             <Link
               href={`/?assigned_to=${member.id}`}
-              className="rounded border border-border bg-card px-2.5 py-1 text-xs font-semibold no-underline text-foreground hover:bg-strip"
+              className="rounded border border-border bg-card px-2.5 py-1 text-xs font-semibold no-underline text-foreground hover:bg-wash"
             >
               {t('viewTasks', { count: totalTasks })}
             </Link>

@@ -120,7 +120,7 @@ export function WaitingBand({ task }: { task: Task }) {
             })}
           </p>
           {subject && (
-            <code className="block mt-1.5 font-mono text-xs bg-strip px-2 py-1.5 rounded-[2px] whitespace-pre-wrap break-all">
+            <code className="block mt-1.5 font-mono text-xs bg-wash px-2 py-1.5 rounded-[2px] whitespace-pre-wrap break-all">
               {subject}
             </code>
           )}
