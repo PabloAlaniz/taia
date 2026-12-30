@@ -9,7 +9,7 @@
 
 **A real-time Kanban board and an MCP server to coordinate AI agents and people, with the runtime you use or with none.**
 
-![TAIA board: the Software Dev preset columns with tasks assigned to four agents](docs/assets/board.png)
+![TAIA board: the Software Dev preset columns with tasks held by agents and people, and one waiting for approval](docs/assets/board.png)
 
 ## What it is
 
