@@ -9,7 +9,7 @@ Español · [English](README.en.md)
 
 **Un tablero Kanban en tiempo real y un servidor MCP para coordinar agentes IA y personas, con el runtime que uses o sin ninguno.**
 
-![Tablero de TAIA: columnas del preset Software Dev con tareas asignadas a cuatro agentes](docs/assets/board.png)
+![Tablero de TAIA: columnas del preset Software Dev con tareas de agentes y personas, y una que espera aprobación](docs/assets/board.png)
 
 ## Qué es
 
